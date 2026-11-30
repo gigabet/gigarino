@@ -317,6 +317,11 @@ type Event implements Node {
   """
   awayImageUrl: String
   awayScore: Int
+
+  """
+  Away team id (provider), as StandingRow.teamId; null when unknown.
+  """
+  awayTeamId: String
   category: Category!
 
   """
@@ -354,6 +359,11 @@ type Event implements Node {
   Null until scores start reporting; streamed via eventStateUpdated while live.
   """
   homeScore: Int
+
+  """
+  Home team id (provider). League-table rows carry the same id (StandingRow.teamId): find the match's teams in a table by id, not by name. Null when unknown.
+  """
+  homeTeamId: String
   id: ID!
 
   """
@@ -1290,6 +1300,11 @@ type StandingRow {
   played: Int!
   points: Int!
   position: Int!
+
+  """
+  Provider team id, the same as Event.homeTeamId / awayTeamId: match rows to a fixture by id.
+  """
+  teamId: String
   teamName: String!
   won: Int!
 
