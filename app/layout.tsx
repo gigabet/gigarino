@@ -78,9 +78,10 @@ export default async function RootLayout({
               two floating orbs. Every colour here comes from tokens, so it follows the theme. */}
           <div aria-hidden className='bg-aurora fixed inset-0 z-0'>
             <div className='bg-grid-fade absolute inset-0' />
-            <div className='bg-primary/30 dark:bg-primary/5 absolute top-1/4 left-1/4 h-64 w-64 animate-pulse rounded-full blur-[100px]' />
+            {/* dark only: in light mode these blurred blobs are what turns the page into pastel haze */}
+            <div className='bg-primary/5 absolute top-1/4 left-1/4 hidden h-64 w-64 animate-pulse rounded-full blur-[100px] dark:block' />
             <div
-              className='bg-accent/15 absolute right-1/4 bottom-1/3 h-48 w-48 animate-pulse rounded-full blur-[80px]'
+              className='bg-accent/15 absolute right-1/4 bottom-1/3 hidden h-48 w-48 animate-pulse rounded-full blur-[80px] dark:block'
               style={{ animationDelay: '2s' }}
             />
           </div>

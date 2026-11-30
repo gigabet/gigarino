@@ -313,8 +313,10 @@ function BetTypeTabs(props: { quoteRef: BetTypeTabs$key }) {
   const setInput = useSetAtom(betslipInputAtom)
   const t = useT()
 
+  // dark: the base trigger is text-muted-foreground, the same grey as a disabled tab, so inactive
+  // tabs get the secondary text colour; disabled ones are told apart by the base opacity-50
   const triggerClass =
-    'data-[state=active]:bg-primary hover:bg-surface-2 transition-colors data-[state=active]:text-primary-foreground'
+    'dark:text-secondary dark:hover:text-foreground data-[state=active]:bg-primary hover:bg-surface-2 transition-colors data-[state=active]:text-primary-foreground'
 
   return (
     <Tabs.Root
@@ -1142,7 +1144,13 @@ function StakeInput(props: {
 
   return (
     <InputGroup
-      className={cn('bg-background flex-1 rounded-full', props.compact && 'h-7 w-28 flex-none')}
+      className={cn(
+        'bg-background flex-1 rounded-full',
+        // dark: the base fill (input/30) is barely lighter than the card, so it needs a darker,
+        // inset fill and a clearer edge to read as a field
+        'dark:bg-background dark:border-line-3 dark:shadow-[inset_0_1px_3px_oklch(0%_0_0/0.5)]',
+        props.compact && 'h-7 w-28 flex-none'
+      )}
     >
       <InputGroupInput
         type='number'
@@ -1167,7 +1175,7 @@ function StakeInput(props: {
           props.compact && 'text-xs'
         )}
       />
-      <InputGroupAddon align='inline-end' className='text-xs'>
+      <InputGroupAddon align='inline-end' className='text-subtle text-xs'>
         {currency}
       </InputGroupAddon>
     </InputGroup>

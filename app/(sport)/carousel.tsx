@@ -235,10 +235,11 @@ function BetBoostCard(props: { bet: BetBoostCard$key; id: string }) {
     <div
       className={cn(
         CARD_SIZE,
-        'group bg-surface border-brand/40 hover:border-brand/70 relative flex shrink-0 snap-start flex-col gap-2 overflow-hidden rounded-2xl border p-3.5 transition-colors duration-300'
+        'group bg-surface not-dark:panel not-dark:panel-lift not-dark:panel-lime not-dark:border-transparent border-brand/40 hover:border-brand/70 relative flex shrink-0 snap-start flex-col gap-2 overflow-hidden rounded-2xl border p-3.5 transition-colors duration-300'
       )}
     >
       <div className='pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,color-mix(in_oklab,var(--primary)_14%,transparent),transparent_55%)]' />
+      <div aria-hidden className='absolute -top-9 -right-9 size-28 rounded-full bg-white/20 dark:hidden' />
 
       <PromoWordmark
         phrase={t('Bet Boost')}
@@ -368,10 +369,11 @@ function ComboOfWeekCard(props: { bet: ComboOfWeekCard$key }) {
     <div
       className={cn(
         CARD_SIZE,
-        'group bg-surface border-purple-accent/40 hover:border-purple-accent/70 relative flex shrink-0 snap-start flex-col gap-1.5 overflow-hidden rounded-2xl border p-3 transition-colors duration-300'
+        'group bg-surface not-dark:panel not-dark:panel-lift not-dark:panel-violet not-dark:border-transparent border-purple-accent/40 hover:border-purple-accent/70 relative flex shrink-0 snap-start flex-col gap-1.5 overflow-hidden rounded-2xl border p-3 transition-colors duration-300'
       )}
     >
       <div className='pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,color-mix(in_oklab,var(--accent)_16%,transparent),transparent_55%)]' />
+      <div aria-hidden className='absolute -top-9 -right-9 size-28 rounded-full bg-white/20 dark:hidden' />
 
       <PromoWordmark
         phrase={t('Combo of the Week')}
@@ -495,10 +497,11 @@ function FeaturedGameCard(props: { bet: FeaturedGameCard$key }) {
     <div
       className={cn(
         CARD_SIZE,
-        'group bg-surface border-info/40 hover:border-info/70 relative flex shrink-0 snap-start flex-col gap-2 overflow-hidden rounded-2xl border p-3.5 transition-colors duration-300'
+        'group bg-surface not-dark:panel not-dark:panel-lift not-dark:panel-blue not-dark:border-transparent border-info/40 hover:border-info/70 relative flex shrink-0 snap-start flex-col gap-2 overflow-hidden rounded-2xl border p-3.5 transition-colors duration-300'
       )}
     >
       <div className='pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,color-mix(in_oklab,var(--info)_16%,transparent),transparent_55%)]' />
+      <div aria-hidden className='absolute -top-9 -right-9 size-28 rounded-full bg-white/20 dark:hidden' />
 
       <PromoWordmark
         phrase={t('Top Pick')}

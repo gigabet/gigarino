@@ -26,15 +26,18 @@ layer(base);
   :root {
     color-scheme: light;
 
-    --background: oklch(97.6% 0.008 270);
+    /* light mode: an off-white page ("sneaker white": barely warm, not cream) with no backdrop
+       effects. The colour comes from solid coloured blocks on it (see `panel` below), not from the
+       backdrop or bordered white boxes. The greys below share its slight warmth. */
+    --background: oklch(97.6% 0.005 90);
     --foreground: oklch(19% 0.03 275);
     --card: oklch(100% 0 0);
     --card-foreground: var(--foreground);
     --popover: oklch(100% 0 0);
     --popover-foreground: var(--foreground);
     --surface: oklch(100% 0 0);
-    --surface-2: oklch(95.2% 0.012 275);
-    --surface-3: oklch(91% 0.016 275);
+    --surface-2: oklch(95.4% 0.005 90);
+    --surface-3: oklch(91.5% 0.006 90);
 
     --primary: oklch(84% 0.2 124);
     --primary-foreground: var(--color-black);
@@ -44,7 +47,7 @@ layer(base);
     --secondary: oklch(36% 0.025 275);
     --secondary-foreground: var(--foreground);
     --subtle: oklch(47% 0.02 275);
-    --muted: oklch(93% 0.012 275);
+    --muted: oklch(93.5% 0.005 90);
     --muted-foreground: oklch(55% 0.015 275);
     --purple-accent: oklch(52% 0.24 285);
     --accent: var(--purple-accent);
@@ -57,8 +60,8 @@ layer(base);
     --success: oklch(50% 0.15 150);
     --info: oklch(48% 0.13 240);
 
-    --border: oklch(88% 0.012 275);
-    --input: oklch(82% 0.015 275);
+    --border: oklch(89% 0.006 90);
+    --input: oklch(83% 0.008 90);
     --control: oklch(0% 0 0 / 0.05);
     --control-border: oklch(0% 0 0 / 0.14);
     --line: oklch(0% 0 0 / 0.09);
@@ -71,6 +74,7 @@ layer(base);
        lit glass; shadows are tinted indigo, never black, so nothing goes muddy. */
     --glass-bg: oklch(100% 0 0 / 0.58);
     --glass-bg-strong: oklch(100% 0 0 / 0.82);
+    --glass-bg-row: oklch(100% 0 0);
     --glass-border: oklch(100% 0 0 / 0.75);
     --glass-highlight: inset 0 1px 0 oklch(100% 0 0 / 0.95), 0 0 0 1px oklch(28% 0.05 275 / 0.07);
     --glass-shadow:
@@ -113,11 +117,11 @@ layer(base);
       0 2px 4px oklch(28% 0.06 275 / 0.08), 0 24px 48px -16px oklch(35% 0.12 280 / 0.4),
       0 12px 32px -12px oklch(62% 0.2 131 / 0.45);
 
-    /* background aurora + grid */
-    --aurora-lime: oklch(88% 0.19 124 / 0.34);
-    --aurora-violet: oklch(80% 0.12 290 / 0.34);
-    --aurora-sky: oklch(88% 0.08 225 / 0.42);
-    --grid-line: oklch(30% 0.05 275 / 0.06);
+    /* background aurora + grid: off in light mode (plain white page); dark keeps its neon fog */
+    --aurora-lime: transparent;
+    --aurora-violet: transparent;
+    --aurora-sky: transparent;
+    --grid-line: transparent;
 
     /* sport accents (see lib/sport-theme.ts) */
     --sport-default: #6b7280;
@@ -177,6 +181,7 @@ layer(base);
 
     --glass-bg: oklch(100% 0 0 / 0.05);
     --glass-bg-strong: oklch(20% 0.02 280 / 0.78);
+    --glass-bg-row: oklch(100% 0 0 / 0.06);
     --glass-border: oklch(100% 0 0 / 0.1);
     --glass-highlight: inset 0 1px 0 oklch(100% 0 0 / 0.08);
     --glass-shadow: 0 12px 40px -12px oklch(0% 0 0 / 0.6);
@@ -498,7 +503,7 @@ layer(base);
 }
 
 @utility gradient-text-primary {
-  @apply from-brand to-brand/70 bg-linear-135 bg-clip-text text-transparent;
+  @apply from-(--glow-c) to-brand/70 not-dark:to-brand bg-linear-135 bg-clip-text text-transparent;
 }
 
 /*
@@ -528,6 +533,77 @@ layer(base);
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-highlight), var(--glass-shadow-flat);
+}
+
+/* event rows. Light: solid white with a hairline ring + soft shadow (the page is plain white, so
+   the edge is what separates them). Dark: translucent over the neon backdrop; dozens of rows, so a
+   small blur rather than glass's 20px, but not optional: without it the page grid shows through
+   the translucent fill and scratches the odds. */
+@utility glass-row {
+  background: var(--glass-bg-row);
+  box-shadow: 0 0 0 1px var(--line-2), var(--elev-xs);
+
+  @variant dark {
+    box-shadow: none;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* A solid coloured block (light mode; use as `not-dark:panel not-dark:panel-lime`), like the card
+   in a fintech app: the box takes its own colour and everything inside is re-toned for it. Any
+   component inside that uses the semantic tokens (text-foreground, text-brand, bg-control,
+   border-line, ...) follows without changes. --brand and the accent text colours become the
+   panel's foreground, since a lime/violet/blue title on a lime/violet/blue box would vanish. */
+@utility panel {
+  background-color: var(--panel-bg);
+  /* a slight hue shift across the box (--panel-bg-2) is what keeps a flat colour block from
+     looking dead; it stays analogous, so it is still one colour */
+  background-image: linear-gradient(135deg, var(--panel-bg), var(--panel-bg-2, var(--panel-bg)));
+  color: var(--panel-fg);
+  --foreground: var(--panel-fg);
+  --card-foreground: var(--panel-fg);
+  --secondary: color-mix(in oklab, var(--panel-fg) 80%, transparent);
+  --subtle: color-mix(in oklab, var(--panel-fg) 72%, transparent);
+  --muted-foreground: color-mix(in oklab, var(--panel-fg) 62%, transparent);
+  --brand: var(--panel-fg);
+  --brand-tint: color-mix(in oklab, var(--panel-fg) 14%, transparent);
+  --purple-accent: var(--panel-fg);
+  --info: var(--panel-fg);
+  --control: color-mix(in oklab, var(--panel-fg) 10%, transparent);
+  --control-border: color-mix(in oklab, var(--panel-fg) 22%, transparent);
+  --line: color-mix(in oklab, var(--panel-fg) 14%, transparent);
+  --line-2: color-mix(in oklab, var(--panel-fg) 20%, transparent);
+  --line-3: color-mix(in oklab, var(--panel-fg) 32%, transparent);
+  --surface-2: color-mix(in oklab, var(--panel-fg) 12%, transparent);
+}
+
+/* big panels only: a tinted, lifted shadow with a lit top edge, the light-mode stand-in for the
+   dark theme's neon halo (a zero-offset glow vanishes on a light page) */
+@utility panel-lift {
+  box-shadow:
+    0 14px 28px -10px color-mix(in oklab, var(--panel-bg) 75%, transparent),
+    0 2px 4px color-mix(in oklab, var(--panel-bg) 30%, transparent),
+    inset 0 1px 0 oklch(100% 0 0 / 0.4);
+}
+
+@utility panel-lime {
+  --panel-bg: var(--primary);
+  --panel-bg-2: oklch(91% 0.19 106);
+  --panel-fg: oklch(19% 0.03 275);
+}
+
+@utility panel-violet {
+  --panel-bg: var(--accent);
+  --panel-bg-2: oklch(58% 0.26 318);
+  --panel-fg: var(--color-white);
+}
+
+@utility panel-blue {
+  /* a literal, not var(--info): `panel` redefines --info on this same element */
+  --panel-bg: oklch(52% 0.19 250);
+  --panel-bg-2: oklch(62% 0.17 225);
+  --panel-fg: var(--color-white);
 }
 
 @utility btn-primary {
@@ -725,7 +801,8 @@ layer(base);
   background-size: 0px 0px;
 }
 
-/* page backdrop: tinted base + three soft neon washes, theme-aware via --aurora-* */
+/* page backdrop, theme-aware via --aurora-*: the --aurora-* tokens are transparent in light mode,
+   so this is the plain page colour there; dark is soft neon fog */
 @utility bg-aurora {
   background-color: var(--background);
   background-image:

@@ -11,19 +11,21 @@ interface Particle {
   opacity: number
 }
 
+// the brand lime. Particles are dark-theme only: light mode is a plain white page, and small
+// dark specks on a light page read as flying insects, whatever the colour.
+const RGB = '209, 243, 102'
+
 export default function ParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const particlesRef = useRef<Particle[]>([])
   const animationRef = useRef<number | null>(null)
   const mouseRef = useRef({ x: 0, y: 0 })
   const { resolvedTheme } = useTheme()
-  // canvas can't read CSS variables, so the particle colour is picked per theme here:
-  // the brand lime on dark, its darkened counterpart on light (see --brand in globals.css)
-  const rgb = resolvedTheme === 'light' ? '77, 124, 15' : '209, 243, 102'
+  const enabled = resolvedTheme !== 'light'
 
   useEffect(() => {
     const canvas = canvasRef.current
-    if (!canvas) return
+    if (!canvas || !enabled) return
 
     const ctx = canvas.getContext('2d')
     if (!ctx) return
@@ -83,7 +85,7 @@ export default function ParticleBackground() {
           // Draw particle
           ctx.beginPath()
           ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2)
-          ctx.fillStyle = `rgba(${rgb}, ${particle.opacity})`
+          ctx.fillStyle = `rgba(${RGB}, ${particle.opacity})`
           ctx.fill()
         })
 
@@ -105,7 +107,7 @@ export default function ParticleBackground() {
               ctx.beginPath()
               ctx.moveTo(particle.x, particle.y)
               ctx.lineTo(other.x, other.y)
-              ctx.strokeStyle = `rgba(${rgb}, ${0.1 * (1 - dist / 100)})`
+              ctx.strokeStyle = `rgba(${RGB}, ${0.1 * (1 - dist / 100)})`
               ctx.lineWidth = 0.5
               ctx.stroke()
             }
@@ -121,11 +123,13 @@ export default function ParticleBackground() {
     return () => {
       window.removeEventListener('resize', resizeCanvas)
       window.removeEventListener('mousemove', handleMouseMove)
+      // leave no frozen frame behind when switching to light
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current)
       }
     }
-  }, [rgb])
+  }, [enabled])
 
   return (
     <canvas

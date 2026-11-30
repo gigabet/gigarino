@@ -118,8 +118,8 @@ function OutcomeToggle(props: {
       disabled={locked}
       suppressHydrationWarning
       className={cn(
-        'group hover:bg-brand-tint hover:border-brand/60 data-[state=on]:border-brand data-[state=on]:bg-brand-tint border-control-border bg-control flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-lg border transition-all disabled:pointer-events-none disabled:opacity-40',
-        'data-[state=on]:glow-sm',
+        'group not-data-[state=on]:not-dark:hover:bg-foreground/8 not-data-[state=on]:not-dark:hover:border-line-3 dark:hover:bg-brand-tint dark:hover:border-brand/60 data-[state=on]:border-brand data-[state=on]:bg-brand-tint not-dark:data-[state=on]:panel not-dark:data-[state=on]:panel-lime not-dark:data-[state=on]:border-line-2 border-control-border bg-control flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-lg border transition-all disabled:pointer-events-none disabled:opacity-40',
+        'dark:data-[state=on]:glow-sm',
         upDown === 'up' && 'animate-odds-flash-up',
         upDown === 'down' && 'animate-odds-flash-down'
       )}
