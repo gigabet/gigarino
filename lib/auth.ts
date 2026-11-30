@@ -1,7 +1,8 @@
 'use server'
 
+import { isArray } from 'lodash'
 import { cookies } from 'next/headers'
-import type { ApiResponse, User, Wallet } from '@/types'
+import type { ApiResponse, ErrorResponse, User, Wallet } from '@/types'
 
 export async function getToken() {
   const cookieStore = await cookies()
@@ -20,8 +21,15 @@ export async function getUser() {
       cache: 'no-store',
     })
 
-    // TODO: explicitly handle player status (e.g. banned, pending KYC, etc.)
-    if (!res.ok) return null
+    if (!res.ok) {
+      // A session can outlive the account's good standing: the auth guard answers 401
+      // "Account is <status>" (e.g. suspended, closed, self-excluded). Treat it as signed out;
+      // logging in again surfaces the reason (login answers 403 "Your account is <status>...").
+      const { message } = (await res.json().catch(() => ({}))) as Partial<ErrorResponse>
+      const text = isArray(message) ? message[0] : message
+      if (text && /^account is /i.test(text)) console.warn('[auth] session rejected:', text)
+      return null
+    }
 
     const { data } = (await res.json()) as ApiResponse<User>
     return data

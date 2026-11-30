@@ -1,4 +1,8 @@
 {
+  "{amount} each": {
+    "de": "{amount} jeweils",
+    "tr": "Her biri {amount}"
+  },
   "{k} out of {n} ({b} bets)": {
     "de": "{k} von {n} ({b} Wetten)",
     "tr": "{k} / {n} ({b} bahis)"
@@ -30,6 +34,10 @@
   "{n}-fold Combi": {
     "de": "{n}-fach Kombi",
     "tr": "{n}'li Kombine"
+  },
+  "{time} left": {
+    "de": "{time} übrig",
+    "tr": "{time} kaldı"
   },
   "+{n} more": {
     "de": "+{n} weitere",
@@ -167,6 +175,18 @@
     "de": "Konto",
     "tr": "Hesap"
   },
+  "Accruing Cashback": {
+    "de": "Cashback wird angesammelt",
+    "tr": "Cashback birikiyor"
+  },
+  "Accumulating {pct} of your losses as bonus credit, up to {max}.": {
+    "de": "Sammelt {pct} Ihrer Verluste als Bonusguthaben, bis zu {max}.",
+    "tr": "Kayıplarınızın {pct}'ini {max}'a kadar bonus kredisi olarak biriktirir."
+  },
+  "Accumulating {pct} of your losses as bonus credit.": {
+    "de": "Sammelt {pct} Ihrer Verluste als Bonusguthaben.",
+    "tr": "Kayıplarınızın {pct}'ini bonus kredisi olarak biriktirir."
+  },
   "Add": {
     "de": "Hinzufügen",
     "tr": "Ekle"
@@ -207,6 +227,10 @@
     "de": "Autoplay",
     "tr": "Otomatik Oynatma"
   },
+  "Awaiting deposit": {
+    "de": "Einzahlung ausstehend",
+    "tr": "Para yatırma bekleniyor"
+  },
   "Away": {
     "de": "Auswärts",
     "tr": "Deplasman"
@@ -214,6 +238,10 @@
   "Back to Login": {
     "de": "Zurück zur Anmeldung",
     "tr": "Girişe Dön"
+  },
+  "Balance": {
+    "de": "Guthaben",
+    "tr": "Bakiye"
   },
   "Banker": {
     "de": "Banker",
@@ -230,6 +258,14 @@
   "Bet": {
     "de": "Wette",
     "tr": "Bahis"
+  },
+  "Bet {amount} more to withdraw your bonus.": {
+    "de": "Setzen Sie noch {amount}, um Ihren Bonus abzuheben.",
+    "tr": "Bonusunuzu çekmek için {amount} daha bahis yapın."
+  },
+  "bet {amount} to unlock": {
+    "de": "{amount} setzen zum Freischalten",
+    "tr": "Kilidi açmak için {amount} bahis yap"
   },
   "Bet Boost": {
     "de": "Wett-Boost",
@@ -259,9 +295,21 @@
     "de": "Wetten eingeschränkt.",
     "tr": "Bahis kısıtlı."
   },
+  "Bonus Balance": {
+    "de": "Bonusguthaben",
+    "tr": "Bonus Bakiyesi"
+  },
   "Bonus Buy": {
     "de": "Bonus-Kauf",
     "tr": "Bonus Satın Al"
+  },
+  "Bonus Details": {
+    "de": "Bonusdetails",
+    "tr": "Bonus Detayları"
+  },
+  "Bonus Multiplier:": {
+    "de": "Bonus-Multiplikator:",
+    "tr": "Bonus Çarpanı:"
   },
   "Bonuses": {
     "de": "Boni",
@@ -323,6 +371,10 @@
     "de": "Cashout nicht verfügbar.",
     "tr": "Cash out kullanılamaz."
   },
+  "Cashback": {
+    "de": "Cashback",
+    "tr": "Cashback"
+  },
   "Cashed Out": {
     "de": "Ausgezahlt",
     "tr": "Nakit Çekildi"
@@ -347,9 +399,57 @@
     "de": "Challenges",
     "tr": "Görevler"
   },
+  "Change Details": {
+    "de": "Details ändern",
+    "tr": "Bilgileri Değiştir"
+  },
+  "Change Password": {
+    "de": "Passwort ändern",
+    "tr": "Şifre Değiştir"
+  },
+  "Change your account details": {
+    "de": "Kontodetails ändern",
+    "tr": "Hesap bilgilerinizi değiştirin"
+  },
+  "Changing Details...": {
+    "de": "Details werden geändert...",
+    "tr": "Bilgiler değiştiriliyor..."
+  },
+  "Changing Password...": {
+    "de": "Passwort wird geändert...",
+    "tr": "Şifre değiştiriliyor..."
+  },
+  "Choose a display name": {
+    "de": "Anzeigenamen wählen",
+    "tr": "Görünen ad seçin"
+  },
   "Choose a username": {
     "de": "Benutzernamen wählen",
     "tr": "Bir kullanıcı adı seçin"
+  },
+  "Claim now": {
+    "de": "Jetzt beanspruchen",
+    "tr": "Şimdi talep et"
+  },
+  "Claim offer": {
+    "de": "Angebot beanspruchen",
+    "tr": "Teklifi talep et"
+  },
+  "Claim this offer, then make a deposit to receive {pct} of your deposit as bonus credit.": {
+    "de": "Beanspruchen Sie dieses Angebot und zahlen Sie ein, um {pct} Ihrer Einzahlung als Bonusguthaben zu erhalten.",
+    "tr": "Bu teklifi talep edin, ardından yatırımınızın {pct}'ini bonus kredisi olarak almak için para yatırın."
+  },
+  "Claim this offer, then receive {pct} of your losses in the next {window} as bonus credit, up to {max}.": {
+    "de": "Beanspruchen Sie dieses Angebot und erhalten Sie {pct} Ihrer Verluste in den nächsten {window} als Bonusguthaben, bis zu {max}.",
+    "tr": "Bu teklifi talep edin, sonraki {window} içinde kayıplarınızın {pct}'ini {max}'a kadar bonus kredisi olarak alın."
+  },
+  "Claim this offer, then receive {pct} of your losses in the next {window} as bonus credit.": {
+    "de": "Beanspruchen Sie dieses Angebot und erhalten Sie {pct} Ihrer Verluste in den nächsten {window} als Bonusguthaben.",
+    "tr": "Bu teklifi talep edin, sonraki {window} içinde kayıplarınızın {pct}'ini bonus kredisi olarak alın."
+  },
+  "Claiming...": {
+    "de": "Wird beansprucht...",
+    "tr": "Talep ediliyor..."
   },
   "Classic": {
     "de": "Klassiker",
@@ -391,6 +491,10 @@
     "de": "Cashout bestätigen",
     "tr": "Nakit çekmeyi onayla"
   },
+  "Confirm new password": {
+    "de": "Neues Passwort bestätigen",
+    "tr": "Yeni şifreyi onayla"
+  },
   "Confirm Password": {
     "de": "Passwort bestätigen",
     "tr": "Şifreyi Onayla"
@@ -431,6 +535,14 @@
     "de": "Korrekturen",
     "tr": "Düzeltmeler"
   },
+  "Could not change details.": {
+    "de": "Details konnten nicht geändert werden.",
+    "tr": "Bilgiler değiştirilemedi."
+  },
+  "Could not change password.": {
+    "de": "Passwort konnte nicht geändert werden.",
+    "tr": "Şifre değiştirilemedi."
+  },
   "Could not update favourites.": {
     "de": "Favoriten nicht aktualisiert.",
     "tr": "Favoriler güncellenemedi."
@@ -459,6 +571,10 @@
     "de": "Währung nicht unterstützt.",
     "tr": "Para birimi desteklenmiyor."
   },
+  "Current password": {
+    "de": "Aktuelles Passwort",
+    "tr": "Mevcut şifre"
+  },
   "D": {
     "de": "U",
     "tr": "B"
@@ -475,6 +591,22 @@
     "de": "Einzahlung",
     "tr": "Para yatırma"
   },
+  "Details": {
+    "de": "Details",
+    "tr": "Bilgiler"
+  },
+  "Details changed.": {
+    "de": "Details geändert.",
+    "tr": "Bilgiler değiştirildi."
+  },
+  "Display name": {
+    "de": "Anzeigename",
+    "tr": "Görünen ad"
+  },
+  "Display name must be {n} characters or fewer.": {
+    "de": "Anzeigename darf höchstens {n} Zeichen haben.",
+    "tr": "Görünen ad en fazla {n} karakter olmalıdır."
+  },
   "Don't have an account?": {
     "de": "Noch kein Konto?",
     "tr": "Hesabınız yok mu?"
@@ -482,6 +614,10 @@
   "Double Chance": {
     "de": "Doppelte Chance",
     "tr": "Çifte Şans"
+  },
+  "double your deposit": {
+    "de": "verdoppeln Sie Ihre Einzahlung",
+    "tr": "yatırımınızı ikiye katlayın"
   },
   "Draw": {
     "de": "Unentschieden",
@@ -494,6 +630,14 @@
   "Drawn": {
     "de": "Unentschieden",
     "tr": "Berabere"
+  },
+  "Duration": {
+    "de": "Dauer",
+    "tr": "Süre"
+  },
+  "Each freespin is worth {amount}.": {
+    "de": "Jeder Freispiel ist {amount} wert.",
+    "tr": "Her bedava dönüş {amount} değerinde."
   },
   "Email": {
     "de": "E-Mail",
@@ -510,6 +654,10 @@
   "Ends in {time}": {
     "de": "Endet in {time}",
     "tr": "{time} sonra biter"
+  },
+  "Enter your current password": {
+    "de": "Geben Sie Ihr aktuelles Passwort ein",
+    "tr": "Mevcut şifrenizi girin"
   },
   "Enter your email": {
     "de": "E-Mail eingeben",
@@ -562,6 +710,14 @@
   "Expand sidebar": {
     "de": "Seitenleiste ausklappen",
     "tr": "Kenar çubuğunu genişlet"
+  },
+  "Expired": {
+    "de": "Abgelaufen",
+    "tr": "Süresi dolmuş"
+  },
+  "expires {date}": {
+    "de": "läuft ab am {date}",
+    "tr": "{date} tarihinde sona erer"
   },
   "Extra Time": {
     "de": "Verlängerung",
@@ -719,6 +875,10 @@
     "de": "Live",
     "tr": "Canlı"
   },
+  "in the next {window}": {
+    "de": "in den nächsten {window}",
+    "tr": "sonraki {window} içinde"
+  },
   "Insufficient funds.": {
     "de": "Guthaben unzureichend.",
     "tr": "Yetersiz bakiye."
@@ -811,6 +971,10 @@
     "de": "Haupt",
     "tr": "Ana"
   },
+  "Make a deposit to receive {pct} of your deposit as bonus credit.": {
+    "de": "Zahlen Sie ein, um {pct} Ihrer Einzahlung als Bonusguthaben zu erhalten.",
+    "tr": "Yatırımınızın {pct}'ini bonus kredisi olarak almak için para yatırın."
+  },
   "Market paused": {
     "de": "Markt pausiert",
     "tr": "Market duraklatıldı"
@@ -843,9 +1007,21 @@
     "de": "Max. {amount}",
     "tr": "Maks. {amount}"
   },
+  "Max bonus": {
+    "de": "Max. Bonus",
+    "tr": "Maks. bonus"
+  },
   "Max payout exceeded.": {
     "de": "Max. Auszahlung überschritten.",
     "tr": "Maks. ödeme aşıldı."
+  },
+  "Maybe later": {
+    "de": "Vielleicht später",
+    "tr": "Belki daha sonra"
+  },
+  "Min deposit": {
+    "de": "Mindesteinzahlung",
+    "tr": "Min. yatırım"
   },
   "Mobile Games": {
     "de": "Mobile Spiele",
@@ -863,6 +1039,14 @@
     "de": "neu",
     "tr": "yeni"
   },
+  "New password": {
+    "de": "Neues Passwort",
+    "tr": "Yeni şifre"
+  },
+  "New password must be at least {n} characters.": {
+    "de": "Neues Passwort muss mindestens {n} Zeichen lang sein.",
+    "tr": "Yeni şifre en az {n} karakter olmalıdır."
+  },
   "New Releases": {
     "de": "Neuheiten",
     "tr": "Yeni Çıkanlar"
@@ -870,6 +1054,10 @@
   "No": {
     "de": "Nein",
     "tr": "Hayır"
+  },
+  "No bonuses": {
+    "de": "Keine Boni",
+    "tr": "Bonus yok"
   },
   "No countries found.": {
     "de": "Keine Länder gefunden.",
@@ -894,6 +1082,10 @@
   "No matches for \"{query}\"": {
     "de": "Keine Treffer für „{query}“",
     "tr": "\"{query}\" için sonuç bulunamadı"
+  },
+  "No other events in this tournament right now.": {
+    "de": "Derzeit keine weiteren Events in diesem Turnier.",
+    "tr": "Bu turnuvada şu anda başka etkinlik yok."
   },
   "No price available": {
     "de": "Keine Quote verfügbar",
@@ -930,6 +1122,10 @@
   "Odds unavailable.": {
     "de": "Quoten nicht verfügbar.",
     "tr": "Oranlar kullanılamaz."
+  },
+  "Offer Claimed": {
+    "de": "Angebot beansprucht",
+    "tr": "Teklif talep edildi"
   },
   "Offsides": {
     "de": "Abseits",
@@ -991,6 +1187,10 @@
     "de": "Verlängerung",
     "tr": "Uzatma"
   },
+  "Overview": {
+    "de": "Übersicht",
+    "tr": "Genel bakış"
+  },
   "P": {
     "de": "P",
     "tr": "P"
@@ -1011,6 +1211,10 @@
     "de": "Passwort",
     "tr": "Şifre"
   },
+  "Password changed.": {
+    "de": "Passwort geändert.",
+    "tr": "Şifre değiştirildi."
+  },
   "Password is too weak": {
     "de": "Passwort ist zu schwach",
     "tr": "Şifre çok zayıf"
@@ -1022,6 +1226,10 @@
   "Password reset failed.": {
     "de": "Zurücksetzen des Passworts fehlgeschlagen.",
     "tr": "Şifre sıfırlama başarısız."
+  },
+  "Passwords do not match.": {
+    "de": "Passwörter stimmen nicht überein.",
+    "tr": "Şifreler eşleşmiyor."
   },
   "Passwords must match": {
     "de": "Passwörter müssen übereinstimmen",
@@ -1123,6 +1331,10 @@
     "de": "Preisfehler korrigiert",
     "tr": "Fiyat hatası düzeltildi"
   },
+  "Principal Multiplier:": {
+    "de": "Haupt-Multiplikator:",
+    "tr": "Ana Çarpan:"
+  },
   "Privacy Notice": {
     "de": "Datenschutzhinweis",
     "tr": "Gizlilik Bildirimi"
@@ -1138,6 +1350,14 @@
   "Recent": {
     "de": "Zuletzt",
     "tr": "Son"
+  },
+  "Reclaim your losses": {
+    "de": "Verluste zurückholen",
+    "tr": "Kayıplarınızı geri alın"
+  },
+  "Reclaimed": {
+    "de": "Zurückgeholt",
+    "tr": "Geri alındı"
   },
   "Red card": {
     "de": "Rote Karte",
@@ -1363,6 +1583,10 @@
     "de": "Sitemap",
     "tr": "Site Haritası"
   },
+  "Slot and Live Casino": {
+    "de": "Slots und Live-Casino",
+    "tr": "Slot ve Canlı Casino"
+  },
   "Something went wrong loading this section.": {
     "de": "Fehler beim Laden dieses Abschnitts.",
     "tr": "Bu bölüm yüklenirken bir hata oluştu."
@@ -1374,6 +1598,10 @@
   "Special": {
     "de": "Spezial",
     "tr": "Özel"
+  },
+  "Sport Betting": {
+    "de": "Sportwetten",
+    "tr": "Spor Bahisleri"
   },
   "Sport Promotions": {
     "de": "Sport-Aktionen",
@@ -1451,9 +1679,17 @@
     "de": "AGB",
     "tr": "Şartlar ve Koşullar"
   },
+  "The bonus includes {quantity} freespins for the game {game}.": {
+    "de": "Der Bonus enthält {quantity} Freispiele für das Spiel {game}.",
+    "tr": "Bonus, {game} oyunu için {quantity} bedava dönüş içerir."
+  },
   "The cash out value changed. Check the new amount and confirm again.": {
     "de": "Der Cashout-Wert hat sich geändert. Neuen Betrag prüfen und erneut bestätigen.",
     "tr": "Cash out değeri değişti. Yeni tutarı kontrol edip tekrar onaylayın."
+  },
+  "The offer is valid until {date}.": {
+    "de": "Das Angebot ist gültig bis {date}.",
+    "tr": "Teklif {date} tarihine kadar geçerlidir."
   },
   "This event is no longer available.": {
     "de": "Dieses Ereignis ist nicht mehr verfügbar.",
@@ -1470,6 +1706,10 @@
   "Tiebreak": {
     "de": "Tiebreak",
     "tr": "Tiebreak"
+  },
+  "Time remaining": {
+    "de": "Verbleibende Zeit",
+    "tr": "Kalan süre"
   },
   "Time unknown": {
     "de": "Zeit unbekannt",
@@ -1503,6 +1743,10 @@
     "de": "Gesamteinsatz",
     "tr": "Toplam bahis"
   },
+  "Tournament": {
+    "de": "Turnier",
+    "tr": "Turnuva"
+  },
   "Tournament not found": {
     "de": "Turnier nicht gefunden",
     "tr": "Turnuva bulunamadı"
@@ -1531,6 +1775,10 @@
     "de": "Unter",
     "tr": "Alt"
   },
+  "up to {amount}": {
+    "de": "bis zu {amount}",
+    "tr": "{amount}'a kadar"
+  },
   "Upcoming": {
     "de": "Bevorstehend",
     "tr": "Yaklaşan"
@@ -1542,6 +1790,10 @@
   "V": {
     "de": "U",
     "tr": "İ"
+  },
+  "Valid for {scope} only.": {
+    "de": "Nur gültig für {scope}.",
+    "tr": "Yalnızca {scope} için geçerlidir."
   },
   "View all": {
     "de": "Alle anzeigen",
@@ -1570,6 +1822,14 @@
   "W": {
     "de": "S",
     "tr": "K"
+  },
+  "Wagering Progress": {
+    "de": "Umsatzfortschritt",
+    "tr": "Çevrim İlerlemesi"
+  },
+  "Wagering Requirements": {
+    "de": "Umsatzbedingungen",
+    "tr": "Çevrim Şartları"
   },
   "Wallet": {
     "de": "Guthaben",
@@ -1619,6 +1879,10 @@
     "de": "Ja",
     "tr": "Evet"
   },
+  "You must bet a total of {amount} before you can withdraw your bonus winnings.": {
+    "de": "Sie müssen insgesamt {amount} setzen, bevor Sie Ihre Bonusgewinne abheben können.",
+    "tr": "Bonus kazancınızı çekebilmek için toplam {amount} bahis yapmalısınız."
+  },
   "You'll receive": {
     "de": "Sie erhalten",
     "tr": "Alacağınız tutar"
@@ -1626,29 +1890,5 @@
   "Your betslip is empty": {
     "de": "Ihr Wettschein ist leer",
     "tr": "Kuponunuz boş"
-  },
-  "Claim now": {
-    "de": "",
-    "tr": ""
-  },
-  "Claim offer": {
-    "de": "",
-    "tr": ""
-  },
-  "Claiming...": {
-    "de": "",
-    "tr": ""
-  },
-  "Maybe later": {
-    "de": "",
-    "tr": ""
-  },
-  "No other events in this tournament right now.": {
-    "de": "",
-    "tr": ""
-  },
-  "Tournament": {
-    "de": "",
-    "tr": ""
   }
 }

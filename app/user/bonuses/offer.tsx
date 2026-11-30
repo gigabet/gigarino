@@ -1,12 +1,10 @@
-// TODO: translate offers, don't disable linter
-/* eslint-disable i18next/no-literal-string */
 'use client'
 
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { format, formatDistanceToNowStrict } from 'date-fns'
 import { ChevronRight, Loader2Icon } from 'lucide-react'
 import Image from 'next/image'
-import { useState } from 'react'
+import { Fragment, type ReactNode, useState } from 'react'
 import { claimBonusMutation } from '@/app/user/context'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -41,7 +39,14 @@ export default function Offer({ claim, ...props }: OfferProps) {
   const t = useT()
 
   return (
-    <Dialog.Root open={open} onOpenChange={() => setOpen(!open)}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={next => {
+        setOpen(next)
+        // don't carry a stale claim error over to the next time the dialog opens
+        if (!next) offerMt.reset()
+      }}
+    >
       <Dialog.Trigger asChild>
         <Card
           // data-claimed={claim?.status}
@@ -68,7 +73,7 @@ export default function Offer({ claim, ...props }: OfferProps) {
               <CardTitle className='scale-120 text-sm leading-tight uppercase'>
                 {props.name}
               </CardTitle>
-              {getDesc(props, claim).summary}
+              {getDesc(props, claim, t).summary}
               {!claim && (
                 <div
                   className={cn(
@@ -107,10 +112,14 @@ export default function Offer({ claim, ...props }: OfferProps) {
             />
           </div>
           <div className='w-full flex-3 px-6 py-4'>
-            {getDesc(props, claim).body}
-            {/* TODO: fail to claim error */}
+            {getDesc(props, claim, t).body}
             {!claim && (
               <>
+                {offerMt.error && (
+                  <p role='alert' className='mb-3 text-sm text-red-400'>
+                    {offerMt.error.message}
+                  </p>
+                )}
                 <Button
                   className='mb-2 w-full'
                   onClick={() => offerMt.mutate(props.id)}
@@ -137,60 +146,103 @@ export default function Offer({ claim, ...props }: OfferProps) {
   )
 }
 
+type Translate = ReturnType<typeof useT>
+
+const highlight = (value: ReactNode) => <span className='text-primary'>{value}</span>
+const emphasis = (value: ReactNode) => <span className='font-semibold'>{value}</span>
+
+/**
+ * Translated sentences can't take JSX params, so they keep `{name}` tokens (translators may reorder
+ * them freely) and this swaps each token for its node, e.g. a highlighted amount.
+ */
+const fill = (text: string, nodes: Record<string, ReactNode>) =>
+  text.split(/(\{\w+\})/).map((part, i) => {
+    const name = /^\{(\w+)\}$/.exec(part)?.[1]
+    // biome-ignore lint/suspicious/noArrayIndexKey: static split of one string, never reordered
+    return <Fragment key={i}>{name && name in nodes ? nodes[name] : part}</Fragment>
+  })
+
+const windowLabel = (t: Translate, window: { duration: number; unit: 'HOURS' | 'DAYS' }) =>
+  t(window.unit === 'HOURS' ? '{n} hours' : '{n} days', { n: window.duration })
+
+const timeLeft = (t: Translate, date: Date) =>
+  Date.parse(date.toISOString()) < Date.now()
+    ? t('Expired')
+    : t('{time} left', { time: formatDistanceToNowStrict(date) })
+
+const label = 'text-foreground/70 text-xs tracking-wider text-nowrap uppercase'
+
 // TODO: Ready to collect dialogs
 const getDesc = (
   offer: DepositMatchPromotion | FreespinGrantPromotion | LossCashbackPromotion,
-  claim?: PlayerClaimResponseDto | null
+  claim: PlayerClaimResponseDto | null | undefined,
+  t: Translate
 ) => {
+  const remaining = claim ? Number(claim.wageringRequired) - Number(claim.wageringProgress) : 0
+  const wageringPct = claim
+    ? (Number(claim.wageringProgress) / Number(claim.wageringRequired)) * 100
+    : 0
+
   if (offer.type === 'FREESPIN_GRANT')
     return {
       summary: (
         <div className='flex items-center justify-between text-xs'>
           <div className='text-primary'>
-            {formatBalance(Number(offer.rules.resolvedStake?.perSpinAmount))} each
+            {t('{amount} each', {
+              amount: formatBalance(Number(offer.rules.resolvedStake?.perSpinAmount)),
+            })}
           </div>
           {offer.validUntil && (
-            <div className='text-foreground/70'>expires {format(offer.validUntil, 'dd MMM y')}</div>
+            <div className='text-foreground/70'>
+              {t('expires {date}', { date: format(offer.validUntil, 'dd MMM y') })}
+            </div>
           )}
         </div>
       ),
       body: (
         <div className=''>
           <h2 className='text-accent mb-2 text-sm font-bold tracking-wider uppercase'>
-            Bonus Details
+            {t('Bonus Details')}
           </h2>
           <Card className='mb-6 bg-black'>
             <CardContent>
               <ul className='text-card-foreground/60 space-y-3 text-sm'>
                 <li>
-                  The bonus includes <span className='text-primary'>{offer.rules.quantity}</span>{' '}
-                  freespins for the game{' '}
-                  <span className='text-primary'>{offer.name.match(/spins for (.*)$/)?.[1]}</span>.
+                  {fill(t('The bonus includes {quantity} freespins for the game {game}.'), {
+                    quantity: highlight(offer.rules.quantity),
+                    game: highlight(offer.name.match(/spins for (.*)$/)?.[1]),
+                  })}
                 </li>
                 <li>
-                  Each freespin is worth{' '}
-                  <span className='text-primary'>
-                    {formatBalance(Number(offer.rules.resolvedStake?.perSpinAmount))}
-                  </span>
-                  .
+                  {fill(t('Each freespin is worth {amount}.'), {
+                    amount: highlight(
+                      formatBalance(Number(offer.rules.resolvedStake?.perSpinAmount))
+                    ),
+                  })}
                 </li>
                 {offer.validUntil && (
                   <li>
-                    The offer is valid until{' '}
-                    <span className='text-primary'>{format(offer.validUntil, 'dd MMM y')}</span>.
+                    {fill(t('The offer is valid until {date}.'), {
+                      date: highlight(format(offer.validUntil, 'dd MMM y')),
+                    })}
                   </li>
                 )}
                 {offer.rules.wagering?.bonusMultiplier && (
                   <li>
-                    You must bet a total of{' '}
-                    <span className='text-primary'>
-                      {formatBalance(
-                        Number(offer.rules.resolvedStake?.perSpinAmount) *
-                          offer.rules.quantity *
-                          offer.rules.wagering.bonusMultiplier
-                      )}
-                    </span>{' '}
-                    before you can withdraw your bonus winnings.
+                    {fill(
+                      t(
+                        'You must bet a total of {amount} before you can withdraw your bonus winnings.'
+                      ),
+                      {
+                        amount: highlight(
+                          formatBalance(
+                            Number(offer.rules.resolvedStake?.perSpinAmount) *
+                              offer.rules.quantity *
+                              offer.rules.wagering.bonusMultiplier
+                          )
+                        ),
+                      }
+                    )}
                   </li>
                 )}
               </ul>
@@ -203,23 +255,26 @@ const getDesc = (
     const date = claim
       ? addToDate(claim.claimedAt, offer.rules.window.duration, offer.rules.window.unit)
       : new Date(0)
+    const window = windowLabel(t, offer.rules.window)
+    const maxBonus = offer.rules.caps.maxBonusPerPlayerLifetime
+      ? formatBalance(Number(offer.rules.caps.maxBonusPerPlayerLifetime))
+      : null
+    const pct = emphasis(`${offer.rules.cashbackPct}%`)
 
     return {
       summary: (
         <>
           {!claim && (
             <p className='text-foreground/70 mt-2 text-xs text-nowrap uppercase'>
-              Reclaim your losses
+              {t('Reclaim your losses')}
               <br />
-              in the next {offer.rules.window.duration} {offer.rules.window.unit.toLowerCase()}
+              {t('in the next {window}', { window })}
             </p>
           )}
 
           {claim && (
             <div className='my-2 flex flex-col'>
-              <span className='text-foreground/70 text-xs tracking-wider text-nowrap uppercase'>
-                Reclaimed
-              </span>
+              <span className={cn(label)}>{t('Reclaimed')}</span>
               <span
                 className={cn(
                   'text-accent text-lg leading-tight font-semibold',
@@ -238,23 +293,15 @@ const getDesc = (
                 'bg-accent text-accent-foreground pointer-events-none text-xs font-semibold uppercase'
               )}
             >
-              {Date.parse(date.toISOString()) < Date.now()
-                ? 'Expired'
-                : `${formatDistanceToNowStrict(date)} left`}
+              {timeLeft(t, date)}
             </div>
           )}
 
           {claim?.status === 'ACTIVE' && (
             <div className='flex w-full flex-col items-center gap-1.5'>
-              <Progress
-                value={(Number(claim.wageringProgress) / Number(claim.wageringRequired)) * 100}
-              />
+              <Progress value={wageringPct} />
               <div className='text-foreground text-center text-xs leading-none text-nowrap'>
-                bet{' '}
-                <span className='text-primary'>
-                  {formatBalance(Number(claim.wageringRequired) - Number(claim.wageringProgress))}
-                </span>{' '}
-                to unlock
+                {fill(t('bet {amount} to unlock'), { amount: highlight(formatBalance(remaining)) })}
               </div>
             </div>
           )}
@@ -264,68 +311,61 @@ const getDesc = (
         <>
           <section className='mb-8'>
             <h2 className='text-accent mb-3 text-sm font-bold tracking-wider uppercase'>
-              {claim ? 'Offer Claimed' : 'Overview'}
+              {claim ? t('Offer Claimed') : t('Overview')}
             </h2>
             <div>
               {!claim && (
                 <p className='mb-2 text-sm'>
-                  Claim this offer, then receive{' '}
-                  <span className='font-semibold'>{offer.rules.cashbackPct}%</span> of your losses
-                  in the next
-                  {offer.rules.window.duration} {offer.rules.window.unit.toLowerCase()} as bonus
-                  credit
-                  {offer.rules.caps.maxBonusPerPlayerLifetime &&
-                    `, up to ${formatBalance(Number(offer.rules.caps.maxBonusPerPlayerLifetime))}`}
-                  .
+                  {fill(
+                    maxBonus
+                      ? t(
+                          'Claim this offer, then receive {pct} of your losses in the next {window} as bonus credit, up to {max}.'
+                        )
+                      : t(
+                          'Claim this offer, then receive {pct} of your losses in the next {window} as bonus credit.'
+                        ),
+                    { pct, window, max: maxBonus }
+                  )}
                 </p>
               )}
               {claim?.status === 'PENDING_TRIGGER' && (
                 <p className='mb-2 text-sm'>
-                  Accummulating <span className='font-semibold'>{offer.rules.cashbackPct}%</span> of
-                  your losses as bonus credit
-                  {offer.rules.caps.maxBonusPerPlayerLifetime &&
-                    `, up to ${formatBalance(Number(offer.rules.caps.maxBonusPerPlayerLifetime))}`}
-                  .
+                  {fill(
+                    maxBonus
+                      ? t('Accumulating {pct} of your losses as bonus credit, up to {max}.')
+                      : t('Accumulating {pct} of your losses as bonus credit.'),
+                    { pct, max: maxBonus }
+                  )}
                 </p>
               )}
               {claim?.status === 'ACTIVE' && (
                 <p className='mb-2 text-sm'>
-                  Bet{' '}
-                  <span className='text-primary'>
-                    {formatBalance(Number(claim.wageringRequired) - Number(claim.wageringProgress))}
-                  </span>{' '}
-                  more to withdraw your bonus.
+                  {fill(t('Bet {amount} more to withdraw your bonus.'), {
+                    amount: highlight(formatBalance(remaining)),
+                  })}
                 </p>
               )}
               <p className='mb-4 text-sm'>
-                Valid for{' '}
-                <span className='font-semibold'>
-                  {offer.slug.match('-slot-') ? 'Slot and Live Casino' : 'Sport Betting'}
-                </span>{' '}
-                only.
+                {fill(t('Valid for {scope} only.'), {
+                  scope: emphasis(
+                    // eslint-disable-next-line i18next/no-literal-string
+                    offer.slug.match('-slot-') ? t('Slot and Live Casino') : t('Sport Betting')
+                  ),
+                })}
               </p>
             </div>
             {claim?.status === 'ACTIVE' && (
               <div className='mt-6 mb-10 flex flex-nowrap items-start gap-4'>
                 <div className='flex flex-col items-center gap-2'>
-                  <span className='text-foreground/70 text-xs tracking-wider text-nowrap uppercase'>
-                    Bonus Balance
-                  </span>
+                  <span className={label}>{t('Bonus Balance')}</span>
                   <span className='text-primary text-lg leading-tight font-semibold'>
                     {formatBalance(Number(claim.bonusBalance))}
                   </span>
                 </div>
                 <div className='flex grow flex-col items-center gap-3'>
-                  <span className='text-foreground/70 text-xs tracking-wider text-nowrap uppercase'>
-                    Wagering Progress
-                  </span>
+                  <span className={label}>{t('Wagering Progress')}</span>
                   <div className='relative w-full'>
-                    <Progress
-                      className='h-4'
-                      value={
-                        (Number(claim.wageringProgress) / Number(claim.wageringRequired)) * 100
-                      }
-                    />
+                    <Progress className='h-4' value={wageringPct} />
                     <span className='absolute -bottom-5 w-full text-center text-xs'>
                       {formatBalance(Number(claim.wageringProgress))} /{' '}
                       {formatBalance(Number(claim.wageringRequired))}
@@ -338,21 +378,15 @@ const getDesc = (
             {claim?.status === 'PENDING_TRIGGER' && (
               <div className='mt-6 mb-10 flex flex-nowrap items-start gap-4'>
                 <div className='flex flex-1 flex-col items-center gap-2'>
-                  <span className='text-foreground/70 text-xs tracking-wider text-nowrap uppercase'>
-                    Reclaimed
-                  </span>
+                  <span className={label}>{t('Reclaimed')}</span>
                   <span className='text-accent text-lg leading-tight font-semibold'>
                     {formatBalance(Number(claim.bonusBalance))}
                   </span>
                 </div>
                 <div className='flex flex-1 flex-col items-center gap-2'>
-                  <span className='text-foreground/70 text-xs tracking-wider text-nowrap uppercase'>
-                    Time remaining
-                  </span>
+                  <span className={label}>{t('Time remaining')}</span>
                   <span className='text-foreground text-lg leading-tight font-semibold'>
-                    {Date.parse(date.toISOString()) < Date.now()
-                      ? 'Expired'
-                      : `${formatDistanceToNowStrict(date)} left`}
+                    {timeLeft(t, date)}
                   </span>
                 </div>
               </div>
@@ -361,14 +395,14 @@ const getDesc = (
             {!claim && (
               <div className='mb-8 flex gap-4'>
                 <Card className='flex-1 items-center justify-center gap-1 py-4'>
-                  <CardDescription className='text-foreground/60'>Duration</CardDescription>
-                  <CardTitle>
-                    {offer.rules.window.duration} {offer.rules.window.unit.toLowerCase()}
-                  </CardTitle>
+                  <CardDescription className='text-foreground/60'>{t('Duration')}</CardDescription>
+                  <CardTitle>{window}</CardTitle>
                 </Card>
                 {offer.rules.eligibility.minLifetimeDepositAmount && (
                   <Card className='flex-1 items-center justify-center gap-1 py-4'>
-                    <CardDescription className='text-foreground/60'>Min deposit</CardDescription>
+                    <CardDescription className='text-foreground/60'>
+                      {t('Min deposit')}
+                    </CardDescription>
                     <CardTitle>
                       {formatBalanceBasic(Number(offer.rules.eligibility.minLifetimeDepositAmount))}
                     </CardTitle>
@@ -376,7 +410,9 @@ const getDesc = (
                 )}
                 {offer.rules.caps.maxBonusPerClaim && (
                   <Card className='flex-1 items-center justify-center gap-1 py-4'>
-                    <CardDescription className='text-foreground/60'>Max bonus</CardDescription>
+                    <CardDescription className='text-foreground/60'>
+                      {t('Max bonus')}
+                    </CardDescription>
                     <CardTitle>
                       {formatBalanceBasic(Number(offer.rules.caps.maxBonusPerClaim))}
                     </CardTitle>
@@ -385,7 +421,9 @@ const getDesc = (
                 {!offer.rules.eligibility.minLifetimeDepositAmount &&
                   !offer.rules.caps.maxBonusPerClaim && (
                     <Card className='flex-1 items-center justify-center gap-1 py-4'>
-                      <CardDescription className='text-foreground/60'>Cashback</CardDescription>
+                      <CardDescription className='text-foreground/60'>
+                        {t('Cashback')}
+                      </CardDescription>
                       <CardTitle>{offer.rules.cashbackPct}%</CardTitle>
                     </Card>
                   )}
@@ -393,13 +431,13 @@ const getDesc = (
             )}
 
             <h2 className='text-accent mb-3 text-sm font-bold tracking-wider uppercase'>
-              Wagering Requirements
+              {t('Wagering Requirements')}
             </h2>
             <Card className='mb-6 p-3'>
               <ul className='space-y-1 text-sm'>
                 {!!offer.rules.wagering.bonusMultiplier && (
                   <li>
-                    Bonus Multiplier:{' '}
+                    {t('Bonus Multiplier:')}{' '}
                     <span className='text-primary font-semibold'>
                       &times;{offer.rules.wagering.bonusMultiplier}
                     </span>
@@ -407,7 +445,7 @@ const getDesc = (
                 )}
                 {!!offer.rules.wagering.principalMultiplier && (
                   <li>
-                    Principal Multiplier:{' '}
+                    {t('Principal Multiplier:')}{' '}
                     <span className='text-primary font-semibold'>
                       &times;{offer.rules.wagering.principalMultiplier}
                     </span>
@@ -423,45 +461,43 @@ const getDesc = (
                 'bg-accent text-accent-foreground pointer-events-none mb-2 w-full'
               )}
             >
-              Accruing Cashback
+              {t('Accruing Cashback')}
             </div>
           )}
         </>
       ),
     }
   }
-  if (offer.type === 'DEPOSIT_MATCH' && offer.slug.includes('-casino-welcome-bonus-'))
+  if (offer.type === 'DEPOSIT_MATCH' && offer.slug.includes('-casino-welcome-bonus-')) {
+    const pct = highlight(`${offer.rules.matchPct}%`)
+
     return {
       summary: (
         <>
           {claim?.status !== 'ACTIVE' && (
             <p className='text-foreground/70 mt-2 text-xs text-nowrap uppercase'>
-              double your deposit
+              {t('double your deposit')}
               <br />
-              up to {formatBalanceBasic(Number(offer.rules.caps.maxBonusPerClaim))}
+              {t('up to {amount}', {
+                amount: formatBalanceBasic(Number(offer.rules.caps.maxBonusPerClaim)),
+              })}
             </p>
           )}
 
           {claim?.status === 'ACTIVE' && (
             <>
               <div className='my-2 flex flex-col'>
-                <span className='text-foreground/70 text-xs tracking-wider text-nowrap uppercase'>
-                  Balance
-                </span>
+                <span className={label}>{t('Balance')}</span>
                 <span className='text-primary text-lg leading-tight font-semibold'>
                   {formatBalance(Number(claim.bonusBalance))}
                 </span>
               </div>
               <div className='flex w-full flex-col items-center gap-1.5'>
-                <Progress
-                  value={(Number(claim.wageringProgress) / Number(claim.wageringRequired)) * 100}
-                />
+                <Progress value={wageringPct} />
                 <div className='text-foreground text-center text-xs leading-none text-nowrap'>
-                  bet{' '}
-                  <span className='text-primary'>
-                    {formatBalance(Number(claim.wageringRequired) - Number(claim.wageringProgress))}
-                  </span>{' '}
-                  to unlock
+                  {fill(t('bet {amount} to unlock'), {
+                    amount: highlight(formatBalance(remaining)),
+                  })}
                 </div>
               </div>
             </>
@@ -474,7 +510,7 @@ const getDesc = (
                 'bg-accent text-accent-foreground pointer-events-none mt-2 text-xs font-semibold uppercase'
               )}
             >
-              Awaiting deposit
+              {t('Awaiting deposit')}
             </div>
           )}
         </>
@@ -483,57 +519,51 @@ const getDesc = (
         <>
           <section className='mb-8'>
             <h2 className='text-accent mb-3 text-sm font-bold tracking-wider uppercase'>
-              {claim ? 'Offer Claimed' : 'Overview'}
+              {claim ? t('Offer Claimed') : t('Overview')}
             </h2>
             <div>
               {!claim && (
                 <p className='mb-2 text-sm'>
-                  Claim this offer, then make a deposit to receive{' '}
-                  <span className='text-primary'>{offer.rules.matchPct}%</span> of your deposit as
-                  bonus credit.
+                  {fill(
+                    t(
+                      'Claim this offer, then make a deposit to receive {pct} of your deposit as bonus credit.'
+                    ),
+                    { pct }
+                  )}
                 </p>
               )}
               {claim?.status === 'PENDING_TRIGGER' && (
                 <p className='mb-2 text-sm'>
-                  Make a deposit to receive{' '}
-                  <span className='text-primary'>{offer.rules.matchPct}%</span> of your deposit as
-                  bonus credit.
+                  {fill(t('Make a deposit to receive {pct} of your deposit as bonus credit.'), {
+                    pct,
+                  })}
                 </p>
               )}
               {claim?.status === 'ACTIVE' && (
                 <p className='mb-2 text-sm'>
-                  Bet{' '}
-                  <span className='text-primary'>
-                    {formatBalance(Number(claim.wageringRequired) - Number(claim.wageringProgress))}
-                  </span>{' '}
-                  more to withdraw your bonus.
+                  {fill(t('Bet {amount} more to withdraw your bonus.'), {
+                    amount: highlight(formatBalance(remaining)),
+                  })}
                 </p>
               )}
               <p className='mb-4 text-sm'>
-                Valid for <span className='font-semibold'>Slot and Live Casino</span> only.
+                {fill(t('Valid for {scope} only.'), {
+                  scope: emphasis(t('Slot and Live Casino')),
+                })}
               </p>
             </div>
             {claim?.status === 'ACTIVE' ? (
               <div className='mt-6 mb-10 flex flex-nowrap items-start gap-4'>
                 <div className='flex flex-col items-center gap-2'>
-                  <span className='text-foreground/70 text-xs tracking-wider text-nowrap uppercase'>
-                    Bonus Balance
-                  </span>
+                  <span className={label}>{t('Bonus Balance')}</span>
                   <span className='text-primary text-lg leading-tight font-semibold'>
                     {formatBalance(Number(claim.bonusBalance))}
                   </span>
                 </div>
                 <div className='flex grow flex-col items-center gap-3'>
-                  <span className='text-foreground/70 text-xs tracking-wider text-nowrap uppercase'>
-                    Wagering Progress
-                  </span>
+                  <span className={label}>{t('Wagering Progress')}</span>
                   <div className='relative w-full'>
-                    <Progress
-                      className='h-4'
-                      value={
-                        (Number(claim.wageringProgress) / Number(claim.wageringRequired)) * 100
-                      }
-                    />
+                    <Progress className='h-4' value={wageringPct} />
                     <span className='absolute -bottom-5 w-full text-center text-xs'>
                       {formatBalance(Number(claim.wageringProgress))} /{' '}
                       {formatBalance(Number(claim.wageringRequired))}
@@ -544,13 +574,15 @@ const getDesc = (
             ) : (
               <div className='mb-8 flex gap-4'>
                 <Card className='flex-1 items-center justify-center gap-1 py-4'>
-                  <CardDescription className='text-foreground/60'>Min deposit</CardDescription>
+                  <CardDescription className='text-foreground/60'>
+                    {t('Min deposit')}
+                  </CardDescription>
                   <CardTitle>
                     {formatBalanceBasic(Number(offer.rules.triggerGuard.minAmount))}
                   </CardTitle>
                 </Card>
                 <Card className='flex-1 items-center justify-center gap-1 py-4'>
-                  <CardDescription className='text-foreground/60'>Max bonus</CardDescription>
+                  <CardDescription className='text-foreground/60'>{t('Max bonus')}</CardDescription>
                   <CardTitle>
                     {formatBalanceBasic(Number(offer.rules.caps.maxBonusPerClaim))}
                   </CardTitle>
@@ -558,13 +590,13 @@ const getDesc = (
               </div>
             )}
             <h2 className='text-accent mb-3 text-sm font-bold tracking-wider uppercase'>
-              Wagering Requirements
+              {t('Wagering Requirements')}
             </h2>
             <Card className='mb-6 p-3'>
               <ul className='space-y-1 text-sm'>
                 {offer.rules.wagering.bonusMultiplier && (
                   <li>
-                    Bonus Multiplier:{' '}
+                    {t('Bonus Multiplier:')}{' '}
                     <span className='text-primary font-semibold'>
                       &times;{offer.rules.wagering.bonusMultiplier}
                     </span>
@@ -572,7 +604,7 @@ const getDesc = (
                 )}
                 {offer.rules.wagering.principalMultiplier && (
                   <li>
-                    Principal Multiplier:{' '}
+                    {t('Principal Multiplier:')}{' '}
                     <span className='text-primary font-semibold'>
                       &times;{offer.rules.wagering.principalMultiplier}
                     </span>
@@ -588,11 +620,12 @@ const getDesc = (
                 'bg-accent text-accent-foreground pointer-events-none mb-2 w-full'
               )}
             >
-              Awaiting deposit
+              {t('Awaiting deposit')}
             </div>
           )}
         </>
       ),
     }
+  }
   return {}
 }

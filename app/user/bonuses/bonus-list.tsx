@@ -1,14 +1,18 @@
 'use client'
 import { useQuery } from '@tanstack/react-query'
+import { useSetAtom } from 'jotai'
 import { AlertCircleIcon } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useRouter } from 'next/navigation'
-import { Activity } from 'react'
+import { Activity, useEffect } from 'react'
 import { TbGiftOff } from 'react-icons/tb'
 import Offer from '@/app/user/bonuses/offer'
 import { feedQuery } from '@/app/user/context'
+import { loginDialogOpenAtom } from '@/components/login-dialog'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useT, useUser } from '@/context/providers'
+import { isAuthError } from '@/lib/utils'
 import type { User } from '@/types'
 
 export default function BonusList(props: { user: User }) {
@@ -21,7 +25,18 @@ export default function BonusList(props: { user: User }) {
     queryFn: feedQuery,
   })
   const router = useRouter()
-  // TODO: less friction; in case of Unauthorised, perhaps show login popup
+  const { clearUser } = useUser()
+  const setLoginOpen = useSetAtom(loginDialogOpenAtom)
+
+  // an expired session surfaces as a fetch error: drop the stale user and prompt a re-login
+  // instead of leaving the person with a "Retry" button that can't succeed
+  useEffect(() => {
+    if (!error || !isAuthError(error)) return
+    clearUser()
+    setLoginOpen(true)
+  }, [error, clearUser, setLoginOpen])
+
+  const t = useT()
 
   if (isPending)
     return (
@@ -55,15 +70,15 @@ export default function BonusList(props: { user: User }) {
           >
             <div className='flex items-center gap-3'>
               <AlertCircleIcon className='size-5 shrink-0' />
-              <p className='text-sm'>{error?.message || 'Something went wrong.'}</p>
+              <p className='text-sm'>{t(error?.message || 'Something went wrong.')}</p>
             </div>
             <Button variant='outline' onClick={() => router.refresh()}>
-              Retry
+              {t('Retry')}
             </Button>
           </motion.div>
         </Activity>
         <TbGiftOff className='size-40 stroke-[0.8]' />
-        <div>No bonuses</div>
+        <div>{t('No bonuses')}</div>
       </motion.div>
     )
 
@@ -77,10 +92,10 @@ export default function BonusList(props: { user: User }) {
         >
           <div className='flex items-center gap-3'>
             <AlertCircleIcon className='size-5 shrink-0' />
-            <p className='text-sm'>{error?.message || 'Something went wrong.'}</p>
+            <p className='text-sm'>{t(error?.message || 'Something went wrong.')}</p>
           </div>
           <Button variant='outline' onClick={() => router.refresh()}>
-            Retry
+            {t('Retry')}
           </Button>
         </motion.div>
       </Activity>

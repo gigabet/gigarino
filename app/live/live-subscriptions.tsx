@@ -22,7 +22,6 @@ const oddsSubscription = graphql`
   }
 `
 
-// FIXME
 const stateSubscription = graphql`
   subscription LiveStateSubscription($eventIds: [ID!]!) {
     eventStateUpdated(eventIds: $eventIds) {

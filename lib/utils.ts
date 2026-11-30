@@ -133,7 +133,8 @@ export function nCk(n: number, k: number): number {
 // HACK: best-effort detection of an auth/session error surfaced through Relay
 export function isAuthError(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error)
-  return /logg|auth|401|token|expired/i.test(message)
+  // "Account is <status>" = the guard rejecting a session whose account was suspended/closed
+  return /logg|auth|401|token|expired|^account is /i.test(message)
 }
 
 export function stringToHue(input: string): number {
