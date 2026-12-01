@@ -17,7 +17,7 @@
   },
   "{n} Games": {
     "de": "{n} Spiele",
-    "tr": "{n} Oyun"
+    "tr": "{n} Oyunlar"
   },
   "{n} invalid bets.": {
     "de": "{n} ungültige Wetten.",
@@ -57,15 +57,15 @@
   },
   "1. Half": {
     "de": "1. Halbzeit",
-    "tr": "1. Yarı"
+    "tr": "1.Yarı"
   },
   "1. Period": {
     "de": "1. Periode",
-    "tr": "1. Periyot"
+    "tr": "1 Periyot"
   },
   "1. Set": {
     "de": "1. Satz",
-    "tr": "1. Set"
+    "tr": "1.Set"
   },
   "½L": {
     "de": "½N",
@@ -825,7 +825,7 @@
   },
   "Halftime": {
     "de": "Halbzeit",
-    "tr": "İlk yarı"
+    "tr": "Devre"
   },
   "Handicap": {
     "de": "Handicap",
@@ -1033,7 +1033,7 @@
   },
   "My Tickets": {
     "de": "Tickets",
-    "tr": "Biletlerim"
+    "tr": "Kuponlarım"
   },
   "new": {
     "de": "neu",
