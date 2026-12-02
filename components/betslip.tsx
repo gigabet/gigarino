@@ -973,8 +973,10 @@ function Tip(props: { item: Tip$key }) {
   const up = changed && Number(data.price) > Number(data.expectedPrice)
   const blocked = data.availability !== 'AVAILABLE'
 
-  const { base, line } = splitMarketName(data.marketName)
+  const { base } = splitMarketName(data.marketName)
   const marketLabel = MARKET_NAME[base] ? t(MARKET_NAME[base]) : base
+  // the line (handicap/total) is already part of the pick label
+  const pick = getLabel(data.eventName, data.key, data.name, data.marketName, t) ?? '—'
 
   return (
     <div
@@ -1010,23 +1012,38 @@ function Tip(props: { item: Tip$key }) {
           </button>
         )}
         <div className='min-w-0 flex-1'>
+          {/* market + pick share the line when they fit; otherwise the pick wraps whole to a 2nd line */}
           <p
+            title={marketLabel ? `${marketLabel}: ${pick}` : pick}
             className={cn(
-              'truncate text-sm leading-tight font-bold',
-              blocked ? 'text-secondary line-through' : 'text-brand'
+              'flex min-w-0 flex-wrap items-baseline gap-x-1 text-sm leading-tight',
+              blocked && 'text-secondary'
             )}
           >
-            {getLabel(data.eventName, data.key, data.name, data.marketName, t) ?? '—'}
-          </p>
-          <p className='text-secondary mt-0.5 flex min-w-0 items-baseline gap-1.5 text-[0.7rem] leading-tight'>
             {marketLabel && (
-              <span className='text-foreground/80 max-w-[65%] shrink-0 truncate text-xs font-medium'>
-                {marketLabel}
-                {line ? ` ${line}` : ''}
+              <span
+                className={cn(
+                  'max-w-full truncate font-medium',
+                  blocked ? 'line-through' : 'text-foreground/70'
+                )}
+              >
+                {marketLabel}:
               </span>
             )}
-            {data.eventName && <span className='min-w-0 truncate'>{data.eventName}</span>}
+            <span
+              className={cn(
+                'max-w-full truncate font-bold',
+                blocked ? 'line-through' : 'text-brand'
+              )}
+            >
+              {pick}
+            </span>
           </p>
+          {data.eventName && (
+            <p className='text-secondary mt-0.5 truncate text-[0.7rem] leading-tight'>
+              {data.eventName}
+            </p>
+          )}
         </div>
 
         <span className='text-foreground flex shrink-0 items-center gap-1 font-mono text-sm font-semibold'>
