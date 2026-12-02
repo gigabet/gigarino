@@ -176,7 +176,7 @@ export function SidebarSkeleton() {
   const t = useT()
   return (
     <>
-      <div className='bg-background border-line sticky top-20 z-20 -mx-4 -mt-8 flex gap-2 border-b px-4 py-2 sm:-mx-6 sm:px-6 lg:hidden'>
+      <div className='bg-background border-line sticky top-20 z-20 -mx-4 -mt-8 flex gap-2 overflow-hidden border-b px-4 py-2 sm:-mx-6 sm:px-6 lg:hidden'>
         {Array(6)
           .fill(6)
           .map((_, i) => (

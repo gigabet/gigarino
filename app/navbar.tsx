@@ -60,11 +60,11 @@ export default function Navbar(props: { token: string | undefined }) {
   return (
     <>
       <header className='bg-background/90 not-dark:panel not-dark:panel-ink border-line sticky top-0 right-0 left-0 z-50 border-b backdrop-blur-xl transition-all duration-500'>
-        <div className='mx-auto max-w-480 px-6 lg:px-8'>
+        <div className='mx-auto max-w-480 px-4 sm:px-6 lg:px-8'>
           {/* Top Bar */}
           <div className={cx(NAVBAR_HEIGHT, 'flex items-center justify-between py-3')}>
             {/* Left Section */}
-            <div className='flex items-center gap-4'>
+            <div className='flex shrink-0 items-center gap-4'>
               <Link href='/' className='group'>
                 <Logo />
               </Link>
@@ -104,7 +104,7 @@ export default function Navbar(props: { token: string | undefined }) {
             </div>
 
             {/* Right Actions */}
-            <div className='flex items-center gap-2 sm:gap-3'>
+            <div className='flex min-w-0 items-center gap-1 sm:gap-3'>
               <Search />
               <ThemeToggle />
 
@@ -125,7 +125,7 @@ export default function Navbar(props: { token: string | undefined }) {
                         <span className='text-foreground hidden text-sm font-medium md:block'>
                           {user.displayName}
                         </span>
-                        <ChevronDownIcon className='text-secondary size-4' />
+                        <ChevronDownIcon className='text-secondary hidden size-4 sm:block' />
                       </button>
                     </DropdownMenu.Trigger>
                     <DropdownMenu.Content align='end' className='w-56'>
@@ -218,7 +218,7 @@ function BalanceDisplay(props: { token: string; wallet: Wallet }) {
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      className='border-brand/30 bg-primary/10 flex items-center gap-2 rounded-full border px-3 py-1.5'
+      className='border-brand/30 bg-primary/10 flex shrink-0 items-center gap-2 rounded-full border px-2 py-1 sm:px-3 sm:py-1.5'
     >
       <span className='text-brand text-xs font-semibold sm:text-sm'>
         {formatBalance(Number(balance))}

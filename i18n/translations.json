@@ -915,6 +915,10 @@
     "de": "N",
     "tr": "M"
   },
+  "Language": {
+    "de": "Sprache",
+    "tr": "Dil"
+  },
   "Last {n} meetings": {
     "de": "Letzte {n} Duelle",
     "tr": "Son {n} karşılaşma"
@@ -1334,6 +1338,10 @@
   "Potential payout": {
     "de": "Möglicher Gewinn",
     "tr": "Olası kazanç"
+  },
+  "Preferences": {
+    "de": "Einstellungen",
+    "tr": "Tercihler"
   },
   "Price error corrected": {
     "de": "Preisfehler korrigiert",

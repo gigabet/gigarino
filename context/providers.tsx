@@ -6,6 +6,7 @@ import { atom, useAtomValue } from 'jotai'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { graphql, requestSubscription, useRelayEnvironment } from 'react-relay'
 import { BarLoader } from 'react-spinners'
+import { createOperationDescriptor, getRequest } from 'relay-runtime'
 import { Toaster } from '@/components/ui/sonner'
 import { betslipInputAtom, useActiveBoost } from '@/context/betslip'
 import type {
@@ -178,14 +179,23 @@ export function BetslipQuoteProvider({ children }: { children: React.ReactNode }
       return
     }
 
+    const variables = { input: boostId ? { ...betslipInput, boostId } : betslipInput }
+    // subscription payloads aren't retained by Relay, so the next GC (e.g. a query disposed by
+    // router.refresh() on locale switch) would delete the quote we still hold a ref to
+    const retained = environment.retain(
+      createOperationDescriptor(getRequest(betslipSubscription), variables)
+    )
     const { dispose } = requestSubscription<BetslipSubscription>(environment, {
       subscription: betslipSubscription,
-      variables: { input: boostId ? { ...betslipInput, boostId } : betslipInput },
+      variables,
       onNext: response => setQuote(response?.betslipUpdated ?? null),
       onError: (err: Error) => console.error('[betslip] subscription failed', err),
     })
 
-    return dispose
+    return () => {
+      dispose()
+      retained.dispose()
+    }
   }, [environment, betslipInput, boostId])
 
   return <BetslipQuoteContext.Provider value={quote}>{children}</BetslipQuoteContext.Provider>

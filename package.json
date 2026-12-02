@@ -78,7 +78,7 @@
     "vaul": "^1.1.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.3",
+    "@biomejs/biome": "2.6.9",
     "@chromatic-com/storybook": "^5.6.0",
     "@eslint/js": "^10.0.1",
     "@storybook/addon-a11y": "^10.6.9",

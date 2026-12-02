@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { cn } from '@/lib/utils'
 
 const LOCALES = [
   { code: 'en', label: 'English' },
@@ -17,7 +18,8 @@ const LOCALES = [
   { code: 'tr', label: 'Türkçe' },
 ]
 
-export function LocaleSwitcher({ current }: { current: string }) {
+/** `field`: a regular form select (account preferences) instead of the footer's inline text. */
+export function LocaleSwitcher({ current, field }: { current: string; field?: boolean }) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
 
@@ -33,14 +35,18 @@ export function LocaleSwitcher({ current }: { current: string }) {
     <Select value={current} onValueChange={handleChange} disabled={isPending}>
       <SelectTrigger
         size='sm'
-        className='hover:text-brand data-[state=open]:text-brand text-subtle h-auto gap-1.5 border-none bg-transparent p-0 text-xs shadow-none transition-colors'
+        className={cn(
+          field
+            ? 'w-full max-w-60'
+            : 'hover:text-brand data-[state=open]:text-brand text-subtle h-auto gap-1.5 border-none bg-transparent p-0 text-xs shadow-none transition-colors dark:bg-transparent dark:hover:bg-transparent'
+        )}
       >
         <GlobeIcon className='size-3.5' />
         <SelectValue>{currentLabel}</SelectValue>
       </SelectTrigger>
       <SelectContent
-        side='top'
-        align='end'
+        side={field ? 'bottom' : 'top'}
+        align={field ? 'start' : 'end'}
         position='popper'
         sideOffset={8}
         className='bg-surface border-line-2 min-w-32 text-xs'
