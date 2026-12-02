@@ -71,13 +71,13 @@ export default function HeroBanner() {
             filter: `blur(60px)`,
           }}
         />
-        <div className='bg-brand/10 animate-float absolute top-20 left-10 h-32 w-32 rounded-full blur-3xl'></div>
+        <div className='bg-primary/10 animate-float absolute top-20 left-10 h-32 w-32 rounded-full blur-3xl'></div>
         <div
           className='bg-purple-accent/10 animate-float absolute right-10 bottom-20 h-40 w-40 rounded-full blur-3xl'
           style={{ animationDelay: '1s' }}
         />
         <div
-          className='bg-brand/5 animate-float absolute top-1/3 right-1/4 h-24 w-24 rounded-full blur-2xl'
+          className='bg-primary/5 animate-float absolute top-1/3 right-1/4 h-24 w-24 rounded-full blur-2xl'
           style={{ animationDelay: '2s' }}
         />
         <div
@@ -133,7 +133,7 @@ export default function HeroBanner() {
       <div className='relative mx-auto max-w-4xl px-4 text-center'>
         <div
           className={cx(
-            'bg-brand/10 border-brand/30 mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 transition-all duration-700',
+            'bg-primary/10 border-brand/30 mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 transition-all duration-700',
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
           )}
         >
@@ -185,7 +185,7 @@ export default function HeroBanner() {
           )}
         >
           <div className='text-secondary flex items-center gap-2'>
-            <div className='bg-brand/10 flex h-8 w-8 items-center justify-center rounded-full'>
+            <div className='bg-primary/10 flex h-8 w-8 items-center justify-center rounded-full'>
               <ShieldCheckIcon className='text-brand size-4' />
             </div>
             <span className='text-sm'>
@@ -193,7 +193,7 @@ export default function HeroBanner() {
             </span>
           </div>
           <div className='text-secondary flex items-center gap-2'>
-            <div className='bg-brand/10 flex h-8 w-8 items-center justify-center rounded-full'>
+            <div className='bg-primary/10 flex h-8 w-8 items-center justify-center rounded-full'>
               <ZapIcon className='text-brand size-4' />
             </div>
             <span className='text-sm'>{t('Fast Payouts')}</span>

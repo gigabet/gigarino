@@ -285,10 +285,10 @@ function FullSidebarContent(props: {
         collapsible
         className='flex flex-col gap-2'
       >
-        <div className='bg-surface sport-texture overflow-hidden rounded-xl'>
+        <div className='bg-surface sport-texture overflow-hidden rounded-xl not-dark:hover:ring-line-2 not-dark:hover:ring-1 not-dark:hover:ring-inset'>
           <Link
             href='/'
-            className='group hover:bg-foreground/4 data-[state=open]:bg-foreground/4 flex w-full items-center gap-2 px-4 py-3 transition-colors'
+            className='group dark:hover:bg-foreground/4 data-[state=open]:bg-foreground/4 flex w-full items-center gap-2 px-4 py-3 transition-colors'
             prefetch={true}
           >
             <SportIconBadge sport='highlights' size='sm' />
@@ -346,11 +346,11 @@ function Sport(props: { sport: SidebarSport$key }) {
       data-slot='accordion-item'
       key={data.key}
       value={data.key}
-      className='bg-surface sport-texture overflow-hidden rounded-xl'
+      className='bg-surface sport-texture overflow-hidden rounded-xl not-dark:hover:ring-line-2 not-dark:hover:ring-1 not-dark:hover:ring-inset'
     >
       <Accordion.Trigger
         data-slot='accordion-trigger'
-        className='group hover:bg-foreground/4 data-[state=open]:bg-foreground/4 flex w-full items-center gap-2 px-4 py-3 transition-colors'
+        className='group dark:hover:bg-foreground/4 data-[state=open]:bg-foreground/4 flex w-full items-center gap-2 px-4 py-3 transition-colors'
         onFocus={() => loadQuery({ key: data.key })}
         onMouseDown={() => loadQuery({ key: data.key })}
       >

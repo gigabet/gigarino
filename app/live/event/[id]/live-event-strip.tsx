@@ -43,7 +43,7 @@ export default function LiveEventStrip(props: { event: LiveEventStrip$key; activ
       className={cn(
         'relative flex flex-col gap-2 rounded-xl border p-3 transition-colors',
         props.active
-          ? 'border-brand bg-brand-tint glow-sm'
+          ? 'border-brand bg-brand-tint glow-sm not-dark:bg-surface not-dark:ring-primary not-dark:border-transparent not-dark:ring-2 not-dark:ring-inset'
           : 'border-control-border bg-control hover:border-line-3',
         data.tradingStatus === 'SUSPENDED' && 'opacity-60'
       )}
@@ -64,7 +64,7 @@ export default function LiveEventStrip(props: { event: LiveEventStrip$key; activ
         </div>
         <div className='flex min-w-0 justify-between gap-2'>
           <LiveTeams event={data} />
-          <LiveScore event={data} />
+          <LiveScore event={data} compact />
         </div>
       </Link>
 
@@ -141,8 +141,8 @@ function LiveStripOdd(props: { outcome: LiveStripOdd$key; suspended: boolean }) 
       disabled={props.suspended || outcome.status !== 'OPEN'}
       suppressHydrationWarning
       className={cn(
-        'group/odd hover:bg-brand-tint hover:border-brand/60 data-[state=on]:border-brand data-[state=on]:bg-brand-tint border-control-border bg-control flex flex-1 flex-col items-center justify-center gap-0.5 rounded-lg border py-1.5 transition-all disabled:pointer-events-none disabled:opacity-40',
-        'data-[state=on]:glow-sm',
+        'group/odd not-data-[state=on]:not-dark:hover:bg-foreground/8 not-data-[state=on]:not-dark:hover:border-line-3 dark:hover:bg-brand-tint dark:hover:border-brand/60 data-[state=on]:border-brand data-[state=on]:bg-brand-tint not-dark:data-[state=on]:panel not-dark:data-[state=on]:panel-lime not-dark:data-[state=on]:border-line-2 border-control-border bg-control flex flex-1 flex-col items-center justify-center gap-0.5 rounded-lg border py-1.5 transition-all disabled:pointer-events-none disabled:opacity-40',
+        'dark:data-[state=on]:glow-sm',
         upDown === 'up' && 'animate-odds-flash-up',
         upDown === 'down' && 'animate-odds-flash-down'
       )}

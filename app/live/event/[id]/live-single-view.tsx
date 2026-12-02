@@ -241,13 +241,18 @@ function ServingIndicator(props: { event: ServingIndicator$key; side: 'HOME' | '
       fragment ServingIndicator on Event {
         status
         serving
+        sport {
+          key
+        }
       }
     `,
     props.event
   )
 
   if (!data.serving) return null
-  return <ServeDot active={data.status === 'LIVE' && data.serving === props.side} />
+  return (
+    <ServeDot active={data.status === 'LIVE' && data.serving === props.side} sport={data.sport.key} />
+  )
 }
 
 function LiveScoreboard(props: { event: LiveScoreboard$key }) {

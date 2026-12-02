@@ -323,20 +323,29 @@ type Side = 'home' | 'away'
 
 const TEAM = {
   home: {
-    dot: 'bg-brand',
+    // light: brand text is ink, so the home side's fills are the lime itself
+    dot: 'bg-brand not-dark:bg-primary',
     text: 'text-brand',
-    bar: 'bg-brand',
-    barDim: 'bg-brand/30',
-    pill: 'bg-brand/10 text-brand',
-    tint: 'bg-brand/10',
+    bar: 'bg-brand not-dark:bg-primary',
+    barDim: 'bg-primary/30',
+    pill: 'bg-primary/10 text-brand not-dark:bg-primary not-dark:text-primary-foreground',
+    // Row highlight, on the cells (*:): Chrome doesn't paint a row background behind the
+    // position:relative # cell. hover:bg-transparent replaces TableRow's hover:bg-muted, which
+    // would muddy it. Light: lime needs ~3x violet's alpha to read as strongly on white.
+    tint: '*:bg-primary/10 not-dark:*:bg-primary/30 hover:bg-transparent',
+    // name + dot on the tinted row: lime vanishes into the lime tint in light, so a deeper lime
+    rowText: 'text-brand not-dark:text-lime-deep',
+    rowDot: 'bg-brand not-dark:bg-lime-deep',
   },
   away: {
     dot: 'bg-purple-accent',
     text: 'text-purple-accent',
     bar: 'bg-purple-accent',
     barDim: 'bg-purple-accent/30',
-    pill: 'bg-purple-accent/15 text-purple-accent',
-    tint: 'bg-purple-accent/15',
+    pill: 'bg-purple-accent/15 text-purple-accent not-dark:bg-purple-accent not-dark:text-white',
+    tint: '*:bg-purple-accent/15 not-dark:*:bg-purple-accent/12 hover:bg-transparent',
+    rowText: 'text-purple-accent',
+    rowDot: 'bg-purple-accent',
   },
   draw: {
     dot: 'bg-foreground/40',
@@ -344,7 +353,9 @@ const TEAM = {
     bar: 'bg-foreground/30',
     barDim: 'bg-foreground/15',
     pill: 'bg-foreground/10 text-foreground/70',
-    tint: 'bg-foreground/10',
+    tint: '*:bg-foreground/10 hover:bg-transparent',
+    rowText: 'text-foreground',
+    rowDot: 'bg-foreground/40',
   },
 } as const
 
@@ -847,9 +858,12 @@ function IncidentIcon(props: {
 }) {
   switch (props.type) {
     case 'RED_CARD':
-      return <span className='bg-danger h-3.5 w-2.5 shrink-0 rounded-xs' />
+      return <span className='bg-danger h-3.5 w-2.5 shrink-0 rounded-[2px]' />
     case 'YELLOW_CARD':
-      return <span className='bg-warning h-3.5 w-2.5 shrink-0 rounded-xs' />
+      // light: --warning is a readable amber (brown as a fill); a card is the referee's yellow
+      return (
+        <span className='bg-warning not-dark:bg-card-yellow h-3.5 w-2.5 shrink-0 rounded-[2px] not-dark:shadow-[inset_0_0_0_1px_oklch(0%_0_0/0.08)]' />
+      )
     case 'CORNER':
       return <FlagTriangleRightIcon className='text-secondary size-4 shrink-0' />
     case 'PENALTY':
@@ -1060,7 +1074,14 @@ function H2HRow(props: { match: StatisticsWidgetPastMatch$key }) {
 
 // Zones are free text ("Champions League", "Relegation"), so each distinct one in a table gets the
 // next colour in order of first appearance, and the legend underneath says which is which.
-const ZONE_COLORS = ['bg-success', 'bg-warning', 'bg-danger', 'bg-fuchsia-400', 'bg-info']
+// light: vivid fills, not the status tokens (those are darkened for text, so as bars they go muddy)
+const ZONE_COLORS = [
+  'bg-success not-dark:bg-emerald-500',
+  'bg-warning not-dark:bg-amber-400',
+  'bg-danger not-dark:bg-red-500',
+  'bg-fuchsia-400 not-dark:bg-fuchsia-500',
+  'bg-info not-dark:bg-sky-500',
+]
 
 /** Which of the event's teams a table row is, if either. */
 const rowSide = (teamName: string, home: string, away: string): Side | null =>
@@ -1206,11 +1227,11 @@ function TableGroup(props: {
                 <TableCell
                   className={cn(
                     'text-foreground max-w-40 truncate px-1 py-1.5 font-medium',
-                    side && TEAM[side].text
+                    side && TEAM[side].rowText
                   )}
                 >
                   {side && (
-                    <span className={cn('mr-2 inline-block size-2 rounded-full', TEAM[side].dot)} />
+                    <span className={cn('mr-2 inline-block size-2 rounded-full', TEAM[side].rowDot)} />
                   )}
                   {row.teamName}
                 </TableCell>

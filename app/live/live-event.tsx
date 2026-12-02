@@ -313,7 +313,7 @@ function RedCardMark(props: { count: number | undefined }) {
       aria-label={t('Red cards')}
       className='flex shrink-0 items-center gap-0.5 text-[0.65rem] font-bold'
     >
-      <span className='bg-danger h-3 w-2 rounded-[1px]' />
+      <span className='bg-danger h-3 w-2 rounded-[2px]' />
       {props.count > 1 && props.count}
     </span>
   )
@@ -333,7 +333,9 @@ function Column(props: { home: React.ReactNode; away: React.ReactNode; className
 
 // scored in sets: the period columns already show them, and the feed's total is unreliable
 export const SET_SPORTS = new Set(['tennis', 'etennis', 'volleyball', 'table-tennis'])
-export function LiveScore(props: { event: LiveScore$key }) {
+/** `compact` (sidebar strip): the phone layout at every width, i.e. the running score only, plus
+ * the set in play for set sports; no half/quarter columns. */
+export function LiveScore(props: { event: LiveScore$key; compact?: boolean }) {
   const t = useT()
   const data = useFragment(
     graphql`
@@ -373,14 +375,14 @@ export function LiveScore(props: { event: LiveScore$key }) {
     <div className='relative ml-auto flex shrink-0 items-start gap-2 pl-3 font-mono font-semibold sm:gap-3'>
       {live && data.serving && (
         <Column
-          home={<ServeDot active={data.serving === 'HOME'} />}
-          away={<ServeDot active={data.serving === 'AWAY'} />}
+          home={<ServeDot active={data.serving === 'HOME'} sport={data.sport.key} />}
+          away={<ServeDot active={data.serving === 'AWAY'} sport={data.sport.key} />}
           // phones: sit in the gutter left of the scores instead of taking width from the names
           className='max-sm:absolute max-sm:top-0 max-sm:left-0'
         />
       )}
 
-      {data.periodScores.length > 0 && (
+      {data.periodScores.length > 0 && !(props.compact && !inSets) && (
         <div
           className={cn(
             'text-secondary flex gap-1.5 text-xs font-normal sm:gap-2',
@@ -388,18 +390,20 @@ export function LiveScore(props: { event: LiveScore$key }) {
             !inSets && 'max-sm:hidden'
           )}
         >
-          {data.periodScores.map((p, i) => (
-            <Column
-              key={p.period}
-              home={p.home}
-              away={p.away}
-              className={cn(
-                emphasiseLast && i === current && 'text-foreground font-semibold',
-                // sets: on phones only the set in play stays
-                inSets && i !== current && 'max-sm:hidden'
-              )}
-            />
-          ))}
+          {data.periodScores.map((p, i) =>
+            // sets: on phones (and when compact) only the set in play stays
+            props.compact && i !== current ? null : (
+              <Column
+                key={p.period}
+                home={p.home}
+                away={p.away}
+                className={cn(
+                  emphasiseLast && i === current && 'text-foreground font-semibold',
+                  inSets && i !== current && 'max-sm:hidden'
+                )}
+              />
+            )
+          )}
         </div>
       )}
 
@@ -408,7 +412,7 @@ export function LiveScore(props: { event: LiveScore$key }) {
           {tiebreak && (
             <span
               title={t('Tiebreak')}
-              className='bg-brand/15 text-brand absolute -top-3.5 left-3 rounded px-1 text-[0.55rem] leading-4 font-bold tracking-wide uppercase'
+              className='bg-primary/15 text-brand not-dark:bg-primary not-dark:text-primary-foreground absolute -top-3.5 left-3 rounded px-1 text-[0.55rem] leading-4 font-bold tracking-wide uppercase'
             >
               {t('TB')}
             </span>

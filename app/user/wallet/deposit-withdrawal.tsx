@@ -154,7 +154,7 @@ function DepositForm() {
             onClick={() => setSelectedMethod(method.id)}
             className={`rounded-xl border p-4 text-left transition-all ${
               selectedMethod === method.id
-                ? 'border-brand bg-brand/10'
+                ? 'border-brand bg-primary/10 not-dark:panel not-dark:panel-lime not-dark:border-transparent'
                 : 'bg-background border-line-2 hover:border-line-3'
             }`}
           >
@@ -204,7 +204,7 @@ function DepositForm() {
 
       {/* Error Message */}
       {!!depositState.error && (
-        <div className='border-danger/30 bg-danger/10 mb-4 flex items-center gap-2 rounded-lg border p-3'>
+        <div className='border-danger/30 bg-danger/10 not-dark:panel not-dark:panel-danger mb-4 flex items-center gap-2 rounded-lg border p-3 not-dark:border-transparent'>
           <AlertCircleIcon className='text-danger size-4' />
           <span className='text-danger text-sm'>{depositState.error}</span>
         </div>
@@ -269,7 +269,7 @@ function WithdrawForm(props: { balance: number }) {
             onClick={() => setSelectedMethod(method.id)}
             className={`rounded-xl border p-4 text-left transition-all ${
               selectedMethod === method.id
-                ? 'border-brand bg-brand/10'
+                ? 'border-brand bg-primary/10 not-dark:panel not-dark:panel-lime not-dark:border-transparent'
                 : 'bg-background border-line-2 hover:border-line-3'
             }`}
           >
@@ -326,7 +326,7 @@ function WithdrawForm(props: { balance: number }) {
 
       {/* Error Message */}
       {!!withdrawState.error && (
-        <div className='border-danger/30 bg-danger/10 mb-4 flex items-center gap-2 rounded-lg border p-3'>
+        <div className='border-danger/30 bg-danger/10 not-dark:panel not-dark:panel-danger mb-4 flex items-center gap-2 rounded-lg border p-3 not-dark:border-transparent'>
           <AlertCircleIcon className='text-danger size-4' />
           <span className='text-danger text-sm'>{withdrawState.error}</span>
         </div>

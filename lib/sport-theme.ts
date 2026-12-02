@@ -2,6 +2,9 @@ export interface SportTheme {
   primary: string
   glow: string
   soft: string
+  /** text/icon colour on a solid `primary` fill (light mode): white unless the sport sets
+   * --sport-<name>-fg (a light sport colour, e.g. volleyball yellow) */
+  fg: string
 }
 
 // The actual colours live in globals.css as --sport-<name>, one value per theme (the light-mode
@@ -28,6 +31,7 @@ function makeTheme(name: string, glowPercent: number, softPercent: number): Spor
     primary,
     glow: `color-mix(in oklab, ${primary} ${glowPercent}%, transparent)`,
     soft: `color-mix(in oklab, ${primary} ${softPercent}%, transparent)`,
+    fg: `var(--sport-${name}-fg, white)`,
   }
 }
 

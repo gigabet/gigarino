@@ -174,7 +174,7 @@ function FakeTicketRow(props: { status: 'Open' | 'Won' | 'Lost'; combi?: boolean
     props.status === 'Open'
       ? { label: t('Open'), className: 'bg-info/10 text-info' }
       : props.status === 'Won'
-        ? { label: t('Won'), className: 'bg-brand/10 text-brand' }
+        ? { label: t('Won'), className: 'bg-primary/10 text-brand' }
         : { label: t('Lost'), className: 'bg-danger/10 text-danger' }
 
   return (

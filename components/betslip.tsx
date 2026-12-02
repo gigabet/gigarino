@@ -227,7 +227,9 @@ function MainTabButton(props: {
       onClick={props.onClick}
       className={cn(
         'flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold tracking-wide uppercase transition-colors',
-        props.active ? 'bg-brand/10 text-brand' : 'text-secondary hover:text-foreground'
+        props.active
+          ? 'dark:bg-primary/10 text-brand not-dark:panel not-dark:panel-ink'
+          : 'text-secondary hover:text-foreground'
       )}
     >
       {props.icon}
@@ -316,7 +318,7 @@ function BetTypeTabs(props: { quoteRef: BetTypeTabs$key }) {
   // dark: the base trigger is text-muted-foreground, the same grey as a disabled tab, so inactive
   // tabs get the secondary text colour; disabled ones are told apart by the base opacity-50
   const triggerClass =
-    'dark:text-secondary dark:hover:text-foreground data-[state=active]:bg-primary hover:bg-surface-2 transition-colors data-[state=active]:text-primary-foreground'
+    'dark:text-secondary dark:hover:text-foreground data-[state=active]:bg-primary hover:bg-surface-2 transition-colors data-[state=active]:text-primary-foreground dark:data-[state=active]:text-primary-foreground'
 
   return (
     <Tabs.Root
@@ -434,7 +436,7 @@ function InvalidBetsBanner(props: { quoteRef: InvalidBetsBanner$key }) {
     <AnimatePresence initial={false}>
       {unavailable.size > 0 && (
         <Collapse key='invalid'>
-          <div className='bg-danger/10 text-danger flex items-center gap-2 px-5 py-1.5'>
+          <div className='bg-danger/10 text-danger not-dark:panel not-dark:panel-danger flex items-center gap-2 px-5 py-1.5'>
             <AlertTriangleIcon className='size-3.5 shrink-0' />
             <p className='mr-auto text-xs'>
               {unavailable.size === 1
@@ -460,7 +462,7 @@ function PlaceErrorBanner(props: { message: string | null }) {
   if (!props.message) return null
 
   return (
-    <div className='bg-danger/10 text-danger flex items-start gap-2 px-5 py-1.5'>
+    <div className='bg-danger/10 text-danger not-dark:panel not-dark:panel-danger flex items-start gap-2 px-5 py-1.5'>
       <AlertTriangleIcon className='mt-0.5 size-3.5 shrink-0' />
       <p className='text-xs'>{props.message}</p>
     </div>
@@ -480,7 +482,7 @@ function BlockersBanner(props: { quoteRef: BlockersBanner$key }) {
   if (blockers.length === 0) return null
 
   return (
-    <div className='bg-danger/10 text-danger flex items-center gap-2 px-5 py-1.5'>
+    <div className='bg-danger/10 text-danger not-dark:panel not-dark:panel-danger flex items-center gap-2 px-5 py-1.5'>
       <AlertTriangleIcon className='size-3.5 shrink-0' />
       <div className='mr-auto space-y-0.5 text-xs'>
         {[...new Set(blockers)].map(b => (
@@ -585,7 +587,7 @@ function PriceChangesBanner(props: { quoteRef: PriceChangesBanner$key }) {
     <AnimatePresence initial={false}>
       {hasPriceChanges && (
         <Collapse key='changes'>
-          <div className='bg-warning/10 text-warning flex items-center gap-1.5 px-5 py-1.5'>
+          <div className='bg-warning/10 text-warning not-dark:panel not-dark:panel-warning flex items-center gap-1.5 px-5 py-1.5'>
             <TrendingUpIcon className='size-3.5 shrink-0' />
             <p className='min-w-0 flex-1 truncate text-xs'>
               {count === 1 ? t('1 odd change.') : t('{n} odds changes.', { n: count })}
@@ -606,7 +608,7 @@ function PriceChangesBanner(props: { quoteRef: PriceChangesBanner$key }) {
               size='sm'
               className={cn(
                 btn,
-                'text-primary-foreground border-transparent bg-amber-400 hover:bg-amber-300'
+                'text-primary-foreground not-dark:bg-primary not-dark:hover:bg-primary/85 border-transparent bg-amber-400 hover:bg-amber-300'
               )}
               onClick={acceptAll}
             >
@@ -773,9 +775,7 @@ function BetslipFooter(props: { quoteRef: BetslipFooter$key; onPlaced: (ticket: 
   return (
     <div className='bg-surface border-line sticky bottom-0 z-20 shrink-0 border-t'>
       <PlaceErrorBanner message={placeError} />
-      {!data.placeable && !hasInvalidLegs && !hasPriceChanges && (
-        <BlockersBanner quoteRef={data} />
-      )}
+      {!data.placeable && !hasInvalidLegs && !hasPriceChanges && <BlockersBanner quoteRef={data} />}
       <BetslipSummary
         boost={boost}
         boostApplied={data.boostApplied}
@@ -814,7 +814,7 @@ function BetslipSummary(props: {
   return (
     <div className='space-y-2.5 px-5 py-3'>
       {boost && props.boostApplied && (
-        <div className='border-brand/40 bg-brand/10 flex items-center justify-between rounded-lg border px-3 py-1 text-xs'>
+        <div className='border-brand/40 bg-primary/10 not-dark:panel not-dark:panel-ink flex items-center justify-between rounded-lg border px-3 py-1 text-xs not-dark:border-transparent'>
           <span className='text-brand flex items-center gap-1.5 font-bold uppercase'>
             <ChevronsUpIcon className='size-3.5' />
             {t('Bet Boost')}
@@ -859,7 +859,9 @@ function BetslipSummary(props: {
         </div>
         <div className='flex flex-col items-end'>
           <span className='text-secondary text-[0.65rem] uppercase'>{t('Potential payout')}</span>
-          <span className='text-brand text-lg leading-tight font-bold'>{fmt(props.payout)}</span>
+          <span className='text-brand not-dark:bg-primary not-dark:text-primary-foreground text-lg leading-tight font-bold not-dark:mt-0.5 not-dark:-mr-1.5 not-dark:rounded-md not-dark:px-1.5'>
+            {fmt(props.payout)}
+          </span>
         </div>
       </div>
 
@@ -1027,10 +1029,16 @@ function Tip(props: { item: Tip$key }) {
               <span className='text-secondary text-[0.65rem] line-through'>
                 {Number(data.expectedPrice).toFixed(2)}
               </span>
-              <TrendingUpIcon
-                className={cn('size-3', up ? 'text-brand' : 'text-danger rotate-90')}
-              />
-              <span className={up ? 'text-brand' : 'text-danger'}>
+              {/* light: the new price on a chip (lime up, red down), plain colour alone reads as unchanged */}
+              <span
+                className={cn(
+                  'flex items-center gap-1 not-dark:rounded-md not-dark:px-1',
+                  up
+                    ? 'text-emerald-400 not-dark:bg-emerald-200 not-dark:text-emerald-600'
+                    : 'text-danger not-dark:bg-danger/12'
+                )}
+              >
+                <TrendingUpIcon className={cn('size-3', !up && 'rotate-90')} />
                 {Number(data.price).toFixed(2)}
               </span>
             </>
@@ -1064,8 +1072,9 @@ function Tip(props: { item: Tip$key }) {
       {!blocked && input.betType === 'SINGLE' && (
         <div className='mt-1.5 flex items-center gap-2'>
           <StakeInput compact value={stake} onCommit={v => setLegStake(data.outcomeId, v)} />
-          <span className='text-brand ml-auto text-xs font-semibold'>
-            → {formatBalance((Number(stake) || 0) * (Number(data.price) || 0), currency)}
+          <span className='text-brand not-dark:bg-primary ml-auto text-xs font-semibold not-dark:rounded-full not-dark:px-2 not-dark:py-0.5'>
+            <span className='not-dark:text-subtle'>→</span>{' '}
+            {formatBalance((Number(stake) || 0) * (Number(data.price) || 0), currency)}
           </span>
         </div>
       )}
@@ -1206,7 +1215,7 @@ function PlacedState(props: { ticket: Placed; onNewBet: () => void; onViewTicket
   const clearBetslip = useClearBetslip()
   return (
     <div className='flex max-h-[calc(100dvh-7rem)] w-full flex-col items-center justify-center gap-4 overflow-hidden px-6 py-16 text-center'>
-      <div className='bg-brand/15 flex size-14 items-center justify-center rounded-full'>
+      <div className='bg-primary/15 flex size-14 items-center justify-center rounded-full'>
         <TicketIcon className='text-brand size-6' />
       </div>
       <div>
@@ -1216,7 +1225,7 @@ function PlacedState(props: { ticket: Placed; onNewBet: () => void; onViewTicket
       {props.ticket.potentialPayout && (
         <div className='bg-background border-line flex w-full max-w-60 items-center justify-between rounded-xl border px-4 py-3'>
           <span className='text-secondary text-sm'>{t('Potential payout')}</span>
-          <span className='text-brand text-lg font-bold'>
+          <span className='text-brand not-dark:bg-primary not-dark:text-primary-foreground text-lg font-bold not-dark:-mr-1.5 not-dark:rounded-md not-dark:px-1.5'>
             {formatBalance(Number(props.ticket.potentialPayout))}
           </span>
         </div>

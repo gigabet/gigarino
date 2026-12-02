@@ -74,9 +74,9 @@ export default async function Footer() {
   const locale = await resolveLocale()
 
   return (
-    <footer className='relative z-0 pt-16 pb-28 lg:pb-8'>
+    <footer className='not-dark:panel not-dark:panel-ink relative z-0 pt-16 pb-28 lg:pb-8'>
       {/* Background with subtle pattern */}
-      <div className='from-card pointer-events-none absolute inset-0 bg-linear-to-t to-transparent' />
+      <div className='from-card pointer-events-none absolute inset-0 bg-linear-to-t to-transparent not-dark:hidden' />
       <div className='absolute inset-0 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--primary)_3%,transparent),transparent_50%)]' />
 
       <div className='relative z-10 mx-auto max-w-7xl px-6 lg:px-8'>
@@ -112,7 +112,7 @@ export default async function Footer() {
         {/* Trust Badges */}
         <div className='mb-8 flex flex-wrap items-center justify-center gap-6'>
           <div className='border-line-2 bg-foreground/5 flex items-center gap-2 rounded-full border px-4 py-2'>
-            <div className='bg-brand/10 flex h-6 w-6 items-center justify-center rounded-full'>
+            <div className='bg-primary/10 flex h-6 w-6 items-center justify-center rounded-full'>
               <ShieldCheckIcon className='text-brand h-3 w-3' />
             </div>
             <span className='text-secondary text-xs'>
@@ -120,20 +120,20 @@ export default async function Footer() {
             </span>
           </div>
           <div className='border-line-2 bg-foreground/5 flex items-center gap-2 rounded-full border px-4 py-2'>
-            <div className='bg-brand/10 flex h-6 w-6 items-center justify-center rounded-full'>
+            <div className='bg-primary/10 flex h-6 w-6 items-center justify-center rounded-full'>
               <ZapIcon className='text-brand h-3 w-3' />
             </div>
             <span className='text-secondary text-xs'>{t('Fast Payouts')}</span>
           </div>
           <div className='border-line-2 bg-foreground/5 flex items-center gap-2 rounded-full border px-4 py-2'>
-            <div className='bg-brand/10 flex h-6 w-6 items-center justify-center rounded-full'>
+            <div className='bg-primary/10 flex h-6 w-6 items-center justify-center rounded-full'>
               <LockIcon className='text-brand h-3 w-3' />
             </div>
             {/* eslint-disable-next-line i18next/no-literal-string */}
             <span className='text-secondary text-xs'>256-bit SSL</span>
           </div>
           <div className='border-line-2 bg-foreground/5 flex items-center gap-2 rounded-full border px-4 py-2'>
-            <div className='bg-brand/10 flex h-6 w-6 items-center justify-center rounded-full'>
+            <div className='bg-primary/10 flex h-6 w-6 items-center justify-center rounded-full'>
               <SmartphoneIcon className='text-brand h-3 w-3' />
             </div>
             <span className='text-secondary text-xs'>{t('Mobile Optimized')}</span>

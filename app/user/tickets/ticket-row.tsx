@@ -66,8 +66,8 @@ export default function TicketRow(props: {
         TICKET_GRID,
         'relative w-full rounded-xl border px-4 py-4 text-left text-xs transition-colors @4xl:py-3.5',
         props.selected
-          ? 'border-brand/40 bg-foreground/6'
-          : 'border-line bg-glass hover:border-line-2 hover:bg-foreground/3'
+          ? 'border-brand/40 bg-brand-tint not-dark:bg-surface not-dark:ring-primary not-dark:border-transparent not-dark:ring-2 not-dark:ring-inset'
+          : 'border-line bg-glass hover:border-line-2 hover:bg-foreground/3 not-dark:hover:bg-surface'
       )}
     >
       {/* card: status left, date right (clear of the chevron). Column layout: two cells. */}
@@ -134,7 +134,10 @@ export default function TicketRow(props: {
             className={cn(
               'font-mono text-sm font-semibold @4xl:text-xs',
               returned === null && 'text-secondary',
-              returned !== null && (returned > stake ? 'text-brand' : 'text-foreground'),
+              returned !== null &&
+                (returned > stake
+                  ? 'text-brand not-dark:bg-primary not-dark:text-primary-foreground not-dark:-mr-1.5 not-dark:rounded-md not-dark:px-1.5'
+                  : 'text-foreground'),
               returned === 0 && 'text-secondary'
             )}
           >

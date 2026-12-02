@@ -70,10 +70,10 @@ function MenuLink(props: { pathname: string } & LinkProps & React.JSX.IntrinsicE
     <Link
       href={props.href}
       className={cx(
-        'text-secondary flex items-center gap-2 rounded-lg px-4 py-3',
+        'flex items-center gap-2 rounded-lg px-4 py-3',
         props.pathname === props.href
-          ? 'bg-brand/10 text-brand'
-          : 'hover:bg-foreground/5 hover:text-foreground'
+          ? 'bg-primary/10 text-brand not-dark:bg-primary not-dark:text-primary-foreground'
+          : 'text-secondary hover:bg-foreground/5 hover:text-foreground'
       )}
     >
       {props.children}

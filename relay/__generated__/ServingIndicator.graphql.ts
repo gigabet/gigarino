@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<740eb17969366876a4b2d6ce4921cda2>>
+ * @generated SignedSource<<45a70dc9481a5f208054d820f97cbf70>>
  * @lightSyntaxTransform
  */
 
@@ -13,6 +13,9 @@ export type Side = "AWAY" | "HOME" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type ServingIndicator$data = {
   readonly serving: Side | null | undefined;
+  readonly sport: {
+    readonly key: string;
+  };
   readonly status: EventStatus;
   readonly " $fragmentType": "ServingIndicator";
 };
@@ -40,12 +43,30 @@ const node: ReaderFragment = {
       "kind": "ScalarField",
       "name": "serving",
       "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "concreteType": "Sport",
+      "kind": "LinkedField",
+      "name": "sport",
+      "plural": false,
+      "selections": [
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "key",
+          "storageKey": null
+        }
+      ],
+      "storageKey": null
     }
   ],
   "type": "Event",
   "abstractKey": null
 };
 
-(node as any).hash = "f63f4c726f43e2d55adc67044550ddcd";
+(node as any).hash = "82610714eb23fe871e997eb9a449c0bc";
 
 export default node;

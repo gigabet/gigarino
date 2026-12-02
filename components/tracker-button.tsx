@@ -55,7 +55,7 @@ function TrackerToggle(props: { eventId: string; className?: string }) {
       className={cn(
         'rounded-full transition-shadow',
         props.className,
-        active && 'hover:filter-none! not-dark:bg-brand/10 not-dark:hover:bg-brand/15'
+        active && 'hover:filter-none! not-dark:bg-primary/10 not-dark:hover:bg-primary/15'
       )}
       aria-pressed={active}
       aria-label={active ? t('Hide match tracker') : t('Show match tracker')}

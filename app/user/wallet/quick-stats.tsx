@@ -15,8 +15,8 @@ export default function QuickStats() {
 
       <div className='flex items-center justify-between'>
         <div className='flex items-center gap-3'>
-          <div className='bg-info/10 flex size-8 items-center justify-center rounded-full'>
-            <TrendingUpIcon className='text-info size-4' />
+          <div className='bg-info/10 not-dark:bg-info flex size-8 items-center justify-center rounded-full'>
+            <TrendingUpIcon className='text-info size-4 not-dark:text-white' />
           </div>
           <span className='text-secondary'>Total Deposited</span>
         </div>
@@ -25,8 +25,8 @@ export default function QuickStats() {
 
       <div className='flex items-center justify-between'>
         <div className='flex items-center gap-3'>
-          <div className='bg-danger/10 flex size-8 items-center justify-center rounded-full'>
-            <TrendingDownIcon className='text-danger size-4' />
+          <div className='bg-danger/10 not-dark:bg-danger flex size-8 items-center justify-center rounded-full'>
+            <TrendingDownIcon className='text-danger size-4 not-dark:text-white' />
           </div>
           <span className='text-secondary'>Total Withdrawn</span>
         </div>
@@ -35,8 +35,8 @@ export default function QuickStats() {
 
       <div className='flex items-center justify-between'>
         <div className='flex items-center gap-3'>
-          <div className='bg-warning/10 flex size-8 items-center justify-center rounded-full'>
-            <ClockIcon className='text-warning size-4' />
+          <div className='bg-warning/10 not-dark:bg-warning flex size-8 items-center justify-center rounded-full'>
+            <ClockIcon className='text-warning size-4 not-dark:text-white' />
           </div>
           <span className='text-secondary'>Pending</span>
         </div>

@@ -26,28 +26,34 @@ layer(base);
   :root {
     color-scheme: light;
 
-    /* light mode: an off-white page ("sneaker white": barely warm, not cream) with no backdrop
-       effects. The colour comes from solid coloured blocks on it (see `panel` below), not from the
-       backdrop or bordered white boxes. The greys below share its slight warmth. */
-    --background: oklch(97.6% 0.005 90);
-    --foreground: oklch(19% 0.03 275);
+    /* light mode = the dark theme's palette on paper: electric lime + deep ink (+ violet as the
+       one accent). Lime is only ever a FILL here (with ink on it), and --brand text is ink: any
+       readable "darker lime" is a second, off-brand green. Ink is the dark theme's own surface,
+       used for the navbar and `panel-ink` blocks, where --brand turns lime again. Every neutral
+       shares the ink's cool 275-280 hue. */
+    --ink: oklch(19% 0.03 280);
+    --background: oklch(97.4% 0.006 275);
+    --foreground: var(--ink);
     --card: oklch(100% 0 0);
     --card-foreground: var(--foreground);
     --popover: oklch(100% 0 0);
     --popover-foreground: var(--foreground);
     --surface: oklch(100% 0 0);
-    --surface-2: oklch(95.4% 0.005 90);
-    --surface-3: oklch(91.5% 0.006 90);
+    --surface-2: oklch(95.5% 0.007 275);
+    --surface-3: oklch(91.5% 0.01 275);
 
-    --primary: oklch(84% 0.2 124);
-    --primary-foreground: var(--color-black);
-    --brand: oklch(50% 0.15 131);
+    --primary: oklch(89% 0.2 123);
+    /* lime a couple of shades down, chroma kept (lower and it goes olive): only for lime text/dots
+       on a lime tint, where neither the lime nor ink works */
+    --lime-deep: oklch(63% 0.19 130);
+    --primary-foreground: var(--ink);
+    --brand: var(--ink);
     /* fill for selected/hovered controls: fresh pale lime (brand/10 over a grey control goes olive) */
-    --brand-tint: oklch(95% 0.09 124);
+    --brand-tint: oklch(95% 0.1 123);
     --secondary: oklch(36% 0.025 275);
     --secondary-foreground: var(--foreground);
     --subtle: oklch(47% 0.02 275);
-    --muted: oklch(93.5% 0.005 90);
+    --muted: oklch(94% 0.007 275);
     --muted-foreground: oklch(55% 0.015 275);
     --purple-accent: oklch(52% 0.24 285);
     --accent: var(--purple-accent);
@@ -60,14 +66,15 @@ layer(base);
     --success: oklch(50% 0.15 150);
     --info: oklch(48% 0.13 240);
 
-    --border: oklch(89% 0.006 90);
-    --input: oklch(83% 0.008 90);
+    --border: oklch(90% 0.01 275);
+    --input: oklch(84% 0.012 275);
     --control: oklch(0% 0 0 / 0.05);
     --control-border: oklch(0% 0 0 / 0.14);
     --line: oklch(0% 0 0 / 0.09);
     --line-2: oklch(0% 0 0 / 0.14);
     --line-3: oklch(0% 0 0 / 0.26);
-    --ring: var(--brand);
+    /* violet, not ink: ink at the usual /50 reads as a dim grey, and lime vanishes on lime fills */
+    --ring: var(--purple-accent);
     --radius: 0.625rem;
 
     /* Glass: frosted white over the aurora. A white top-lit edge plus a hairline ring reads as
@@ -117,7 +124,8 @@ layer(base);
       0 2px 4px oklch(28% 0.06 275 / 0.08), 0 24px 48px -16px oklch(35% 0.12 280 / 0.4),
       0 12px 32px -12px oklch(62% 0.2 131 / 0.45);
 
-    /* background aurora + grid: off in light mode (plain white page); dark keeps its neon fog */
+    /* background aurora + grid: off in light mode (washes on a light page read as stains, not
+       glows); dark keeps its neon fog */
     --aurora-lime: transparent;
     --aurora-violet: transparent;
     --aurora-sky: transparent;
@@ -130,7 +138,15 @@ layer(base);
     --sport-tennis: #65a30d;
     --sport-basketball: #ea580c;
     --sport-ice-hockey: #0284c7;
-    --sport-volleyball: #a16207;
+    /* a deep golden yellow: still the ball, but saturated enough to hold up as a glyph on grey
+       (lighter yellows vanish; darker at the same hue turns brown). Too light for white on top,
+       so solid fills (badges, active tabs) use its dark amber --sport-volleyball-fg */
+    --sport-volleyball: oklch(79% 0.17 85);
+    /* the referee's card: --warning is a readable amber, which as a fill is brown */
+    --card-yellow: oklch(86% 0.17 95);
+    /* promo card motifs: softer on the solid light panels (ink on lime reads heavy) */
+    --promo-motif-alpha: 20%;
+    --sport-volleyball-fg: oklch(32% 0.08 62);
     --sport-table-tennis: #dc2626;
     --sport-esports: #9333ea;
 
@@ -147,6 +163,9 @@ layer(base);
   .dark {
     color-scheme: dark;
 
+    --primary-foreground: var(--color-black);
+    --ring: var(--brand);
+    --promo-motif-alpha: 30%;
     --background: oklch(14% 0.015 280);
     --foreground: var(--color-white);
     --card: oklch(17.5% 0.016 280);
@@ -242,6 +261,12 @@ layer(base);
   * {
     @apply border-border;
   }
+  /* themed default focus indicator (lime in dark, violet in light) instead of the browser's; zero
+     specificity, so any component that styles its own focus (outline-none, ring-*) still wins */
+  :where(:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
   body {
     @apply bg-background text-foreground min-h-dvh font-sans antialiased;
   }
@@ -271,6 +296,7 @@ layer(base);
   --color-primary-foreground: var(--primary-foreground);
   --color-brand: var(--brand);
   --color-brand-tint: var(--brand-tint);
+  --color-lime-deep: var(--lime-deep);
 
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -282,6 +308,7 @@ layer(base);
   --color-warning: var(--warning);
   --color-success: var(--success);
   --color-info: var(--info);
+  --color-card-yellow: var(--card-yellow);
 
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -502,8 +529,21 @@ layer(base);
   @apply from-brand to-purple-accent bg-linear-135 bg-clip-text text-transparent;
 }
 
+/* dark: a lime gradient fill. Light: lime can't be text, so it's ink on a lime highlighter stroke */
 @utility gradient-text-primary {
-  @apply from-(--glow-c) to-brand/70 not-dark:to-brand bg-linear-135 bg-clip-text text-transparent;
+  color: var(--foreground);
+  background-image: linear-gradient(
+    transparent 58%,
+    var(--primary) 58%,
+    var(--primary) 92%,
+    transparent 92%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+
+  @variant dark {
+    @apply from-(--glow-c) to-brand/70 bg-linear-135 bg-clip-text text-transparent;
+  }
 }
 
 /*
@@ -554,7 +594,10 @@ layer(base);
    in a fintech app: the box takes its own colour and everything inside is re-toned for it. Any
    component inside that uses the semantic tokens (text-foreground, text-brand, bg-control,
    border-line, ...) follows without changes. --brand and the accent text colours become the
-   panel's foreground, since a lime/violet/blue title on a lime/violet/blue box would vanish. */
+   panel's accent (--panel-accent, default: its foreground), since a lime/violet title on a
+   lime/violet box would vanish. Solid buttons invert (fg-coloured pill, bg-coloured label) unless
+   the panel names its own --panel-cta, so a bg-primary / bg-purple-accent button never melts into
+   the box. */
 @utility panel {
   background-color: var(--panel-bg);
   /* a slight hue shift across the box (--panel-bg-2) is what keeps a flat colour block from
@@ -566,10 +609,18 @@ layer(base);
   --secondary: color-mix(in oklab, var(--panel-fg) 80%, transparent);
   --subtle: color-mix(in oklab, var(--panel-fg) 72%, transparent);
   --muted-foreground: color-mix(in oklab, var(--panel-fg) 62%, transparent);
-  --brand: var(--panel-fg);
-  --brand-tint: color-mix(in oklab, var(--panel-fg) 14%, transparent);
-  --purple-accent: var(--panel-fg);
-  --info: var(--panel-fg);
+  --brand: var(--panel-accent, var(--panel-fg));
+  --brand-tint: color-mix(in oklab, var(--panel-accent, var(--panel-fg)) 14%, transparent);
+  --purple-accent: var(--panel-accent, var(--panel-fg));
+  --info: var(--panel-accent, var(--panel-fg));
+  --danger: var(--panel-accent, var(--panel-fg));
+  --warning: var(--panel-accent, var(--panel-fg));
+  --primary: var(--panel-cta, var(--panel-fg));
+  --primary-foreground: var(--panel-cta-fg, var(--panel-bg));
+  --accent-foreground: var(--panel-cta-fg, var(--panel-bg));
+  --glow-c: var(--panel-accent, var(--panel-fg));
+  /* corner highlight disc on the promo cards */
+  --panel-shine: var(--panel-shine-c, oklch(100% 0 0 / 0.2));
   --control: color-mix(in oklab, var(--panel-fg) 10%, transparent);
   --control-border: color-mix(in oklab, var(--panel-fg) 22%, transparent);
   --line: color-mix(in oklab, var(--panel-fg) 14%, transparent);
@@ -578,32 +629,107 @@ layer(base);
   --surface-2: color-mix(in oklab, var(--panel-fg) 12%, transparent);
 }
 
-/* big panels only: a tinted, lifted shadow with a lit top edge, the light-mode stand-in for the
-   dark theme's neon halo (a zero-offset glow vanishes on a light page) */
-@utility panel-lift {
-  box-shadow:
-    0 14px 28px -10px color-mix(in oklab, var(--panel-bg) 75%, transparent),
-    0 2px 4px color-mix(in oklab, var(--panel-bg) 30%, transparent),
-    inset 0 1px 0 oklch(100% 0 0 / 0.4);
-}
-
+/* literals, not var(--primary) / var(--accent): `panel` redefines those on this same element */
 @utility panel-lime {
-  --panel-bg: var(--primary);
-  --panel-bg-2: oklch(91% 0.19 106);
-  --panel-fg: oklch(19% 0.03 275);
+  /* flat: lime is the selected-odd fill too, and a gradient there looks out of place. Big blocks
+     (bet boost cards) add their own --panel-bg-2. */
+  --panel-bg: oklch(89% 0.2 123);
+  --panel-fg: var(--ink);
 }
 
 @utility panel-violet {
-  --panel-bg: var(--accent);
-  --panel-bg-2: oklch(58% 0.26 318);
+  --panel-bg: oklch(52% 0.24 285);
+  --panel-bg-2: oklch(56% 0.26 315);
   --panel-fg: var(--color-white);
 }
 
-@utility panel-blue {
-  /* a literal, not var(--info): `panel` redefines --info on this same element */
-  --panel-bg: oklch(52% 0.19 250);
-  --panel-bg-2: oklch(62% 0.17 225);
+/* status blocks: bold alerts (a 10% tint of red/amber on a light page reads washed out) */
+@utility panel-danger {
+  --panel-bg: oklch(57% 0.22 27);
   --panel-fg: var(--color-white);
+}
+
+@utility panel-warning {
+  --panel-bg: oklch(83% 0.16 78);
+  /* a very dark amber, not ink: black on amber reads dirty */
+  --panel-fg: oklch(32% 0.08 62);
+}
+
+/* a slice of the dark theme: ink with lime accents and a lime CTA */
+@utility panel-ink {
+  --panel-bg: var(--ink);
+  --panel-bg-2: oklch(25% 0.06 288);
+  --panel-fg: var(--color-white);
+  --panel-accent: oklch(89% 0.2 123);
+  --panel-cta: oklch(89% 0.2 123);
+  --panel-cta-fg: var(--ink);
+  --panel-shine-c: oklch(89% 0.2 123 / 0.14);
+}
+
+/* promo cards in dark: light mode makes them solid blocks (`panel-*`); dark's equivalent is a
+   tint of the card's glow colour (--glow-c: lime by default, glow-accent / glow-info to retint),
+   lit from one place: the icon corner (top right). No outer halo (the carousel's scroll box clips
+   it) and no even edge glow (that reads as a backlit sign). */
+@utility promo-tint {
+  @variant dark {
+    border-color: color-mix(in oklab, var(--glow-c) 50%, transparent);
+    /* wide and soft, over an even base tint: a tight hot spot jars on the emptier cards */
+    background-image:
+      radial-gradient(
+        ellipse 130% 100% at 100% 0%,
+        color-mix(in oklab, var(--glow-c) 17%, transparent),
+        transparent 75%
+      ),
+      linear-gradient(
+        150deg,
+        color-mix(in oklab, var(--glow-c) 9%, transparent),
+        color-mix(in oklab, var(--glow-c) 4%, transparent)
+      );
+    box-shadow: inset 0 1px 0 color-mix(in oklab, var(--glow-c) 25%, transparent);
+  }
+}
+
+/* both themes: a faint motif of the card's own (promo-motif-*, below), set in that card's empty
+   area rather than behind its content, in --glow-c (dark: the card colour; light: the panel's
+   accent). The SVG is a mask. Children are positioned (relative), so they paint above it. */
+@utility promo-motif {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background-color: color-mix(in oklab, var(--glow-c) var(--promo-motif-alpha), transparent);
+    mask-image:
+      var(--promo-motif, none),
+      radial-gradient(ellipse 34% 26% at var(--promo-motif-at, 50% 50%), black 40%, transparent);
+    mask-composite: intersect;
+    mask-size: var(--promo-motif-size, auto), 100% 100%;
+    mask-position: var(--promo-motif-pos, center), 0 0;
+    mask-repeat: no-repeat;
+  }
+}
+
+/* the per-card motifs for promo-motif (generated): a rising odds line, sparkles, a dot lattice */
+@utility promo-motif-boost {
+  --promo-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='90' viewBox='0 0 160 90'%3E%3Cpath d='M4 82L30 70L54 75L80 52L104 58L130 30L156 10' fill='none' stroke='white' stroke-width='1.25' stroke-linejoin='round'/%3E%3Ccircle cx='4' cy='82' r='2.25' fill='white'/%3E%3Ccircle cx='30' cy='70' r='2.25' fill='white'/%3E%3Ccircle cx='54' cy='75' r='2.25' fill='white'/%3E%3Ccircle cx='80' cy='52' r='2.25' fill='white'/%3E%3Ccircle cx='104' cy='58' r='2.25' fill='white'/%3E%3Ccircle cx='130' cy='30' r='2.25' fill='white'/%3E%3Ccircle cx='156' cy='10' r='2.25' fill='white'/%3E%3C/svg%3E");
+  --promo-motif-size: 160px 90px;
+  --promo-motif-pos: right 18px top 118px;
+  --promo-motif-at: 72% 56%;
+}
+
+@utility promo-motif-pick {
+  --promo-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='84' viewBox='0 0 150 84'%3E%3Cpath fill='white' d='M18 53Q18 58 23 58Q18 58 18 63Q18 58 13 58Q18 58 18 53ZM46 13Q46 22 55 22Q46 22 46 31Q46 22 37 22Q46 22 46 13ZM70 64Q70 68 74 68Q70 68 70 72Q70 68 66 68Q70 68 70 64ZM92 34Q92 40 98 40Q92 40 92 46Q92 40 86 40Q92 40 92 34ZM118 10Q118 14 122 14Q118 14 118 18Q118 14 114 14Q118 14 118 10ZM124 56Q124 64 132 64Q124 64 124 72Q124 64 116 64Q124 64 124 56ZM146 33Q146 36 149 36Q146 36 146 39Q146 36 143 36Q146 36 146 33Z'/%3E%3C/svg%3E");
+  --promo-motif-size: 150px 84px;
+  --promo-motif-pos: right 16px top 108px;
+  --promo-motif-at: 73% 52%;
+}
+
+@utility promo-motif-combo {
+  --promo-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='44' viewBox='0 0 150 44'%3E%3Ccircle cx='4' cy='4' r='1.1' fill='white'/%3E%3Ccircle cx='16' cy='4' r='1.1' fill='white'/%3E%3Ccircle cx='28' cy='4' r='1.1' fill='white'/%3E%3Ccircle cx='40' cy='4' r='1.1' fill='white'/%3E%3Ccircle cx='52' cy='4' r='1.1' fill='white'/%3E%3Ccircle cx='64' cy='4' r='1.1' fill='white'/%3E%3Ccircle cx='76' cy='4' r='1.1' fill='white'/%3E%3Ccircle cx='88' cy='4' r='1.1' fill='white'/%3E%3Ccircle cx='100' cy='4' r='1.1' fill='white'/%3E%3Ccircle cx='112' cy='4' r='1.1' fill='white'/%3E%3Ccircle cx='124' cy='4' r='1.1' fill='white'/%3E%3Ccircle cx='136' cy='4' r='1.1' fill='white'/%3E%3Ccircle cx='10' cy='12' r='1.1' fill='white'/%3E%3Ccircle cx='22' cy='12' r='1.1' fill='white'/%3E%3Ccircle cx='34' cy='12' r='1.1' fill='white'/%3E%3Ccircle cx='46' cy='12' r='1.1' fill='white'/%3E%3Ccircle cx='58' cy='12' r='1.1' fill='white'/%3E%3Ccircle cx='70' cy='12' r='1.1' fill='white'/%3E%3Ccircle cx='82' cy='12' r='1.1' fill='white'/%3E%3Ccircle cx='94' cy='12' r='1.1' fill='white'/%3E%3Ccircle cx='106' cy='12' r='1.1' fill='white'/%3E%3Ccircle cx='118' cy='12' r='1.1' fill='white'/%3E%3Ccircle cx='130' cy='12' r='1.1' fill='white'/%3E%3Ccircle cx='142' cy='12' r='1.1' fill='white'/%3E%3Ccircle cx='4' cy='20' r='1.1' fill='white'/%3E%3Ccircle cx='16' cy='20' r='1.1' fill='white'/%3E%3Ccircle cx='28' cy='20' r='1.1' fill='white'/%3E%3Ccircle cx='40' cy='20' r='1.1' fill='white'/%3E%3Ccircle cx='52' cy='20' r='1.1' fill='white'/%3E%3Ccircle cx='64' cy='20' r='1.1' fill='white'/%3E%3Ccircle cx='76' cy='20' r='1.1' fill='white'/%3E%3Ccircle cx='88' cy='20' r='1.1' fill='white'/%3E%3Ccircle cx='100' cy='20' r='1.1' fill='white'/%3E%3Ccircle cx='112' cy='20' r='1.1' fill='white'/%3E%3Ccircle cx='124' cy='20' r='1.1' fill='white'/%3E%3Ccircle cx='136' cy='20' r='1.1' fill='white'/%3E%3Ccircle cx='10' cy='28' r='1.1' fill='white'/%3E%3Ccircle cx='22' cy='28' r='1.1' fill='white'/%3E%3Ccircle cx='34' cy='28' r='1.1' fill='white'/%3E%3Ccircle cx='46' cy='28' r='1.1' fill='white'/%3E%3Ccircle cx='58' cy='28' r='1.1' fill='white'/%3E%3Ccircle cx='70' cy='28' r='1.1' fill='white'/%3E%3Ccircle cx='82' cy='28' r='1.1' fill='white'/%3E%3Ccircle cx='94' cy='28' r='1.1' fill='white'/%3E%3Ccircle cx='106' cy='28' r='1.1' fill='white'/%3E%3Ccircle cx='118' cy='28' r='1.1' fill='white'/%3E%3Ccircle cx='130' cy='28' r='1.1' fill='white'/%3E%3Ccircle cx='142' cy='28' r='1.1' fill='white'/%3E%3Ccircle cx='4' cy='36' r='1.1' fill='white'/%3E%3Ccircle cx='16' cy='36' r='1.1' fill='white'/%3E%3Ccircle cx='28' cy='36' r='1.1' fill='white'/%3E%3Ccircle cx='40' cy='36' r='1.1' fill='white'/%3E%3Ccircle cx='52' cy='36' r='1.1' fill='white'/%3E%3Ccircle cx='64' cy='36' r='1.1' fill='white'/%3E%3Ccircle cx='76' cy='36' r='1.1' fill='white'/%3E%3Ccircle cx='88' cy='36' r='1.1' fill='white'/%3E%3Ccircle cx='100' cy='36' r='1.1' fill='white'/%3E%3Ccircle cx='112' cy='36' r='1.1' fill='white'/%3E%3Ccircle cx='124' cy='36' r='1.1' fill='white'/%3E%3Ccircle cx='136' cy='36' r='1.1' fill='white'/%3E%3Ccircle cx='10' cy='44' r='1.1' fill='white'/%3E%3Ccircle cx='22' cy='44' r='1.1' fill='white'/%3E%3Ccircle cx='34' cy='44' r='1.1' fill='white'/%3E%3Ccircle cx='46' cy='44' r='1.1' fill='white'/%3E%3Ccircle cx='58' cy='44' r='1.1' fill='white'/%3E%3Ccircle cx='70' cy='44' r='1.1' fill='white'/%3E%3Ccircle cx='82' cy='44' r='1.1' fill='white'/%3E%3Ccircle cx='94' cy='44' r='1.1' fill='white'/%3E%3Ccircle cx='106' cy='44' r='1.1' fill='white'/%3E%3Ccircle cx='118' cy='44' r='1.1' fill='white'/%3E%3Ccircle cx='130' cy='44' r='1.1' fill='white'/%3E%3Ccircle cx='142' cy='44' r='1.1' fill='white'/%3E%3C/svg%3E");
+  --promo-motif-size: 150px 44px;
+  --promo-motif-pos: right 16px top 62px;
+  --promo-motif-at: 72% 29%;
 }
 
 @utility btn-primary {

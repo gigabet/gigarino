@@ -92,7 +92,7 @@ export default function LoginForm(props: { from?: string }) {
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.5 }}
-            className='border-brand/30 bg-brand/10 mb-6 flex items-center gap-3 rounded-lg border p-4'
+            className='border-brand/30 bg-primary/10 mb-6 flex items-center gap-3 rounded-lg border p-4'
           >
             <AlertCircleIcon className='text-brand size-5 shrink-0' />
             <p className='text-brand text-sm'>{t('Registration successful!')}</p>

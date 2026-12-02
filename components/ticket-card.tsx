@@ -47,7 +47,10 @@ const STATUS_META: Record<KnownEnum<TicketStatus>, { label: string; className: s
     label: tKey('Partially Cashed Out'),
     className: 'bg-purple-accent/10 text-purple-accent',
   },
-  WON: { label: tKey('Won'), className: 'bg-brand/10 text-brand' },
+  WON: {
+    label: tKey('Won'),
+    className: 'bg-primary/10 text-brand not-dark:bg-primary not-dark:text-primary-foreground',
+  },
   LOST: { label: tKey('Lost'), className: 'bg-danger/10 text-danger' },
   VOID: { label: tKey('Void'), className: 'bg-foreground/10 text-secondary' },
   REJECTED: {
@@ -67,7 +70,7 @@ const STATUS_META: Record<KnownEnum<TicketStatus>, { label: string; className: s
 const ITEM_STATUS_META: Record<KnownEnum<BetItemStatus>, { label: string; className: string }> = {
   PENDING: { label: '', className: 'bg-foreground/20' },
   WON: { label: tKey('W'), className: 'bg-primary text-primary-foreground' },
-  HALF_WON: { label: tKey('½W'), className: 'bg-brand/60 text-primary-foreground' },
+  HALF_WON: { label: tKey('½W'), className: 'bg-primary/60 text-primary-foreground' },
   LOST: { label: tKey('L'), className: 'bg-red-500 text-white' },
   HALF_LOST: { label: tKey('½L'), className: 'bg-danger/60 text-white' },
   PUSH: { label: tKey('P'), className: 'bg-foreground/30 text-foreground' },
@@ -315,7 +318,7 @@ export function TicketCardDetails(props: {
       )}
 
       {data.boost && (
-        <div className='border-brand/40 bg-brand/10 flex items-center justify-between rounded-lg border px-3 py-1 text-xs'>
+        <div className='border-brand/40 bg-primary/10 flex items-center justify-between rounded-lg border px-3 py-1 text-xs'>
           <span className='text-brand flex items-center gap-1.5 font-bold uppercase'>
             <ChevronsUpIcon className='size-3.5' />
             {t('Bet Boost')}
@@ -400,7 +403,7 @@ export function TicketCardDetails(props: {
       </div>
       <div className='flex items-center justify-between text-xs'>
         <span className='text-secondary'>{t('Potential payout')}</span>
-        <span className='text-brand font-mono font-semibold'>
+        <span className='text-brand not-dark:bg-primary not-dark:text-primary-foreground font-mono font-semibold not-dark:-mr-1.5 not-dark:rounded-md not-dark:px-1.5'>
           {formatBalance(Number(data.potentialPayout), data.currency)}
         </span>
       </div>

@@ -59,7 +59,7 @@ export default function Navbar(props: { token: string | undefined }) {
 
   return (
     <>
-      <header className='bg-background/90 border-line sticky top-0 right-0 left-0 z-50 border-b backdrop-blur-xl transition-all duration-500'>
+      <header className='bg-background/90 not-dark:panel not-dark:panel-ink border-line sticky top-0 right-0 left-0 z-50 border-b backdrop-blur-xl transition-all duration-500'>
         <div className='mx-auto max-w-480 px-6 lg:px-8'>
           {/* Top Bar */}
           <div className={cx(NAVBAR_HEIGHT, 'flex items-center justify-between py-3')}>
@@ -218,7 +218,7 @@ function BalanceDisplay(props: { token: string; wallet: Wallet }) {
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      className='border-brand/30 bg-brand/10 flex items-center gap-2 rounded-full border px-3 py-1.5'
+      className='border-brand/30 bg-primary/10 flex items-center gap-2 rounded-full border px-3 py-1.5'
     >
       <span className='text-brand text-xs font-semibold sm:text-sm'>
         {formatBalance(Number(balance))}
@@ -256,7 +256,7 @@ function MobileMenu() {
               key={link.label}
               className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-all ${
                 pathname === link.href
-                  ? 'bg-brand/10 text-brand border-brand/30 border'
+                  ? 'bg-primary/10 text-brand border-brand/30 border'
                   : 'text-secondary hover:bg-foreground/5 hover:text-foreground'
               }`}
               onClick={() => setIsMobileMenuOpen(false)}

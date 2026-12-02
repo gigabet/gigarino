@@ -23,7 +23,7 @@ export default function TransactionsPreview(props: { id: string }) {
           href='/user/transactions'
           className={cx(
             buttonVariants({ variant: 'ghost' }),
-            'text-brand hover:bg-brand/10 hover:text-brand/80 px-0! md:px-3!'
+            'text-brand hover:bg-primary/10 hover:text-brand/80 px-0! md:px-3!'
           )}
         >
           View All

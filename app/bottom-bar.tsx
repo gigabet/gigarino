@@ -42,7 +42,7 @@ export default function BottomBar(props: {
                 className={cx(
                   'absolute inset-0 top-1/2 left-1/2 size-8 -translate-1/2 scale-100 rounded-full blur-lg transition-all duration-300',
                   pathname === link.href
-                    ? 'bg-brand/40'
+                    ? 'bg-primary/40'
                     : 'bg-foreground/30 opacity-0 group-hover:opacity-100'
                 )}
               />
@@ -85,7 +85,7 @@ function MyTicketsButton() {
         <div
           className={cx(
             'absolute inset-0 top-1/2 left-1/2 size-8 -translate-1/2 scale-100 rounded-full blur-lg transition-all duration-300',
-            active ? 'bg-brand/40' : 'bg-foreground/30 opacity-0 group-hover:opacity-100'
+            active ? 'bg-primary/40' : 'bg-foreground/30 opacity-0 group-hover:opacity-100'
           )}
         />
       </span>
