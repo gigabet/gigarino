@@ -3,11 +3,12 @@ import { redirect } from 'next/navigation'
 import BonusList from '@/app/user/bonuses/bonus-list'
 import { feedQuery } from '@/app/user/context'
 import Header from '@/app/user/header'
+import { getT } from '@/i18n/t'
 import { getUser } from '@/lib/auth'
 
 export default async function Bonuses() {
   const user = await getUser()
-  if (!user) redirect('/login?error=You must be logged in&from=/user/bonuses', 'replace')
+  if (!user) redirect('/login?error=login-required&from=/user/bonuses', 'replace')
 
   const queryClient = new QueryClient()
   queryClient.prefetchQuery({
@@ -15,10 +16,12 @@ export default async function Bonuses() {
     queryFn: feedQuery,
   })
 
+  const t = await getT()
+
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       <main className='grow'>
-        <Header title='Bonuses' subtitle='View your claimed and available bonuses' />
+        <Header title={t('Bonuses')} subtitle={t('View your claimed and available bonuses')} />
         <BonusList user={user} />
       </main>
     </HydrationBoundary>

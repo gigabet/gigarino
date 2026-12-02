@@ -3,9 +3,11 @@ import { last } from 'lodash'
 import { WalletIcon } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useBalanceUpdates } from '@/context/hooks'
+import { useT } from '@/context/providers'
 import { formatBalance } from '@/lib/utils'
 
 export default function BalanceCard(props: { balance: string; token: string }) {
+  const t = useT()
   const { data } = useBalanceUpdates(props.token)
 
   return (
@@ -19,7 +21,7 @@ export default function BalanceCard(props: { balance: string; token: string }) {
         <div className='bg-primary/10 flex h-10 w-10 items-center justify-center rounded-full'>
           <WalletIcon className='text-brand h-5 w-5' />
         </div>
-        <span className='text-secondary'>Available Balance</span>
+        <span className='text-secondary'>{t('Available Balance')}</span>
       </div>
       <div className='text-foreground mb-2 text-4xl font-bold'>
         {(data?.length ?? 0) > 0

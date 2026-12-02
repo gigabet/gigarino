@@ -7,8 +7,10 @@ import { CalendarIcon, MinusIcon, PlusIcon } from 'lucide-react'
 import { useEffect } from 'react'
 import { useInView } from 'react-intersection-observer'
 import { transactionsQuery } from '@/app/user/context'
+import { useT } from '@/context/providers'
 
 export default function TransactionsTable(props: { id: string; infinite?: boolean }) {
+  const t = useT()
   const { data, hasNextPage, isFetchingNextPage, fetchNextPage } = useInfiniteQuery({
     queryKey: ['transactions', props.id],
     initialPageParam: null,
@@ -30,20 +32,20 @@ export default function TransactionsTable(props: { id: string; infinite?: boolea
           <tr className='border-line-2 border-b'>
             {/* Date - shrink */}
             <th className='text-secondary w-52 px-4 py-3 text-left text-sm font-medium whitespace-nowrap'>
-              Date
+              {t('Date')}
             </th>
 
             {/* Type - shrink */}
             <th className='text-secondary w-32 px-4 py-3 text-left text-sm font-medium whitespace-nowrap'>
-              Type
+              {t('Type')}
             </th>
 
             {/* Description - EXPANDS to take all remaining space */}
-            <th className='text-secondary px-4 py-3 text-left text-sm font-medium'>Description</th>
+            <th className='text-secondary px-4 py-3 text-left text-sm font-medium'>{t('Description')}</th>
 
             {/* Amount - shrink + right aligned */}
             <th className='text-secondary w-32 px-4 py-3 text-right text-sm font-medium whitespace-nowrap'>
-              Amount
+              {t('Amount')}
             </th>
           </tr>
         </thead>
@@ -77,7 +79,7 @@ export default function TransactionsTable(props: { id: string; infinite?: boolea
                       ) : (
                         <MinusIcon className='size-4 shrink-0' />
                       )}
-                      {tx.type.charAt(0) + tx.type.slice(1).toLowerCase()}
+                      {tx.type === 'CREDIT' ? t('Credit') : t('Debit')}
                     </div>
                   </td>
 

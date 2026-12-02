@@ -6,6 +6,7 @@ import CategorySection from '@/app/casino/category-section'
 import { categories, getGameQuery, providersQuery } from '@/app/casino/context'
 import GameSection from '@/app/casino/game-section'
 import HeroBanner from '@/app/casino/hero-banner'
+import { getT } from '@/i18n/t'
 
 export default async function Casino() {
   const queryClient = new QueryClient()
@@ -26,17 +27,19 @@ export default async function Casino() {
     queryFn: providersQuery,
   })
 
+  const t = await getT()
+
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       <main>
         {/* <CategoryTabs categories={categories} /> */}
         <HeroBanner />
 
-        <GameSection title='Top Games' category={categories['Top Games']}>
+        <GameSection title={t('Top Games')} category={categories['Top Games']}>
           <div className='from-background absolute inset-0 h-full bg-linear-to-b via-transparent to-transparent' />
         </GameSection>
 
-        <GameSection title='New Releases' category={categories['New Releases']} />
+        <GameSection title={t('New Releases')} category={categories['New Releases']} />
 
         <CategorySection categories={categories} />
 
@@ -45,9 +48,6 @@ export default async function Casino() {
         <GameSection title='Live Casino' category={categories['Live Casino']} />
 
         <GameSection title='All Games' category={categories['All Games']} /> */}
-
-        {/* Sports Section
-      <SportsSection /> */}
 
         {/* Promo Banners */}
         {/* <div className='space-y-4 px-8 py-6'>

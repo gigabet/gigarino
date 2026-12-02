@@ -39,7 +39,7 @@ export default async function proxy(req: NextRequest) {
   if (isProtectedRoute && !token) {
     console.log('Redirecting to login from proxy for path:', path)
     return NextResponse.redirect(
-      new URL(`/login?error=You must be logged in&from=${path}`, req.nextUrl)
+      new URL(`/login?error=login-required&from=${path}`, req.nextUrl)
     )
   }
 

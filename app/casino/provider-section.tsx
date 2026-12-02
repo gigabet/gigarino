@@ -9,6 +9,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRef, useState } from 'react'
 import { providersQuery } from '@/app/casino/context'
+import { useT } from '@/context/providers'
 import type { GameProvider } from '@/types'
 
 // const icons = {
@@ -29,6 +30,7 @@ export default function ProviderSection(
     noHeader?: boolean
   } & React.JSX.IntrinsicElements['section']
 ) {
+  const t = useT()
   const sectionRef = useRef<HTMLDivElement>(null)
 
   const { data } = useQuery({
@@ -56,12 +58,12 @@ export default function ProviderSection(
             viewport={{ once: true }}
             className='mb-10 flex items-center justify-between'
           >
-            <h2 className='font-display text-2xl font-bold sm:text-3xl'>Providers</h2>
+            <h2 className='font-display text-2xl font-bold sm:text-3xl'>{t('Providers')}</h2>
             <Link
               href={`/casino/providers`}
               className='hover:text-brand group text-foreground/60 flex items-center gap-1 text-sm transition-colors'
             >
-              <span>See all ({data?.length})</span>
+              <span>{t('See all ({n})', { n: data?.length ?? 0 })}</span>
               <ChevronRightIcon className='size-4 transition-transform group-hover:translate-x-1' />
             </Link>
           </motion.div>
@@ -88,7 +90,7 @@ export default function ProviderSection(
               href={`/casino/providers`}
               className='hover:text-brand group text-foreground/60 flex items-center gap-1 text-sm transition-colors'
             >
-              <span>See all ({data?.length})</span>
+              <span>{t('See all ({n})', { n: data?.length ?? 0 })}</span>
               <ChevronRightIcon className='size-4 transition-transform group-hover:translate-x-1' />
             </Link>
           </div>

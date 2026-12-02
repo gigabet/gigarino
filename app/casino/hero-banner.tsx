@@ -147,8 +147,8 @@ export default function HeroBanner() {
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
           )}
         >
-          <span className='text-foreground'>Turbo</span>{' '}
-          <span className='gradient-text-primary text-glow'>Boost</span>
+          <span className='text-foreground'>{t('Turbo')}</span>{' '}
+          <span className='gradient-text-primary text-glow'>{t('Boost')}</span>
         </h1>
         <p
           className={cx(
@@ -156,11 +156,11 @@ export default function HeroBanner() {
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
           )}
         >
-          <span className='text-brand font-semibold'>100% up to €50</span>
+          <span className='text-brand font-semibold'>{t('100% up to {amount}', { amount: '€50' })}</span>
           <span className='text-subtle mx-2'>+</span>
-          <span className='text-foreground font-medium'>200 FS</span>
+          <span className='text-foreground font-medium'>{t('{n} FS', { n: 200 })}</span>
           <span className='text-subtle mx-2'>+</span>
-          <span className='text-purple-accent font-medium'>1 Bonus Item</span>
+          <span className='text-purple-accent font-medium'>{t('1 Bonus Item')}</span>
         </p>
         <div
           className={cx(

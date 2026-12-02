@@ -19,6 +19,8 @@ import { deposit as depositAction, withdraw as withdrawAction } from '@/app/user
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import * as Tabs from '@/components/ui/tabs'
+import { useT } from '@/context/providers'
+import { tKey } from '@/i18n/tKey'
 
 interface PaymentMethod {
   id: string
@@ -32,19 +34,19 @@ interface PaymentMethod {
 const paymentMethods: PaymentMethod[] = [
   {
     id: 'card',
-    name: 'Credit/Debit Card',
+    name: tKey('Credit/Debit Card'),
     icon: BsCreditCard,
     description: 'Visa, Mastercard',
-    processingTime: 'Instant',
+    processingTime: tKey('Instant'),
     minAmount: 10,
     maxAmount: 5000,
   },
   {
     id: 'bank',
-    name: 'Bank Transfer',
+    name: tKey('Bank Transfer'),
     icon: PiBank,
-    description: 'SEPA, Wire Transfer',
-    processingTime: '1-3 days',
+    description: tKey('SEPA, Wire Transfer'),
+    processingTime: tKey('1-3 days'),
     minAmount: 50,
     maxAmount: 50000,
   },
@@ -52,17 +54,17 @@ const paymentMethods: PaymentMethod[] = [
     id: 'stripe',
     name: 'Stripe',
     icon: FaStripeS,
-    description: 'Fast & Secure',
-    processingTime: 'Instant',
+    description: tKey('Fast & Secure'),
+    processingTime: tKey('Instant'),
     minAmount: 10,
     maxAmount: 10000,
   },
   {
     id: 'crypto',
-    name: 'Cryptocurrency',
+    name: tKey('Cryptocurrency'),
     icon: BsCurrencyBitcoin,
     description: 'BTC, ETH, USDT',
-    processingTime: '10-60 min',
+    processingTime: tKey('10-60 min'),
     minAmount: 20,
     maxAmount: 100000,
   },
@@ -79,6 +81,7 @@ const formatCurrency = (value: number) => {
 }
 
 export default function DepositWithdrawal(props: { balance: number }) {
+  const t = useT()
   const [activeTab, setActiveTab] = useState('deposit')
 
   return (
@@ -95,14 +98,14 @@ export default function DepositWithdrawal(props: { balance: number }) {
             className='data-[state=active]:bg-primary text-secondary data-[state=active]:text-primary-foreground'
           >
             <ArrowDownIcon className='mr-2 size-4' />
-            Deposit
+            {t('Deposit')}
           </Tabs.Trigger>
           <Tabs.Trigger
             value='withdraw'
             className='data-[state=active]:bg-primary text-secondary data-[state=active]:text-primary-foreground'
           >
             <ArrowUpIcon className='mr-2 size-4' />
-            Withdraw
+            {t('Withdraw')}
           </Tabs.Trigger>
         </Tabs.List>
 
@@ -128,6 +131,7 @@ export default function DepositWithdrawal(props: { balance: number }) {
 }
 
 function DepositForm() {
+  const t = useT()
   const initialState = {
     success: false,
     error: null as string | null,
@@ -136,6 +140,7 @@ function DepositForm() {
   }
   const [depositState, deposit, isPending] = useActionState(depositAction, initialState)
   const [selectedMethod, setSelectedMethod] = useState<string>('card')
+  const selectedPayment = paymentMethods.find(m => m.id === selectedMethod)
   const [amount, setAmount] = useState<string>(depositState.amount)
   const handleAmountSelect = (value: number) => {
     setAmount(value.toFixed(2))
@@ -143,7 +148,7 @@ function DepositForm() {
 
   return (
     <Form action={deposit} className='bg-background/40 border-line rounded-2xl border p-6'>
-      <h2 className='text-foreground mb-6 text-xl font-bold'>Add Funds</h2>
+      <h2 className='text-foreground mb-6 text-xl font-bold'>{t('Add Funds')}</h2>
 
       {/* Payment Methods */}
       <div className='mb-6 grid grid-cols-2 gap-3'>
@@ -163,8 +168,8 @@ function DepositForm() {
                 selectedMethod === method.id ? 'text-brand' : 'text-secondary'
               }`}
             />
-            <div className='text-foreground text-sm font-medium'>{method.name}</div>
-            <div className='text-subtle text-xs'>{method.description}</div>
+            <div className='text-foreground text-sm font-medium'>{t(method.name)}</div>
+            <div className='text-subtle text-xs'>{t(method.description)}</div>
           </button>
         ))}
       </div>
@@ -173,7 +178,7 @@ function DepositForm() {
       {/* Amount Selection */}
       <div className='mb-6'>
         <Label className='text-secondary mb-3 block text-sm' htmlFor='amount'>
-          Select Amount
+          {t('Select Amount')}
         </Label>
         <div className='mb-4 grid grid-cols-3 gap-2 sm:grid-cols-6'>
           {quickAmounts.map(amt => (
@@ -195,7 +200,7 @@ function DepositForm() {
           name='amount'
           id='amount'
           type='number'
-          placeholder='Or enter custom amount'
+          placeholder={t('Or enter custom amount')}
           value={amount}
           onChange={e => setAmount(e.target.value)}
           className='bg-background focus:border-brand border-line-2 text-foreground placeholder:text-muted-foreground'
@@ -214,7 +219,7 @@ function DepositForm() {
       {depositState.success && (
         <div className='border-success/30 bg-success/10 mb-4 flex items-center gap-2 rounded-lg border p-3'>
           <CheckCircle2Icon className='text-success size-4' />
-          <span className='text-success text-sm'>Deposit successful!</span>
+          <span className='text-success text-sm'>{t('Deposit successful!')}</span>
         </div>
       )}
 
@@ -228,21 +233,23 @@ function DepositForm() {
         {isPending ? (
           <div className='relative flex items-center'>
             <Loader2Icon className='mr-2 size-5 animate-spin' />
-            Processing...
+            {t('Processing...')}
           </div>
         ) : (
-          <span className='relative'>Deposit</span>
+          <span className='relative'>{t('Deposit')}</span>
         )}
       </button>
       <p className='text-subtle mt-4 text-center text-xs'>
-        Processing time: {paymentMethods.find(m => m.id === selectedMethod)?.processingTime}
+        {t('Processing time: {time}', { time: t(selectedPayment?.processingTime ?? '') })}
       </p>
     </Form>
   )
 }
 
 function WithdrawForm(props: { balance: number }) {
+  const t = useT()
   const [selectedMethod, setSelectedMethod] = useState<string>('card')
+  const selectedPayment = paymentMethods.find(m => m.id === selectedMethod)
 
   const initialState = {
     success: false,
@@ -258,7 +265,7 @@ function WithdrawForm(props: { balance: number }) {
 
   return (
     <Form action={withdraw} className='bg-background/40 border-line rounded-2xl border p-6'>
-      <h2 className='text-foreground mb-6 text-xl font-bold'>Withdraw Funds</h2>
+      <h2 className='text-foreground mb-6 text-xl font-bold'>{t('Withdraw Funds')}</h2>
 
       {/* Payment Methods */}
       <div className='mb-6 grid grid-cols-2 gap-3'>
@@ -278,8 +285,8 @@ function WithdrawForm(props: { balance: number }) {
                 selectedMethod === method.id ? 'text-brand' : 'text-secondary'
               }`}
             />
-            <div className='text-foreground text-sm font-medium'>{method.name}</div>
-            <div className='text-subtle text-xs'>{method.description}</div>
+            <div className='text-foreground text-sm font-medium'>{t(method.name)}</div>
+            <div className='text-subtle text-xs'>{t(method.description)}</div>
           </button>
         ))}
       </div>
@@ -287,12 +294,12 @@ function WithdrawForm(props: { balance: number }) {
 
       {/* Amount Input */}
       <div className='mb-6'>
-        <Label className='text-secondary mb-3 block text-sm'>Amount</Label>
+        <Label className='text-secondary mb-3 block text-sm'>{t('Amount')}</Label>
         <div className='relative'>
           <Input
             type='number'
             name='amount'
-            placeholder='Enter amount'
+            placeholder={t('Enter amount')}
             value={amount}
             onChange={e => setAmount(e.target.value)}
             className='bg-background focus:border-brand border-line-2 text-foreground placeholder:text-muted-foreground pr-20'
@@ -302,7 +309,7 @@ function WithdrawForm(props: { balance: number }) {
             onClick={() => handleAmountSelect(props.balance)}
             className='text-brand hover:text-brand absolute top-1/2 right-4 -translate-y-1/2 text-xs font-medium'
           >
-            MAX
+            {t('MAX')}
           </button>
         </div>
       </div>
@@ -311,16 +318,15 @@ function WithdrawForm(props: { balance: number }) {
       <div className='bg-background mb-6 space-y-2 rounded-xl p-4'>
         <div className='text-secondary flex items-center gap-2 text-sm'>
           <ClockIcon className='size-4' />
-          Processing time: {paymentMethods.find(m => m.id === selectedMethod)?.processingTime}
+          {t('Processing time: {time}', { time: t(selectedPayment?.processingTime ?? '') })}
         </div>
         <div className='text-secondary flex items-center gap-2 text-sm'>
           <ArrowRightLeftIcon className='size-4' />
-          Min: {formatCurrency(paymentMethods.find(m => m.id === selectedMethod)?.minAmount || 0)}
+          {t('Min: {amount}', { amount: formatCurrency(selectedPayment?.minAmount || 0) })}
         </div>
         <div className='text-secondary flex items-center gap-2 text-sm'>
           <ArrowRightLeftIcon className='size-4' />
-          Max: {formatCurrency(paymentMethods.find(m => m.id === selectedMethod)?.maxAmount || 0)}
-          /day
+          {t('Max: {amount}/day', { amount: formatCurrency(selectedPayment?.maxAmount || 0) })}
         </div>
       </div>
 
@@ -336,7 +342,7 @@ function WithdrawForm(props: { balance: number }) {
       {withdrawState.success && (
         <div className='border-success/30 bg-success/10 mb-4 flex items-center gap-2 rounded-lg border p-3'>
           <CheckCircle2Icon className='text-success size-4' />
-          <span className='text-success text-sm'>Withdrawal successful!</span>
+          <span className='text-success text-sm'>{t('Withdrawal successful!')}</span>
         </div>
       )}
 
@@ -350,10 +356,10 @@ function WithdrawForm(props: { balance: number }) {
         {isPending ? (
           <div className='relative flex gap-2'>
             <Loader2Icon className='size-5 animate-spin' />
-            Processing...
+            {t('Processing...')}
           </div>
         ) : (
-          <span className='relative'>Request Withdrawal</span>
+          <span className='relative'>{t('Request Withdrawal')}</span>
         )}
       </button>
     </Form>

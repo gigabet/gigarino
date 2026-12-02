@@ -16,8 +16,10 @@ import { Activity, useActionState, useState } from 'react'
 import { resetPassword } from '@/app/reset-password/actions'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { useT } from '@/context/providers'
 
 export default function ResetPassForm() {
+  const t = useT()
   const [state, action, isPending] = useActionState(resetPassword, {
     newPassword: '',
     error: null,
@@ -56,7 +58,7 @@ export default function ResetPassForm() {
             transition={{ delay: 0.2 }}
             className='font-display text-foreground mb-2 text-3xl font-bold'
           >
-            Reset Password
+            {t('Reset Password')}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
@@ -64,7 +66,7 @@ export default function ResetPassForm() {
             transition={{ delay: 0.3 }}
             className='text-secondary'
           >
-            Enter your new password.
+            {t('Enter your new password.')}
           </motion.p>
         </div>
 
@@ -89,7 +91,7 @@ export default function ResetPassForm() {
             className='relative space-y-2'
           >
             <Label htmlFor='newPassword' className='text-secondary text-sm font-medium'>
-              Password
+              {t('Password')}
             </Label>
             <div className='relative'>
               <LockIcon className='text-subtle absolute top-1/2 left-3 size-5 -translate-y-1/2' />
@@ -99,7 +101,7 @@ export default function ResetPassForm() {
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                placeholder='Create a password'
+                placeholder={t('Create a password')}
                 className='px-10'
                 required
               />
@@ -140,7 +142,7 @@ export default function ResetPassForm() {
             className='space-y-2'
           >
             <Label htmlFor='confirmPassword' className='text-secondary text-sm font-medium'>
-              Confirm Password
+              {t('Confirm Password')}
             </Label>
             <div className='relative'>
               <LockIcon className='text-subtle absolute top-1/2 left-3 size-5 -translate-y-1/2' />
@@ -150,7 +152,7 @@ export default function ResetPassForm() {
                 type={showConfirmPassword ? 'text' : 'password'}
                 value={confirmPassword}
                 onChange={e => setConfirmPassword(e.target.value)}
-                placeholder='Confirm your password'
+                placeholder={t('Confirm your password')}
                 className='px-10'
                 required
               />
@@ -183,10 +185,10 @@ export default function ResetPassForm() {
               {isPending ? (
                 <>
                   <Loader2Icon className='mr-2 size-5 animate-spin' />
-                  Changing Password...
+                  {t('Changing Password...')}
                 </>
               ) : (
-                'Change Password'
+                t('Change Password')
               )}
             </button>
           </motion.div>
@@ -201,7 +203,7 @@ export default function ResetPassForm() {
               className='hover:text-brand text-subtle mx-auto inline-flex items-center justify-center gap-2 px-4 text-sm transition-colors'
             >
               <ArrowLeftIcon className='size-4' />
-              <span>Back to Login</span>
+              <span>{t('Back to Login')}</span>
             </Link>
           </motion.div>
         </Form>

@@ -13,6 +13,13 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useT } from '@/context/providers'
+import { tKeysObj } from '@/i18n/tKey'
+
+// `?error=` codes sent by proxy.ts and the /user pages. Unknown codes are not shown, so a crafted
+// link cannot put arbitrary text on the login page.
+const REDIRECT_ERROR_LABELS: Record<string, string | undefined> = tKeysObj({
+  'login-required': 'You must be logged in',
+})
 
 export default function LoginForm(props: { from?: string }) {
   const [formData, action, isPending] = useActionState(login, {
@@ -44,6 +51,8 @@ export default function LoginForm(props: { from?: string }) {
   }, [router.replace, searchParams.get])
 
   const t = useT()
+  const redirectErrorLabel = REDIRECT_ERROR_LABELS[searchParams.get('error') ?? '']
+  const error = formData.error || (redirectErrorLabel && t(redirectErrorLabel))
 
   return (
     <motion.div
@@ -75,14 +84,14 @@ export default function LoginForm(props: { from?: string }) {
         </div>
 
         {/* Error Message */}
-        <Activity mode={formData.error || searchParams.get('error') ? 'visible' : 'hidden'}>
+        <Activity mode={error ? 'visible' : 'hidden'}>
           <motion.div
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             className='border-danger/30 bg-danger/10 mb-6 flex items-center gap-3 rounded-lg border p-4'
           >
             <AlertCircleIcon className='text-danger size-5 shrink-0' />
-            <p className='text-danger text-sm'>{formData.error || searchParams.get('error')}</p>
+            <p className='text-danger text-sm'>{error}</p>
           </motion.div>
         </Activity>
 
@@ -228,13 +237,13 @@ export default function LoginForm(props: { from?: string }) {
           transition={{ delay: 0.8 }}
           className='grid grid-cols-2 gap-4'
         >
+          {/* eslint-disable i18next/no-literal-string -- brand names */}
           <Button
             type='button'
             variant='outline'
             className='border-line-3 text-foreground hover:border-line-3 hover:bg-foreground/5'
           >
-            <svg className='mr-1 size-5' viewBox='0 0 24 24'>
-              <title>Google Icon</title>
+            <svg className='mr-1 size-5' viewBox='0 0 24 24' aria-hidden='true'>
               <path
                 fill='currentColor'
                 d='M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z'
@@ -259,12 +268,12 @@ export default function LoginForm(props: { from?: string }) {
             variant='outline'
             className='border-line-3 text-foreground hover:border-line-3 hover:bg-foreground/5'
           >
-            <svg className='mr-1 size-5' fill='currentColor' viewBox='0 0 24 24'>
-              <title>Facebook Icon</title>
+            <svg className='mr-1 size-5' fill='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
               <path d='M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z' />
             </svg>
             Facebook
           </Button>
+          {/* eslint-enable i18next/no-literal-string */}
         </motion.div>
 
         {/* Register Link */}

@@ -34,12 +34,36 @@ export default defineConfig([
   {
     ...i18next.configs['flat/recommended'],
     files: ['app/**/*.tsx', 'components/**/*.tsx'],
+    // admin tool is English-only; shadcn primitives are vendored (translate at the call site)
+    ignores: ['app/admin/**', 'components/ui/**'],
     rules: {
       'i18next/no-literal-string': [
         'error',
         {
           mode: 'jsx-only', // JSX text + user-facing attributes
-          callees: { exclude: ['t', 'format', 'tKeys', 'tKey', 'tObj'] },
+          callees: {
+            // setting `exclude` replaces the plugin defaults, so they are repeated here
+            exclude: [
+              'i18n(ext)?',
+              't',
+              'format',
+              'tKeys',
+              'tKey',
+              'tObj',
+              'require',
+              'addEventListener',
+              'removeEventListener',
+              'postMessage',
+              'getElementById',
+              'dispatch',
+              'commit',
+              'includes',
+              'indexOf',
+              'endsWith',
+              'startsWith',
+              'searchParams.get',
+            ],
+          },
           'jsx-attributes': { include: ['alt', 'title'] }, // only these are treated as user-facing
         },
       ],

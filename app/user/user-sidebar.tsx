@@ -8,15 +8,17 @@ import Link, { type LinkProps } from 'next/link'
 import { redirect, usePathname } from 'next/navigation'
 import { NAVBAR_HEIGHT } from '@/app/navbar'
 import { CountBadge } from '@/components/count-badge'
+import { useT } from '@/context/providers'
 import { unseenResettlementsAtom } from '@/context/tickets'
 import type { User } from '@/types'
 
 export default function UserSidebar(props: { user: User | null; pt: string }) {
+  const t = useT()
   const pathname = usePathname()
   const unseen = useAtomValue(unseenResettlementsAtom)
 
   if (!props.user) {
-    redirect(`/login?error=You must be logged in&from=${pathname}`, 'replace')
+    redirect(`/login?error=login-required&from=${pathname}`, 'replace')
   }
 
   return (
@@ -37,28 +39,28 @@ export default function UserSidebar(props: { user: User | null; pt: string }) {
       <div className='flex flex-col gap-1 px-2 py-2'>
         <MenuLink href='/user/account' {...{ pathname }}>
           <UserIcon className='size-4' />
-          Account
+          {t('Account')}
         </MenuLink>
 
         <MenuLink href='/user/wallet' {...{ pathname }}>
           <WalletIcon className='size-4' />
-          Wallet
+          {t('Wallet')}
         </MenuLink>
 
         <MenuLink href='/user/transactions' {...{ pathname }}>
           <CreditCardIcon className='size-4' />
-          Transactions
+          {t('Transactions')}
         </MenuLink>
 
         <MenuLink href='/user/tickets' {...{ pathname }}>
           <TicketIcon className='size-4' />
-          My Tickets
+          {t('My Tickets')}
           <CountBadge count={unseen} className='ml-auto' />
         </MenuLink>
 
         <MenuLink href='/user/bonuses' {...{ pathname }}>
           <GiftIcon className='size-4' />
-          Bonuses
+          {t('Bonuses')}
         </MenuLink>
       </div>
     </motion.aside>

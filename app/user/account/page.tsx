@@ -10,7 +10,7 @@ export default async function Account() {
   const t = await getT()
   const user = await getUser()
   const locale = await resolveLocale()
-  if (!user) redirect('/login?error=You must be logged in&from=/user/account', 'replace')
+  if (!user) redirect('/login?error=login-required&from=/user/account', 'replace')
 
   return (
     <main className='grow'>

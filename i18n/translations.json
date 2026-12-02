@@ -15,6 +15,10 @@
     "de": "{n} Unentschieden",
     "tr": "{n} beraberlik"
   },
+  "{n} FS": {
+    "de": "{n} FS",
+    "tr": "{n} ÜD"
+  },
   "{n} Games": {
     "de": "{n} Spiele",
     "tr": "{n} Oyunlar"
@@ -43,6 +47,10 @@
     "de": "+{n} weitere",
     "tr": "+{n} daha"
   },
+  "1 Bonus Item": {
+    "de": "1 Bonus-Item",
+    "tr": "1 Bonus Öğesi"
+  },
   "1 invalid bet.": {
     "de": "1 ungültige Wette.",
     "tr": "1 geçersiz bahis."
@@ -54,6 +62,10 @@
   "1 result for \"{query}\"": {
     "de": "1 Ergebnis für „{query}“",
     "tr": "\"{query}\" için 1 sonuç"
+  },
+  "1-3 days": {
+    "de": "1–3 Tage",
+    "tr": "1-3 gün"
   },
   "1. Half": {
     "de": "1. Halbzeit",
@@ -74,6 +86,14 @@
   "½W": {
     "de": "½S",
     "tr": "½K"
+  },
+  "10-60 min": {
+    "de": "10–60 Min.",
+    "tr": "10-60 dk"
+  },
+  "100% up to {amount}": {
+    "de": "100 % bis zu {amount}",
+    "tr": "{amount}'ya kadar %100"
   },
   "1H": {
     "de": "1H",
@@ -191,6 +211,10 @@
     "de": "Hinzufügen",
     "tr": "Ekle"
   },
+  "Add Funds": {
+    "de": "Guthaben aufladen",
+    "tr": "Para Yatır"
+  },
   "Add to favourites": {
     "de": "Zu Favoriten",
     "tr": "Favorilere ekle"
@@ -211,6 +235,10 @@
     "de": "Alle Spiele",
     "tr": "Tüm Oyunlar"
   },
+  "All Transactions": {
+    "de": "Alle Transaktionen",
+    "tr": "Tüm İşlemler"
+  },
   "Already have an account?": {
     "de": "Sie haben bereits ein Konto?",
     "tr": "Zaten bir hesabınız var mı?"
@@ -219,6 +247,10 @@
     "de": "American Football",
     "tr": "Amerikan Futbolu"
   },
+  "Amount": {
+    "de": "Betrag",
+    "tr": "Tutar"
+  },
   "Attacks": {
     "de": "Angriffe",
     "tr": "Ataklar"
@@ -226,6 +258,10 @@
   "Autoplay": {
     "de": "Autoplay",
     "tr": "Otomatik Oynatma"
+  },
+  "Available Balance": {
+    "de": "Verfügbares Guthaben",
+    "tr": "Kullanılabilir Bakiye"
   },
   "Awaiting deposit": {
     "de": "Einzahlung ausstehend",
@@ -242,6 +278,10 @@
   "Balance": {
     "de": "Guthaben",
     "tr": "Bakiye"
+  },
+  "Bank Transfer": {
+    "de": "Banküberweisung",
+    "tr": "Banka Havalesi"
   },
   "Banker": {
     "de": "Banker",
@@ -315,6 +355,10 @@
     "de": "Boni",
     "tr": "Bonuslar"
   },
+  "Boost": {
+    "de": "Boost",
+    "tr": "Boost"
+  },
   "Boost applies up to {max}. Lower your stake to use it.": {
     "de": "Der Boost gilt bis zu {max}. Verringern Sie Ihren Einsatz, um ihn zu nutzen.",
     "tr": "Boost, en fazla {max} değerine kadar uygulanır. Bunu kullanmak için bahis tutarınızı düşürün."
@@ -346,6 +390,10 @@
   "By start time": {
     "de": "Nach Startzeit",
     "tr": "Başlangıç saatine göre"
+  },
+  "Cancel": {
+    "de": "Abbrechen",
+    "tr": "İptal"
   },
   "Cancelled": {
     "de": "Storniert",
@@ -567,6 +615,18 @@
     "de": "Konto wird erstellt...",
     "tr": "Hesap oluşturuluyor..."
   },
+  "Credit": {
+    "de": "Gutschrift",
+    "tr": "Alacak"
+  },
+  "Credit/Debit Card": {
+    "de": "Kredit-/Debitkarte",
+    "tr": "Kredi/Banka Kartı"
+  },
+  "Cryptocurrency": {
+    "de": "Kryptowährung",
+    "tr": "Kripto Para"
+  },
   "Currency not supported.": {
     "de": "Währung nicht unterstützt.",
     "tr": "Para birimi desteklenmiyor."
@@ -591,9 +651,21 @@
     "de": "Datum",
     "tr": "Tarih"
   },
+  "Debit": {
+    "de": "Belastung",
+    "tr": "Borç"
+  },
   "Deposit": {
     "de": "Einzahlung",
     "tr": "Para yatırma"
+  },
+  "Deposit successful!": {
+    "de": "Einzahlung erfolgreich!",
+    "tr": "Para yatırma başarılı!"
+  },
+  "Description": {
+    "de": "Beschreibung",
+    "tr": "Açıklama"
   },
   "Details": {
     "de": "Details",
@@ -659,6 +731,10 @@
     "de": "Endet in {time}",
     "tr": "{time} sonra biter"
   },
+  "Enter amount": {
+    "de": "Betrag eingeben",
+    "tr": "Tutar girin"
+  },
   "Enter your current password": {
     "de": "Geben Sie Ihr aktuelles Passwort ein",
     "tr": "Mevcut şifrenizi girin"
@@ -671,6 +747,10 @@
     "de": "Geben Sie Ihre E-Mail-Adresse ein und wir senden Ihnen einen Link zum Zurücksetzen Ihres Passworts.",
     "tr": "E-posta adresinizi girin; şifrenizi sıfırlamanız için size bir bağlantı gönderelim."
   },
+  "Enter your new password.": {
+    "de": "Geben Sie Ihr neues Passwort ein.",
+    "tr": "Yeni şifrenizi girin."
+  },
   "Enter your password": {
     "de": "Passwort eingeben",
     "tr": "Şifrenizi girin"
@@ -678,6 +758,10 @@
   "Enter your username or email": {
     "de": "Benutzername oder E-Mail eingeben",
     "tr": "Kullanıcı adınızı veya e-postanızı girin"
+  },
+  "Error": {
+    "de": "Fehler",
+    "tr": "Hata"
   },
   "Error connecting to server.": {
     "de": "Fehler beim Verbinden mit dem Server.",
@@ -734,6 +818,10 @@
   "Failed to place bet. Please try again.": {
     "de": "Wette konnte nicht platziert werden. Bitte erneut versuchen.",
     "tr": "Bahis yapılamadı. Lütfen tekrar deneyin."
+  },
+  "Fast & Secure": {
+    "de": "Schnell & sicher",
+    "tr": "Hızlı ve Güvenli"
   },
   "Fast Payouts": {
     "de": "Schnelle Auszahlungen",
@@ -875,6 +963,10 @@
     "de": "Falls die E-Mail existiert, wurde ein Link zum Zurücksetzen gesendet. Prüfen Sie Posteingang und Spam-Ordner.",
     "tr": "Bu e-posta mevcutsa, bir sıfırlama bağlantısı gönderildi. Gelen kutunuzu ve spam klasörünüzü kontrol edin."
   },
+  "If the problem persists, contact support.": {
+    "de": "Wenn das Problem weiterhin besteht, wenden Sie sich an den Support.",
+    "tr": "Sorun devam ederse destek ekibiyle iletişime geçin."
+  },
   "In Play": {
     "de": "Live",
     "tr": "Canlı"
@@ -882,6 +974,10 @@
   "in the next {window}": {
     "de": "in den nächsten {window}",
     "tr": "sonraki {window} içinde"
+  },
+  "Instant": {
+    "de": "Sofort",
+    "tr": "Anında"
   },
   "Insufficient funds.": {
     "de": "Guthaben unzureichend.",
@@ -987,6 +1083,10 @@
     "de": "Zahlen Sie ein, um {pct} Ihrer Einzahlung als Bonusguthaben zu erhalten.",
     "tr": "Yatırımınızın {pct}'ini bonus kredisi olarak almak için para yatırın."
   },
+  "Manage your funds, deposits, and withdrawals": {
+    "de": "Verwalten Sie Ihr Guthaben, Ihre Einzahlungen und Auszahlungen",
+    "tr": "Bakiyenizi, para yatırma ve çekme işlemlerinizi yönetin"
+  },
   "Market paused": {
     "de": "Markt pausiert",
     "tr": "Market duraklatıldı"
@@ -1015,6 +1115,10 @@
     "de": "Spielsieger",
     "tr": "Maç Kazananı"
   },
+  "MAX": {
+    "de": "MAX",
+    "tr": "MAKS"
+  },
   "Max {amount}": {
     "de": "Max. {amount}",
     "tr": "Maks. {amount}"
@@ -1027,6 +1131,10 @@
     "de": "Max. Auszahlung überschritten.",
     "tr": "Maks. ödeme aşıldı."
   },
+  "Max: {amount}/day": {
+    "de": "Max.: {amount}/Tag",
+    "tr": "Maks.: {amount}/gün"
+  },
   "Maybe later": {
     "de": "Vielleicht später",
     "tr": "Belki daha sonra"
@@ -1034,6 +1142,10 @@
   "Min deposit": {
     "de": "Mindesteinzahlung",
     "tr": "Min. yatırım"
+  },
+  "Min: {amount}": {
+    "de": "Min.: {amount}",
+    "tr": "Min.: {amount}"
   },
   "Mobile Games": {
     "de": "Mobile Spiele",
@@ -1170,6 +1282,10 @@
   "Or continue with": {
     "de": "Oder weiter mit",
     "tr": "Veya şununla devam et"
+  },
+  "Or enter custom amount": {
+    "de": "Oder eigenen Betrag eingeben",
+    "tr": "Veya özel bir tutar girin"
   },
   "OT": {
     "de": "Verl.",
@@ -1355,6 +1471,14 @@
     "de": "Datenschutzhinweis",
     "tr": "Gizlilik Bildirimi"
   },
+  "Processing time: {time}": {
+    "de": "Bearbeitungszeit: {time}",
+    "tr": "İşlem süresi: {time}"
+  },
+  "Processing...": {
+    "de": "Wird bearbeitet...",
+    "tr": "İşleniyor..."
+  },
   "Providers": {
     "de": "Anbieter",
     "tr": "Sağlayıcılar"
@@ -1363,9 +1487,17 @@
     "de": "Pkt.",
     "tr": "Puan"
   },
+  "Quick Stats": {
+    "de": "Schnellübersicht",
+    "tr": "Hızlı İstatistikler"
+  },
   "Recent": {
     "de": "Zuletzt",
     "tr": "Son"
+  },
+  "Recent Transactions": {
+    "de": "Letzte Transaktionen",
+    "tr": "Son İşlemler"
   },
   "Reclaim your losses": {
     "de": "Verluste zurückholen",
@@ -1430,6 +1562,14 @@
   "Remove selection": {
     "de": "Auswahl entfernen",
     "tr": "Seçimi çıkar"
+  },
+  "Request Withdrawal": {
+    "de": "Auszahlung beantragen",
+    "tr": "Para Çekme Talebi"
+  },
+  "Reset Password": {
+    "de": "Passwort zurücksetzen",
+    "tr": "Şifreyi Sıfırla"
   },
   "Responsible Gaming": {
     "de": "Verantwortungsvolles Spielen",
@@ -1519,6 +1659,10 @@
     "de": "Sicher",
     "tr": "Güvenli"
   },
+  "See all ({n})": {
+    "de": "Alle anzeigen ({n})",
+    "tr": "Tümünü gör ({n})"
+  },
   "See all {n}": {
     "de": "Alle {n} ansehen",
     "tr": "Tümünü gör ({n})"
@@ -1531,6 +1675,10 @@
     "de": "Ticket auswählen",
     "tr": "Kupon seç"
   },
+  "Select Amount": {
+    "de": "Betrag auswählen",
+    "tr": "Tutar Seçin"
+  },
   "Selection": {
     "de": "Auswahl",
     "tr": "Seçim"
@@ -1542,6 +1690,10 @@
   "Send Reset Link": {
     "de": "Link senden",
     "tr": "Bağlantı Gönder"
+  },
+  "SEPA, Wire Transfer": {
+    "de": "SEPA, Überweisung",
+    "tr": "SEPA, Havale"
   },
   "Settled": {
     "de": "Abgerechnet",
@@ -1763,9 +1915,17 @@
     "de": "Gesamt",
     "tr": "Toplam"
   },
+  "Total Deposited": {
+    "de": "Gesamt eingezahlt",
+    "tr": "Toplam Yatırılan"
+  },
   "Total stake": {
     "de": "Gesamteinsatz",
     "tr": "Toplam bahis"
+  },
+  "Total Withdrawn": {
+    "de": "Gesamt ausgezahlt",
+    "tr": "Toplam Çekilen"
   },
   "Tournament": {
     "de": "Turnier",
@@ -1774,6 +1934,10 @@
   "Tournament not found": {
     "de": "Turnier nicht gefunden",
     "tr": "Turnuva bulunamadı"
+  },
+  "Track your open bets and betting history": {
+    "de": "Verfolgen Sie Ihre offenen Wetten und Ihren Wettverlauf",
+    "tr": "Açık bahislerinizi ve bahis geçmişinizi takip edin"
   },
   "Track your open bets and betting history once you're logged in.": {
     "de": "Nach der Anmeldung sehen Sie Ihre offenen Wetten und Ihren Wettverlauf.",
@@ -1786,6 +1950,14 @@
   "Try a different team, league, or spelling.": {
     "de": "Versuchen Sie ein anderes Team, eine andere Liga oder Schreibweise.",
     "tr": "Farklı bir takım, lig veya yazım deneyin."
+  },
+  "Turbo": {
+    "de": "Turbo",
+    "tr": "Turbo"
+  },
+  "Type": {
+    "de": "Typ",
+    "tr": "Tür"
   },
   "Type at least {n} characters to search.": {
     "de": "Mindestens {n} Zeichen eingeben.",
@@ -1822,6 +1994,18 @@
   "View all": {
     "de": "Alle anzeigen",
     "tr": "Tümünü gör"
+  },
+  "View All": {
+    "de": "Alle anzeigen",
+    "tr": "Tümünü Gör"
+  },
+  "View all your transactions": {
+    "de": "Alle Ihre Transaktionen anzeigen",
+    "tr": "Tüm işlemlerinizi görüntüleyin"
+  },
+  "View your claimed and available bonuses": {
+    "de": "Ihre beanspruchten und verfügbaren Boni anzeigen",
+    "tr": "Talep ettiğiniz ve mevcut bonuslarınızı görüntüleyin"
   },
   "Viewing": {
     "de": "Anzeigen",
@@ -1867,6 +2051,10 @@
     "de": "Dieses Turnier wurde nicht gefunden. Es wurde möglicherweise entfernt oder ist vorübergehend nicht verfügbar.",
     "tr": "Bu turnuva bulunamadı. Kaldırılmış veya geçici olarak kullanılamıyor olabilir."
   },
+  "We couldn't find your wallet information. Please try again.": {
+    "de": "Ihre Guthabeninformationen konnten nicht gefunden werden. Bitte versuchen Sie es erneut.",
+    "tr": "Cüzdan bilgileriniz bulunamadı. Lütfen tekrar deneyin."
+  },
   "Welcome Back": {
     "de": "Willkommen zurück",
     "tr": "Tekrar Hoş Geldiniz"
@@ -1878,6 +2066,18 @@
   "Winner": {
     "de": "Sieger",
     "tr": "Kazanan"
+  },
+  "Withdraw": {
+    "de": "Auszahlen",
+    "tr": "Para Çek"
+  },
+  "Withdraw Funds": {
+    "de": "Guthaben auszahlen",
+    "tr": "Para Çek"
+  },
+  "Withdrawal successful!": {
+    "de": "Auszahlung erfolgreich!",
+    "tr": "Para çekme başarılı!"
   },
   "Won": {
     "de": "Gewonnen",
@@ -1914,5 +2114,9 @@
   "Your betslip is empty": {
     "de": "Ihr Wettschein ist leer",
     "tr": "Kuponunuz boş"
+  },
+  "You must be logged in": {
+    "de": "Sie müssen angemeldet sein",
+    "tr": "Giriş yapmanız gerekiyor"
   }
 }
