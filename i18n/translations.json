@@ -1890,5 +1890,17 @@
   "Your betslip is empty": {
     "de": "Ihr Wettschein ist leer",
     "tr": "Kuponunuz boş"
+  },
+  "Dark": {
+    "de": "Dunkel",
+    "tr": "Koyu"
+  },
+  "Light": {
+    "de": "Hell",
+    "tr": "Açık"
+  },
+  "Theme": {
+    "de": "Design",
+    "tr": "Tema"
   }
 }

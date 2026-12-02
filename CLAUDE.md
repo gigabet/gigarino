@@ -13,13 +13,13 @@ pnpm lint           # biome check
 pnpm format         # biome format --write
 pnpm exec tsc --noEmit   # typecheck (no script exists)
 pnpm build          # next build (output: standalone; Dockerfile uses it)
-pnpm i18n:extract | i18n:validate | i18n:prune | i18n:translate   # see i18n below
+pnpm i18n:extract | i18n:validate | i18n:prune   # see i18n below
 ```
 
 - Vitest limited coverage. Verify with `tsc`, `pnpm lint`, and `pnpm relay` (compiler errors).
 - Dev env lives in `.env.development` (gitignored). Needs `NEXT_PUBLIC_API_URL` (casino REST, :3001),
   `NEXT_PUBLIC_GRAPHQL_URL` (:3002), `NEXT_PUBLIC_CURRENCY`, `SUPERVISOR_ID`, `BRANCH_ID`.
-  Admin editor also uses `ADMIN_PASSWORD`, `GITHUB_REPO`, `GITHUB_BASE_BRANCH`, `DEEPL_API_KEY`.
+  Admin editor also uses `ADMIN_PASSWORD`, `GITHUB_REPO`, `GITHUB_BASE_BRANCH`.
 
 ## Layout
 
@@ -38,7 +38,7 @@ relay/               environment.client.ts / environment.server.ts, relay-provid
 api/generated/       @hey-api/openapi-ts client for the casino REST API (generated, committed)
 lib/                 auth.ts (server: token cookie, getUser/getUserWallet), utils.ts, sport-*.ts
 i18n/                t.ts (server getT), tKey.ts, translations.json (generated dict)
-scripts/i18n/        extract / translate (DeepL) / validate / prune
+scripts/i18n/        extract / validate / prune (translations are written by Claude, see i18n)
 proxy.ts             Next middleware: /user auth redirect, /admin basic auth, locale cookie
 types.d.ts           Hand-written shared types (re-exports api/generated; Sport, EventStatus, ...): NEVER GET RELAY TYPES FROM THERE
 ```
@@ -107,6 +107,7 @@ Global client state: Jotai (`context/*.ts`). Betslip/tickets/favourites/tracker 
   a stable `key`/`kind` to a `tKey()` table and render with `t()` (helpers: `lib/api-names.ts`).
   The local ESLint rule `local-i18n/no-untranslated-api-string` (`eslint-rules/`) flags raw
   `{x.name}` renders; disable it inline only for proper nouns.
+- Translations (`de`, `tr`) are written by Claude, not a machine-translation API: after `i18n:extract`, fill every empty value in `translations.json` using sportsbook/casino context (bets, odds, stake, wagering, ...), keeping `{placeholders}` intact, then run `pnpm i18n:validate`.
 - `translations.json` is generated: `pnpm dev` re-runs `i18n:extract` on file changes. Do not
   hand-edit it; run the scripts. Run `pnpm i18n:validate` before finishing UI-text changes.
 
