@@ -1411,6 +1411,10 @@
     "de": "Aus Favoriten entfernen",
     "tr": "Favorilerden çıkar"
   },
+  "Remove invalid bets": {
+    "de": "Ungültige Wetten entfernen",
+    "tr": "Geçersiz bahisleri kaldır"
+  },
   "Remove lower odds": {
     "de": "Niedrigere Quoten entfernen",
     "tr": "Düşük oranları çıkar"
@@ -1902,9 +1906,5 @@
   "Your betslip is empty": {
     "de": "Ihr Wettschein ist leer",
     "tr": "Kuponunuz boş"
-  },
-  "Remove invalid bets": {
-    "de": "Ungültige Wetten entfernen",
-    "tr": "Geçersiz bahisleri kaldır"
   }
 }

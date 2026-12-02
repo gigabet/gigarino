@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<48bd079fdcf9f0a97a35b386e8cc07de>>
+ * @generated SignedSource<<4b2479270d6a1664f68dca2a4c7a45c8>>
  * @lightSyntaxTransform
  */
 
@@ -8,6 +8,8 @@
 // @ts-nocheck
 
 import { ReaderFragment } from 'relay-runtime';
+export type EventStatus = "ABANDONED" | "CANCELLED" | "ENDED" | "LIVE" | "POSTPONED" | "SCHEDULED" | "%future added value";
+export type Side = "AWAY" | "HOME" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type LiveTeams$data = {
   readonly awayCompetitor: string;
@@ -20,9 +22,11 @@ export type LiveTeams$data = {
     readonly away: number;
     readonly home: number;
   } | null | undefined;
+  readonly serving: Side | null | undefined;
   readonly sport: {
     readonly key: string;
   };
+  readonly status: EventStatus;
   readonly " $fragmentType": "LiveTeams";
 };
 export type LiveTeams$key = {
@@ -99,6 +103,20 @@ const node: ReaderFragment = {
     {
       "alias": null,
       "args": null,
+      "kind": "ScalarField",
+      "name": "status",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "serving",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
       "concreteType": "RedCards",
       "kind": "LinkedField",
       "name": "redCards",
@@ -126,6 +144,6 @@ const node: ReaderFragment = {
   "abstractKey": null
 };
 
-(node as any).hash = "919d33a355286c7db350320be140fb20";
+(node as any).hash = "699ae9eb5584232947e0613511eeafb4";
 
 export default node;

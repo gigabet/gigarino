@@ -13,13 +13,22 @@ export function CompetitorBadge(props: {
   countryCode?: string | null
   hue?: number
   className?: string
+  /** list rows, phones only: players get a small flag-shaped rectangle (initials fallback has the
+   * same shape); sm and up keep the round badge */
+  compact?: boolean
 }) {
+  const rect = props.compact && FLAG_SPORTS.has(props.sport)
+
   if (FLAG_SPORTS.has(props.sport) && props.countryCode)
     return (
       <ReactCountryFlag
         svg
         countryCode={props.countryCode}
-        className={cn('size-6 min-w-6 shrink-0 rounded-full object-cover', props.className)}
+        className={cn(
+          'size-6 min-w-6 shrink-0 rounded-full object-cover',
+          rect && 'max-sm:h-3.5 max-sm:w-5 max-sm:min-w-5 max-sm:rounded-[3px]',
+          props.className
+        )}
         style={{ width: undefined, height: undefined }}
       />
     )
@@ -29,6 +38,7 @@ export function CompetitorBadge(props: {
       name={props.name}
       imageUrl={props.imageUrl}
       hue={props.hue}
+      rect={rect}
       className={props.className}
     />
   )

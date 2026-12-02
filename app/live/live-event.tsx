@@ -6,6 +6,7 @@ import { useEffect } from 'react'
 import { MdSignalWifiStatusbarConnectedNoInternet1 } from 'react-icons/md'
 import { graphql, useFragment } from 'react-relay'
 import { CompetitorBadge } from '@/components/competitor-badge'
+import { CompetitorName } from '@/components/competitor-name'
 import { GoalBadge, hasGoals } from '@/app/live/goal-badge'
 import { getPeriod, isTiebreak, useNow, useNowSelector } from '@/app/live/helpers'
 import { FINISHED } from '@/app/live/live-state'
@@ -259,6 +260,8 @@ export function LiveTeams(props: { event: LiveTeams$key }) {
         awayCompetitor
         awayImageUrl
         awayCountryCode
+        status
+        serving
         redCards {
           home
           away
@@ -269,32 +272,37 @@ export function LiveTeams(props: { event: LiveTeams$key }) {
   )
 
   const [homeHue, awayHue] = pairToHues(data.homeCompetitor, data.awayCompetitor)
+  const live = data.status === 'LIVE'
 
   // LiveTeams
   return (
     <div className='flex min-w-0 flex-col justify-center gap-2'>
       {/* home */}
-      <div className='flex h-6 items-center gap-2'>
+      <div className='relative flex h-6 items-center gap-2'>
+        {live && <ServeDot margin active={data.serving === 'HOME'} sport={data.sport.key} />}
         <CompetitorBadge
+          compact
           sport={data.sport.key}
           name={data.homeCompetitor}
           imageUrl={data.homeImageUrl}
           countryCode={data.homeCountryCode}
           hue={homeHue}
         />
-        <span className='truncate'>{data.homeCompetitor}</span>
+        <CompetitorName sport={data.sport.key} name={data.homeCompetitor} />
         <RedCardMark count={data.redCards?.home} />
       </div>
       {/* away */}
-      <div className='flex h-6 items-center gap-2'>
+      <div className='relative flex h-6 items-center gap-2'>
+        {live && <ServeDot margin active={data.serving === 'AWAY'} sport={data.sport.key} />}
         <CompetitorBadge
+          compact
           sport={data.sport.key}
           name={data.awayCompetitor}
           imageUrl={data.awayImageUrl}
           countryCode={data.awayCountryCode}
           hue={awayHue}
         />
-        <span className='truncate'>{data.awayCompetitor}</span>
+        <CompetitorName sport={data.sport.key} name={data.awayCompetitor} />
         <RedCardMark count={data.redCards?.away} />
       </div>
     </div>
@@ -377,8 +385,8 @@ export function LiveScore(props: { event: LiveScore$key; compact?: boolean }) {
         <Column
           home={<ServeDot active={data.serving === 'HOME'} sport={data.sport.key} />}
           away={<ServeDot active={data.serving === 'AWAY'} sport={data.sport.key} />}
-          // phones: sit in the gutter left of the scores instead of taking width from the names
-          className='max-sm:absolute max-sm:top-0 max-sm:left-0'
+          // phones: the dot hangs in the margin left of the names (see LiveTeams) instead
+          className='max-sm:hidden'
         />
       )}
 
@@ -420,7 +428,7 @@ export function LiveScore(props: { event: LiveScore$key; compact?: boolean }) {
           <Column
             home={data.pointScore.home}
             away={data.pointScore.away}
-            className='text-brand border-line-2 border-l pl-2 text-xs sm:pl-3'
+            className='text-brand not-dark:text-lime-deep border-line-2 border-l pl-2 text-xs sm:pl-3'
           />
         </div>
       )}

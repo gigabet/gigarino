@@ -975,10 +975,6 @@ function Tip(props: { item: Tip$key }) {
 
   const { base, line } = splitMarketName(data.marketName)
   const marketLabel = MARKET_NAME[base] ? t(MARKET_NAME[base]) : base
-  const subline =
-    [marketLabel && `${marketLabel}${line ? ` ${line}` : ''}`, data.eventName]
-      .filter(Boolean)
-      .join(' · ') || '—'
 
   return (
     <div
@@ -1022,7 +1018,15 @@ function Tip(props: { item: Tip$key }) {
           >
             {getLabel(data.eventName, data.key, data.name, data.marketName, t) ?? '—'}
           </p>
-          <p className='text-secondary truncate text-[0.7rem] leading-tight'>{subline}</p>
+          <p className='text-secondary mt-0.5 flex min-w-0 items-baseline gap-1.5 text-[0.7rem] leading-tight'>
+            {marketLabel && (
+              <span className='text-foreground/80 max-w-[65%] shrink-0 truncate text-xs font-medium'>
+                {marketLabel}
+                {line ? ` ${line}` : ''}
+              </span>
+            )}
+            {data.eventName && <span className='min-w-0 truncate'>{data.eventName}</span>}
+          </p>
         </div>
 
         <span className='text-foreground flex shrink-0 items-center gap-1 font-mono text-sm font-semibold'>

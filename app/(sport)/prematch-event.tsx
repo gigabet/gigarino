@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 import { fetchQuery, graphql, useFragment, useRelayEnvironment } from 'react-relay'
 import { CompetitorBadge } from '@/components/competitor-badge'
+import { CompetitorName } from '@/components/competitor-name'
 import { FavouriteButton } from '@/components/favourite-button'
 import { ListViewMarkets, ListViewMarketsSkeleton, ROW_LEAD } from '@/components/list-view-markets'
 import { TrackerButton } from '@/components/tracker-button'
@@ -73,23 +74,25 @@ export default function PrematchEvent(props: { node: PrematchEvent$key; scope?: 
         >
           <div className='flex items-center gap-2'>
             <CompetitorBadge
+              compact
               sport={data.sport.key}
               name={data.homeCompetitor}
               imageUrl={data.homeImageUrl}
               countryCode={data.homeCountryCode}
               hue={homeHue}
             />
-            <span className='truncate'>{data.homeCompetitor}</span>
+            <CompetitorName sport={data.sport.key} name={data.homeCompetitor} />
           </div>
           <div className='flex items-center gap-2'>
             <CompetitorBadge
+              compact
               sport={data.sport.key}
               name={data.awayCompetitor}
               imageUrl={data.awayImageUrl}
               countryCode={data.awayCountryCode}
               hue={awayHue}
             />
-            <span className='truncate'>{data.awayCompetitor}</span>
+            <CompetitorName sport={data.sport.key} name={data.awayCompetitor} />
           </div>
         </Link>
 
