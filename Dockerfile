@@ -107,5 +107,9 @@ USER node
 # Expose port 3000 to allow HTTP traffic
 EXPOSE 3000
 
+# Health check (used by Coolify/Docker). The slim image has no curl/wget, so use Node's fetch.
+HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=3 \
+  CMD ["node", "-e", "fetch(`http://127.0.0.1:${process.env.PORT||3000}/api/health`).then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+
 # Start Next.js standalone server
 CMD ["node", "server.js"]
