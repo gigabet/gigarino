@@ -116,7 +116,7 @@ export default function Offer({ claim, ...props }: OfferProps) {
             {!claim && (
               <>
                 {offerMt.error && (
-                  <p role='alert' className='mb-3 text-sm text-red-400'>
+                  <p role='alert' className='text-danger mb-3 text-sm'>
                     {offerMt.error.message}
                   </p>
                 )}

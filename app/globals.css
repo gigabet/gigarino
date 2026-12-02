@@ -22,6 +22,41 @@ layer(base);
 /* Never hardcode white/black/gray for chrome: use these, so both      */
 /* themes keep working.                                                */
 /* ------------------------------------------------------------------ */
+/* Brand palette: only the colours Tailwind's palette has no close match for (tuned by eye).
+   Everything else in this file uses Tailwind's own colours (red-600, lime-300, indigo-900, ...).
+   static: always emitted, since the tokens above reference them as plain var()s. */
+@theme static {
+  --color-ink: oklch(19% 0.03 280);
+  /* overrides Tailwind's own lime (the bare name, not the -50..-950 scale): the dark-theme brand */
+  --color-lime: oklch(91.2% 0.17 121.3);
+  --color-lime-glint: oklch(95.17% 0.21683 115.688);
+  --color-violet-brand: oklch(52% 0.24 285);
+  --color-violet-neon: oklch(60.2% 0.23 287.2);
+
+  /* light neutrals: barely-cool greys sharing ink's hue */
+  --color-haze-50: oklch(97.4% 0.006 275);
+  --color-haze-100: oklch(95.5% 0.007 275);
+  --color-haze-150: oklch(94% 0.007 275);
+  --color-haze-200: oklch(91% 0.01 275);
+  --color-haze-300: oklch(84% 0.012 275);
+  --color-haze-500: oklch(55% 0.015 275);
+  --color-haze-600: oklch(47% 0.02 275);
+  --color-haze-700: oklch(36% 0.025 275);
+
+  /* dark neutrals: the dark theme's faintly violet surfaces and text */
+  --color-night-200: oklch(78% 0.022 261.5);
+  --color-night-250: oklch(74% 0.022 261.5);
+  --color-night-400: oklch(62% 0.02 265);
+  --color-night-450: oklch(47.4% 0 0);
+  --color-night-500: oklch(37% 0.015 280);
+  --color-night-600: oklch(34.8% 0.02 280);
+  --color-night-700: oklch(28.5% 0.018 280);
+  --color-night-750: oklch(26% 0.015 280);
+  --color-night-800: oklch(21.8% 0.017 280);
+  --color-night-900: oklch(17.5% 0.016 280);
+  --color-night-950: oklch(14% 0.015 280);
+}
+
 @layer base {
   :root {
     color-scheme: light;
@@ -31,98 +66,99 @@ layer(base);
        readable "darker lime" is a second, off-brand green. Ink is the dark theme's own surface,
        used for the navbar and `panel-ink` blocks, where --brand turns lime again. Every neutral
        shares the ink's cool 275-280 hue. */
-    --ink: oklch(19% 0.03 280);
-    --background: oklch(97.4% 0.006 275);
+    --ink: var(--color-ink);
+    --background: var(--color-haze-50);
     --foreground: var(--ink);
-    --card: oklch(100% 0 0);
+    --card: var(--color-white);
     --card-foreground: var(--foreground);
-    --popover: oklch(100% 0 0);
+    --popover: var(--color-white);
     --popover-foreground: var(--foreground);
-    --surface: oklch(100% 0 0);
-    --surface-2: oklch(95.5% 0.007 275);
-    --surface-3: oklch(91.5% 0.01 275);
+    --surface: var(--color-white);
+    --surface-2: var(--color-haze-100);
+    --surface-3: var(--color-haze-200);
 
-    --primary: oklch(89% 0.2 123);
+    --primary: var(--color-lime-300);
     /* lime a couple of shades down, chroma kept (lower and it goes olive): only for lime text/dots
        on a lime tint, where neither the lime nor ink works */
-    --lime-deep: oklch(63% 0.19 130);
+    --lime-deep: var(--color-lime-600);
     --primary-foreground: var(--ink);
     --brand: var(--ink);
     /* fill for selected/hovered controls: fresh pale lime (brand/10 over a grey control goes olive) */
-    --brand-tint: oklch(95% 0.1 123);
-    --secondary: oklch(36% 0.025 275);
+    --brand-tint: var(--color-lime-200);
+    --secondary: var(--color-haze-700);
     --secondary-foreground: var(--foreground);
-    --subtle: oklch(47% 0.02 275);
-    --muted: oklch(94% 0.007 275);
-    --muted-foreground: oklch(55% 0.015 275);
-    --purple-accent: oklch(52% 0.24 285);
+    --subtle: var(--color-haze-600);
+    --muted: var(--color-haze-150);
+    --muted-foreground: var(--color-haze-500);
+    --purple-accent: var(--color-violet-brand);
     --accent: var(--purple-accent);
     --accent-foreground: var(--color-white);
 
-    --destructive: oklch(57.7% 0.245 27.3);
+    --destructive: var(--color-red-600);
     --destructive-foreground: var(--color-white);
-    --danger: oklch(53% 0.22 27);
-    --warning: oklch(52% 0.15 55);
-    --success: oklch(50% 0.15 150);
-    --info: oklch(48% 0.13 240);
+    --danger: var(--color-red-700);
+    --warning: var(--color-amber-700);
+    --success: var(--color-green-700);
+    --info: var(--color-sky-700);
 
-    --border: oklch(90% 0.01 275);
-    --input: oklch(84% 0.012 275);
-    --control: oklch(0% 0 0 / 0.05);
-    --control-border: oklch(0% 0 0 / 0.14);
-    --line: oklch(0% 0 0 / 0.09);
-    --line-2: oklch(0% 0 0 / 0.14);
-    --line-3: oklch(0% 0 0 / 0.26);
+    --border: var(--color-haze-200);
+    --input: var(--color-haze-300);
+    --control: --alpha(var(--color-black) / 5%);
+    --control-border: --alpha(var(--color-black) / 14%);
+    --line: --alpha(var(--color-black) / 9%);
+    --line-2: --alpha(var(--color-black) / 14%);
+    --line-3: --alpha(var(--color-black) / 26%);
     /* violet, not ink: ink at the usual /50 reads as a dim grey, and lime vanishes on lime fills */
     --ring: var(--purple-accent);
     --radius: 0.625rem;
 
     /* Glass: frosted white over the aurora. A white top-lit edge plus a hairline ring reads as
        lit glass; shadows are tinted indigo, never black, so nothing goes muddy. */
-    --glass-bg: oklch(100% 0 0 / 0.58);
-    --glass-bg-strong: oklch(100% 0 0 / 0.82);
-    --glass-bg-row: oklch(100% 0 0);
-    --glass-border: oklch(100% 0 0 / 0.75);
-    --glass-highlight: inset 0 1px 0 oklch(100% 0 0 / 0.95), 0 0 0 1px oklch(28% 0.05 275 / 0.07);
+    --glass-bg: --alpha(var(--color-white) / 58%);
+    --glass-bg-strong: --alpha(var(--color-white) / 82%);
+    --glass-bg-row: var(--color-white);
+    --glass-border: --alpha(var(--color-white) / 75%);
+    --glass-highlight: inset 0 1px 0 --alpha(var(--color-white) / 95%), 0 0 0 1px --alpha(var(--color-ink) / 7%);
     --glass-shadow:
-      0 1px 2px oklch(28% 0.05 275 / 0.06), 0 14px 32px -12px oklch(35% 0.12 280 / 0.24);
-    --glass-shadow-flat: 0 1px 2px oklch(28% 0.05 275 / 0.06);
+      0 1px 2px --alpha(var(--color-ink) / 6%), 0 14px 32px -12px --alpha(var(--color-indigo-900) / 24%);
+    --glass-shadow-flat: 0 1px 2px --alpha(var(--color-ink) / 6%);
 
     /* Glow. A zero-offset halo disappears on a light page (or turns into a grey shadow), so in
        light mode a glow is a saturated, tinted, y-offset shadow with a lit top edge. Text and
        icon glows are off. --glow-c is the hue the glow-* utilities draw with. */
-    --glow-c: oklch(68% 0.21 130);
-    --glow: oklch(62% 0.2 131 / 0.4);
-    --glow-lg: oklch(62% 0.2 131 / 0.5);
-    --glow-purple: oklch(55% 0.24 287 / 0.4);
+    --glow-c: var(--color-lime-600);
+    --glow: --alpha(var(--color-lime-600) / 40%);
+    --glow-lg: --alpha(var(--color-lime-600) / 50%);
+    --glow-purple: --alpha(var(--color-violet-brand) / 40%);
     --glow-text: transparent;
     --glow-text-fg: transparent;
     --glow-text-fg-strong: transparent;
     --glow-shadow:
-      0 8px 20px -6px oklch(62% 0.2 131 / 0.55), 0 2px 4px oklch(55% 0.18 131 / 0.25),
-      inset 0 1px 0 oklch(100% 0 0 / 0.45);
+      0 8px 20px -6px --alpha(var(--color-lime-600) / 55%), 0 2px 4px --alpha(var(--color-lime-700) / 25%),
+      inset 0 1px 0 --alpha(var(--color-white) / 45%);
     --glow-shadow-lg:
-      0 14px 32px -8px oklch(62% 0.2 131 / 0.6), 0 3px 8px oklch(55% 0.18 131 / 0.3),
-      inset 0 1px 0 oklch(100% 0 0 / 0.5);
+      0 14px 32px -8px --alpha(var(--color-lime-600) / 60%), 0 3px 8px --alpha(var(--color-lime-700) / 30%),
+      inset 0 1px 0 --alpha(var(--color-white) / 50%);
     --glow-shadow-purple:
-      0 8px 20px -6px oklch(55% 0.24 287 / 0.5), 0 2px 4px oklch(48% 0.22 287 / 0.25),
-      inset 0 1px 0 oklch(100% 0 0 / 0.3);
+      0 8px 20px -6px --alpha(var(--color-violet-brand) / 50%), 0 2px 4px --alpha(var(--color-violet-brand) / 25%),
+      inset 0 1px 0 --alpha(var(--color-white) / 30%);
 
     /* elevation: the stock Tailwind shadow scale, tinted instead of black */
-    --elev-2xs: 0 1px oklch(28% 0.06 275 / 0.05);
-    --elev-xs: 0 1px 2px oklch(28% 0.06 275 / 0.06);
-    --elev-sm: 0 1px 3px oklch(28% 0.06 275 / 0.08), 0 1px 2px -1px oklch(28% 0.06 275 / 0.08);
-    --elev-md: 0 4px 8px -2px oklch(28% 0.06 275 / 0.09), 0 2px 4px -2px oklch(28% 0.06 275 / 0.06);
-    --elev-lg: 0 12px 24px -6px oklch(28% 0.06 275 / 0.12), 0 4px 8px -4px oklch(28% 0.06 275 / 0.07);
-    --elev-xl: 0 20px 32px -8px oklch(28% 0.07 278 / 0.14), 0 8px 12px -6px oklch(28% 0.07 278 / 0.08);
-    --elev-2xl: 0 32px 64px -16px oklch(30% 0.1 280 / 0.28);
+    --elev-2xs: 0 1px --alpha(var(--color-ink) / 5%);
+    --elev-xs: 0 1px 2px --alpha(var(--color-ink) / 6%);
+    --elev-sm: 0 1px 3px --alpha(var(--color-ink) / 8%), 0 1px 2px -1px --alpha(var(--color-ink) / 8%);
+    --elev-md: 0 4px 8px -2px --alpha(var(--color-ink) / 9%), 0 2px 4px -2px --alpha(var(--color-ink) / 6%);
+    --elev-lg:
+      0 12px 24px -6px --alpha(var(--color-ink) / 12%), 0 4px 8px -4px --alpha(var(--color-ink) / 7%);
+    --elev-xl:
+      0 20px 32px -8px --alpha(var(--color-ink) / 14%), 0 8px 12px -6px --alpha(var(--color-ink) / 8%);
+    --elev-2xl: 0 32px 64px -16px --alpha(var(--color-indigo-900) / 28%);
 
     /* casino / provider tiles (image cards): rest, then lifted on hover */
-    --tile-shadow:
-      0 1px 2px oklch(28% 0.06 275 / 0.08), 0 8px 24px -8px oklch(35% 0.1 280 / 0.25);
+    --tile-shadow: 0 1px 2px --alpha(var(--color-ink) / 8%), 0 8px 24px -8px --alpha(var(--color-indigo-900) / 25%);
     --tile-shadow-hover:
-      0 2px 4px oklch(28% 0.06 275 / 0.08), 0 24px 48px -16px oklch(35% 0.12 280 / 0.4),
-      0 12px 32px -12px oklch(62% 0.2 131 / 0.45);
+      0 2px 4px --alpha(var(--color-ink) / 8%), 0 24px 48px -16px --alpha(var(--color-indigo-900) / 40%),
+      0 12px 32px -12px --alpha(var(--color-lime-600) / 45%);
 
     /* background aurora + grid: off in light mode (washes on a light page read as stains, not
        glows); dark keeps its neon fog */
@@ -141,12 +177,12 @@ layer(base);
     /* a deep golden yellow: still the ball, but saturated enough to hold up as a glyph on grey
        (lighter yellows vanish; darker at the same hue turns brown). Too light for white on top,
        so solid fills (badges, active tabs) use its dark amber --sport-volleyball-fg */
-    --sport-volleyball: oklch(79% 0.17 85);
+    --sport-volleyball: var(--color-yellow-500);
     /* the referee's card: --warning is a readable amber, which as a fill is brown */
-    --card-yellow: oklch(86% 0.17 95);
+    --card-yellow: var(--color-yellow-400);
     /* promo card motifs: softer on the solid light panels (ink on lime reads heavy) */
     --promo-motif-alpha: 20%;
-    --sport-volleyball-fg: oklch(32% 0.08 62);
+    --sport-volleyball-fg: var(--color-yellow-950);
     --sport-table-tennis: #dc2626;
     --sport-esports: #9333ea;
 
@@ -166,22 +202,22 @@ layer(base);
     --primary-foreground: var(--color-black);
     --ring: var(--brand);
     --promo-motif-alpha: 30%;
-    --background: oklch(14% 0.015 280);
+    --background: var(--color-night-950);
     --foreground: var(--color-white);
-    --card: oklch(17.5% 0.016 280);
+    --card: var(--color-night-900);
     --popover: var(--card);
-    --surface: oklch(21.8% 0.017 280);
-    --surface-2: oklch(28.5% 0.018 280);
-    --surface-3: oklch(34.8% 0.02 280);
+    --surface: var(--color-night-800);
+    --surface-2: var(--color-night-700);
+    --surface-3: var(--color-night-600);
 
     --primary: var(--color-lime);
     --brand: var(--color-lime);
     --brand-tint: color-mix(in oklab, var(--brand) 10%, transparent);
-    --secondary: oklch(78% 0.022 261.5); /* was 70.5%, secondary text */
-    --subtle: oklch(62% 0.02 265);
-    --muted: oklch(26% 0.015 280);
-    --muted-foreground: oklch(47.4% 0 0);
-    --purple-accent: oklch(60.2% 0.23 287.2);
+    --secondary: var(--color-night-200); /* was 70.5%, secondary text */
+    --subtle: var(--color-night-400);
+    --muted: var(--color-night-750);
+    --muted-foreground: var(--color-night-450);
+    --purple-accent: var(--color-violet-neon);
 
     --destructive: var(--color-red-500);
     --destructive-foreground: var(--color-neutral-50);
@@ -190,28 +226,28 @@ layer(base);
     --success: var(--color-green-400);
     --info: var(--color-sky-400);
 
-    --border: oklch(26% 0.015 280);
-    --input: oklch(37% 0.015 280);
-    --control: oklch(100% 0 0 / 0.11);
-    --control-border: oklch(100% 0 0 / 0.14);
-    --line: oklch(100% 0 0 / 0.06);
-    --line-2: oklch(100% 0 0 / 0.11);
-    --line-3: oklch(100% 0 0 / 0.22);
+    --border: var(--color-night-750);
+    --input: var(--color-night-500);
+    --control: --alpha(var(--color-white) / 11%);
+    --control-border: --alpha(var(--color-white) / 14%);
+    --line: --alpha(var(--color-white) / 6%);
+    --line-2: --alpha(var(--color-white) / 11%);
+    --line-3: --alpha(var(--color-white) / 22%);
 
-    --glass-bg: oklch(100% 0 0 / 0.05);
-    --glass-bg-strong: oklch(20% 0.02 280 / 0.78);
-    --glass-bg-row: oklch(100% 0 0 / 0.06);
-    --glass-border: oklch(100% 0 0 / 0.1);
-    --glass-highlight: inset 0 1px 0 oklch(100% 0 0 / 0.08);
-    --glass-shadow: 0 12px 40px -12px oklch(0% 0 0 / 0.6);
+    --glass-bg: --alpha(var(--color-white) / 5%);
+    --glass-bg-strong: --alpha(var(--color-night-900) / 78%);
+    --glass-bg-row: --alpha(var(--color-white) / 6%);
+    --glass-border: --alpha(var(--color-white) / 10%);
+    --glass-highlight: inset 0 1px 0 --alpha(var(--color-white) / 8%);
+    --glass-shadow: 0 12px 40px -12px --alpha(var(--color-black) / 60%);
     --glass-shadow-flat: 0 0 #0000;
 
     /* dark: the neon halos, unchanged */
     --glow-c: var(--primary);
-    --glow: oklch(91.2% 0.17 121.3 / 0.5);
-    --glow-lg: oklch(91.2% 0.17 121.3 / 0.6);
-    --glow-purple: oklch(60.2% 0.23 287.2 / 0.5);
-    --glow-text: oklch(91.2% 0.17 121.3 / 0.5);
+    --glow: --alpha(var(--color-lime) / 50%);
+    --glow-lg: --alpha(var(--color-lime) / 60%);
+    --glow-purple: --alpha(var(--color-violet-neon) / 50%);
+    --glow-text: --alpha(var(--color-lime) / 50%);
     --glow-text-fg: color-mix(in oklab, var(--foreground) 60%, transparent);
     --glow-text-fg-strong: color-mix(in oklab, var(--foreground) 90%, transparent);
     --glow-shadow: 0 0 20px var(--glow);
@@ -231,10 +267,10 @@ layer(base);
     --tile-shadow-hover:
       0 20px 40px rgb(0 0 0 / 0.5), 0 0 30px color-mix(in oklab, var(--primary) 20%, transparent);
 
-    --aurora-lime: oklch(91.2% 0.17 121.3 / 0.07);
-    --aurora-violet: oklch(60.2% 0.23 287.2 / 0.16);
-    --aurora-sky: oklch(75% 0.12 230 / 0.07);
-    --grid-line: oklch(91.2% 0.17 121.3 / 0.03);
+    --aurora-lime: --alpha(var(--color-lime) / 7%);
+    --aurora-violet: --alpha(var(--color-violet-neon) / 16%);
+    --aurora-sky: --alpha(var(--color-sky-400) / 7%);
+    --grid-line: --alpha(var(--color-lime) / 3%);
 
     --sport-default: #9ca3af;
     --sport-highlights: #d4af37;
@@ -250,11 +286,11 @@ layer(base);
   /* fine pointers get the quieter control fills */
   @media (hover: hover) and (pointer: fine) {
     :root {
-      --control: oklch(0% 0 0 / 0.035);
+      --control: --alpha(var(--color-black) / 3.5%);
     }
     .dark {
-      --control: oklch(100% 0 0 / 0.04);
-      --secondary: oklch(74% 0.022 261.5);
+      --control: --alpha(var(--color-white) / 4%);
+      --secondary: var(--color-night-250);
     }
   }
 
@@ -360,8 +396,6 @@ layer(base);
 
 /* Static design tokens */
 @theme {
-  /* overrides Tailwind's own lime (the bare name, not the -50..-950 scale) */
-  --color-lime: oklch(91.2% 0.17 121.3);
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
@@ -413,7 +447,9 @@ layer(base);
       text-shadow: 0 0 20px var(--glow-text);
     }
     50% {
-      text-shadow: 0 0 24px var(--glow-text), 0 0 8px var(--glow-text);
+      text-shadow:
+        0 0 24px var(--glow-text),
+        0 0 8px var(--glow-text);
     }
   }
   @keyframes pulse-glow-white {
@@ -542,7 +578,7 @@ layer(base);
   box-decoration-break: clone;
 
   @variant dark {
-    @apply from-(--glow-c) to-brand/70 bg-linear-135 bg-clip-text text-transparent;
+    @apply to-brand/70 bg-linear-135 from-(--glow-c) bg-clip-text text-transparent;
   }
 }
 
@@ -581,7 +617,9 @@ layer(base);
    the translucent fill and scratches the odds. */
 @utility glass-row {
   background: var(--glass-bg-row);
-  box-shadow: 0 0 0 1px var(--line-2), var(--elev-xs);
+  box-shadow:
+    0 0 0 1px var(--line-2),
+    var(--elev-xs);
 
   @variant dark {
     box-shadow: none;
@@ -620,7 +658,7 @@ layer(base);
   --accent-foreground: var(--panel-cta-fg, var(--panel-bg));
   --glow-c: var(--panel-accent, var(--panel-fg));
   /* corner highlight disc on the promo cards */
-  --panel-shine: var(--panel-shine-c, oklch(100% 0 0 / 0.2));
+  --panel-shine: var(--panel-shine-c, --alpha(var(--color-white) / 20%));
   --control: color-mix(in oklab, var(--panel-fg) 10%, transparent);
   --control-border: color-mix(in oklab, var(--panel-fg) 22%, transparent);
   --line: color-mix(in oklab, var(--panel-fg) 14%, transparent);
@@ -633,37 +671,40 @@ layer(base);
 @utility panel-lime {
   /* flat: lime is the selected-odd fill too, and a gradient there looks out of place. Big blocks
      (bet boost cards) add their own --panel-bg-2. */
-  --panel-bg: oklch(89% 0.2 123);
+  --panel-bg: var(--color-lime-300);
   --panel-fg: var(--ink);
+  /* promo motif: a pale yellow-lime lighter than the card (ink on lime reads heavy) */
+  --promo-motif-c: var(--color-lime-glint);
+  --promo-motif-alpha: 80%;
 }
 
 @utility panel-violet {
-  --panel-bg: oklch(52% 0.24 285);
-  --panel-bg-2: oklch(56% 0.26 315);
+  --panel-bg: var(--color-violet-brand);
+  --panel-bg-2: var(--color-purple-600);
   --panel-fg: var(--color-white);
 }
 
 /* status blocks: bold alerts (a 10% tint of red/amber on a light page reads washed out) */
 @utility panel-danger {
-  --panel-bg: oklch(57% 0.22 27);
+  --panel-bg: var(--color-red-600);
   --panel-fg: var(--color-white);
 }
 
 @utility panel-warning {
-  --panel-bg: oklch(83% 0.16 78);
+  --panel-bg: var(--color-amber-300);
   /* a very dark amber, not ink: black on amber reads dirty */
-  --panel-fg: oklch(32% 0.08 62);
+  --panel-fg: var(--color-amber-800);
 }
 
 /* a slice of the dark theme: ink with lime accents and a lime CTA */
 @utility panel-ink {
   --panel-bg: var(--ink);
-  --panel-bg-2: oklch(25% 0.06 288);
+  --panel-bg-2: var(--color-indigo-950);
   --panel-fg: var(--color-white);
-  --panel-accent: oklch(89% 0.2 123);
-  --panel-cta: oklch(89% 0.2 123);
+  --panel-accent: var(--color-lime-300);
+  --panel-cta: var(--color-lime-300);
   --panel-cta-fg: var(--ink);
-  --panel-shine-c: oklch(89% 0.2 123 / 0.14);
+  --panel-shine-c: --alpha(var(--color-lime-300) / 14%);
 }
 
 /* promo cards in dark: light mode makes them solid blocks (`panel-*`); dark's equivalent is a
@@ -699,13 +740,21 @@ layer(base);
     inset: 0;
     pointer-events: none;
     border-radius: inherit;
-    background-color: color-mix(in oklab, var(--glow-c) var(--promo-motif-alpha), transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--promo-motif-c, var(--glow-c)) var(--promo-motif-alpha),
+      transparent
+    );
     mask-image:
       var(--promo-motif, none),
       radial-gradient(ellipse 34% 26% at var(--promo-motif-at, 50% 50%), black 40%, transparent);
     mask-composite: intersect;
-    mask-size: var(--promo-motif-size, auto), 100% 100%;
-    mask-position: var(--promo-motif-pos, center), 0 0;
+    mask-size:
+      var(--promo-motif-size, auto),
+      100% 100%;
+    mask-position:
+      var(--promo-motif-pos, center),
+      0 0;
     mask-repeat: no-repeat;
   }
 }
@@ -824,7 +873,7 @@ layer(base);
   box-shadow:
     0 6px 18px -4px color-mix(in oklab, var(--glow-c) 60%, transparent),
     0 1px 3px color-mix(in oklab, var(--glow-c) 40%, transparent),
-    inset 0 1px 0 oklch(100% 0 0 / 0.4);
+    inset 0 1px 0 --alpha(var(--color-white) / 40%);
 
   @variant dark {
     box-shadow: 0 0 20px var(--glow-c);

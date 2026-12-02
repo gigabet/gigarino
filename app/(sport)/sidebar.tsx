@@ -27,6 +27,7 @@ import { useSelectedTournaments } from '@/context/hooks'
 import { useLocale, useT } from '@/context/providers'
 import { getCountryName } from '@/i18n/countryNames'
 import { translateSportName } from '@/lib/api-names'
+import { getSportTheme } from '@/lib/sport-theme'
 import type { PrematchLayoutQuery } from '@/relay/__generated__/PrematchLayoutQuery.graphql'
 import PrematchLayoutQueryNode from '@/relay/__generated__/PrematchLayoutQuery.graphql'
 import type { Sidebar$data, Sidebar$key } from '@/relay/__generated__/Sidebar.graphql'
@@ -288,7 +289,7 @@ function FullSidebarContent(props: {
         <div className='bg-surface sport-texture overflow-hidden rounded-xl not-dark:hover:ring-line-2 not-dark:hover:ring-1 not-dark:hover:ring-inset'>
           <Link
             href='/'
-            className='group dark:hover:bg-foreground/4 data-[state=open]:bg-foreground/4 flex w-full items-center gap-2 px-4 py-3 transition-colors'
+            className='group dark:hover:bg-foreground/4 data-[state=open]:bg-foreground/4 not-dark:data-[state=open]:bg-primary not-dark:data-[state=open]:text-primary-foreground flex w-full items-center gap-2 px-4 py-3 transition-colors'
             prefetch={true}
           >
             <SportIconBadge sport='highlights' size='sm' />
@@ -350,13 +351,22 @@ function Sport(props: { sport: SidebarSport$key }) {
     >
       <Accordion.Trigger
         data-slot='accordion-trigger'
-        className='group dark:hover:bg-foreground/4 data-[state=open]:bg-foreground/4 flex w-full items-center gap-2 px-4 py-3 transition-colors'
+        // light: open = a solid fill in the sport's colour, like the active tab on the live page
+        className='group dark:hover:bg-foreground/4 data-[state=open]:bg-foreground/4 not-dark:data-[state=open]:bg-(--sport-c) not-dark:data-[state=open]:text-(--sport-fg) not-dark:data-[state=open]:[&>span:first-child]:ring-[1.5px] not-dark:data-[state=open]:[&>span:first-child]:ring-(--sport-fg) flex w-full items-center gap-2 px-4 py-3 transition-colors'
+        style={
+          {
+            '--sport-c': getSportTheme(data.key).primary,
+            '--sport-fg': getSportTheme(data.key).fg,
+          } as React.CSSProperties
+        }
         onFocus={() => loadQuery({ key: data.key })}
         onMouseDown={() => loadQuery({ key: data.key })}
       >
         <SportIconBadge sport={data.key} size='sm' />
         <span className='mr-auto text-sm'>{translateSportName(t, data.key, data.name)}</span>
-        <span className='text-secondary flex items-center text-xs'>{data.eventCount}</span>
+        <span className='text-secondary not-dark:group-data-[state=open]:text-(--sport-fg)/80 flex items-center text-xs'>
+          {data.eventCount}
+        </span>
       </Accordion.Trigger>
       <Accordion.Content
         data-slot='accordion-content'
@@ -452,7 +462,7 @@ function CountryItem(props: { country: SidebarCountryItem$key }) {
   return (
     <Accordion.Item value={data.key}>
       <Accordion.Trigger
-        className='hover:bg-foreground/3 data-[state=open]:bg-foreground/3 flex w-full items-center gap-2.5 px-4 py-2 text-sm transition-all data-[state=open]:pt-4'
+        className='hover:bg-foreground/3 dark:data-[state=open]:bg-foreground/3 not-dark:data-[state=open]:shadow-[inset_3px_0_0_var(--primary)] not-dark:data-[state=open]:[&>span]:font-semibold flex w-full items-center gap-2.5 px-4 py-2 text-sm transition-all data-[state=open]:pt-4'
         onMouseEnter={() => (timer.current = setTimeout(prefetch, HOVER_PREFETCH_DELAY_MS))}
         onMouseLeave={() => clearTimeout(timer.current)}
         onMouseDown={prefetch}
@@ -470,7 +480,7 @@ function CountryItem(props: { country: SidebarCountryItem$key }) {
       </Accordion.Trigger>
       <Accordion.Content
         data-slot='accordion-content'
-        className='data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down bg-foreground/3 overflow-hidden px-4 pt-2 pb-3 text-sm'
+        className='data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down dark:bg-foreground/3 not-dark:shadow-[inset_3px_0_0_var(--primary)] overflow-hidden px-4 pt-2 pb-3 text-sm'
       >
         <Suspense fallback={<TournamentListSkeleton />}>
           <Tournaments category={data} />

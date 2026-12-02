@@ -583,6 +583,10 @@
     "de": "Gefährliche Angriffe",
     "tr": "Tehlikeli ataklar"
   },
+  "Dark": {
+    "de": "Dunkel",
+    "tr": "Koyu"
+  },
   "Date": {
     "de": "Datum",
     "tr": "Tarih"
@@ -922,6 +926,10 @@
   "Licensed": {
     "de": "Lizenziert",
     "tr": "Lisanslı"
+  },
+  "Light": {
+    "de": "Hell",
+    "tr": "Açık"
   },
   "List": {
     "de": "Liste",
@@ -1691,6 +1699,10 @@
     "de": "Das Angebot ist gültig bis {date}.",
     "tr": "Teklif {date} tarihine kadar geçerlidir."
   },
+  "Theme": {
+    "de": "Design",
+    "tr": "Tema"
+  },
   "This event is no longer available.": {
     "de": "Dieses Ereignis ist nicht mehr verfügbar.",
     "tr": "Bu etkinlik artık mevcut değil."
@@ -1891,16 +1903,8 @@
     "de": "Ihr Wettschein ist leer",
     "tr": "Kuponunuz boş"
   },
-  "Dark": {
-    "de": "Dunkel",
-    "tr": "Koyu"
-  },
-  "Light": {
-    "de": "Hell",
-    "tr": "Açık"
-  },
-  "Theme": {
-    "de": "Design",
-    "tr": "Tema"
+  "Remove invalid bets": {
+    "de": "Ungültige Wetten entfernen",
+    "tr": "Geçersiz bahisleri kaldır"
   }
 }

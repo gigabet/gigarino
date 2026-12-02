@@ -37,11 +37,11 @@ function PasswordField(props: {
 
   return (
     <div className='relative space-y-2'>
-      <Label htmlFor={props.id} className='text-sm font-medium text-gray-300'>
+      <Label htmlFor={props.id} className='text-secondary text-sm font-medium'>
         {props.label}
       </Label>
       <div className='relative'>
-        <LockIcon className='absolute top-1/2 left-3 size-5 -translate-y-1/2 text-gray-500' />
+        <LockIcon className='absolute top-1/2 left-3 size-5 text-subtle -translate-y-1/2' />
         <Input
           id={props.id}
           name={props.id}
@@ -55,7 +55,7 @@ function PasswordField(props: {
         <button
           type='button'
           onClick={() => setVisible(!visible)}
-          className='absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 transition-colors hover:text-gray-300'
+          className='absolute top-1/2 right-3 text-subtle hover:text-foreground -translate-y-1/2 transition-colors'
         >
           {visible ? <EyeOffIcon className='size-5' /> : <EyeIcon className='size-5' />}
         </button>
@@ -72,7 +72,7 @@ function PasswordField(props: {
                     : props.strength! >= 2
                       ? 'bg-yellow-500'
                       : 'bg-red-500'
-                  : 'bg-gray-700'
+                  : 'bg-foreground/15'
               }`}
             />
           ))}
@@ -97,27 +97,27 @@ export default function PasswordForm() {
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
       className='relative w-full max-w-lg'
     >
-      <div className='rounded-2xl border border-white/5 bg-black/20 p-8 shadow-2xl'>
+      <div className='glass-flat rounded-2xl p-8'>
         <h2 className='mb-6 text-lg font-semibold'>{t('Password')}</h2>
 
         <Activity mode={state.error ? 'visible' : 'hidden'}>
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
-            className='mb-6 flex items-center gap-3 rounded-lg border border-red-500/30 bg-red-500/10 p-4'
+            className='mb-6 flex items-center gap-3 border-danger/30 bg-danger/10 not-dark:panel not-dark:panel-danger rounded-lg border p-4 not-dark:border-transparent'
           >
-            <AlertCircleIcon className='size-5 shrink-0 text-red-400' />
-            <p className='text-sm text-red-400'>{state.error}</p>
+            <AlertCircleIcon className='size-5 text-danger shrink-0' />
+            <p className='text-danger text-sm'>{state.error}</p>
           </motion.div>
         </Activity>
         <Activity mode={state.success ? 'visible' : 'hidden'}>
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
-            className='mb-6 flex items-center gap-3 rounded-lg border border-green-500/30 bg-green-500/10 p-4'
+            className='mb-6 flex items-center gap-3 border-success/30 bg-success/10 rounded-lg border p-4'
           >
-            <CheckCircle2Icon className='size-5 shrink-0 text-green-400' />
-            <p className='text-sm text-green-400'>{t('Password changed.')}</p>
+            <CheckCircle2Icon className='size-5 text-success shrink-0' />
+            <p className='text-success text-sm'>{t('Password changed.')}</p>
           </motion.div>
         </Activity>
 
@@ -147,7 +147,7 @@ export default function PasswordForm() {
           <button
             type='submit'
             disabled={isPending}
-            className='bg-primary enabled:hover:shadow-glow flex w-full cursor-default items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-black uppercase transition-all'
+            className='bg-primary enabled:hover:shadow-glow flex w-full cursor-default items-center justify-center gap-2 rounded-full px-4 py-2 text-primary-foreground text-sm font-medium uppercase transition-all'
           >
             {isPending ? (
               <>

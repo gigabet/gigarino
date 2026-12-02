@@ -436,21 +436,21 @@ function InvalidBetsBanner(props: { quoteRef: InvalidBetsBanner$key }) {
     <AnimatePresence initial={false}>
       {unavailable.size > 0 && (
         <Collapse key='invalid'>
-          <div className='bg-danger/10 text-danger not-dark:panel not-dark:panel-danger flex items-center gap-2 px-5 py-1.5'>
+          <div className='bg-danger/10 dark:bg-danger/20 text-danger not-dark:panel not-dark:panel-danger flex items-center gap-2 px-5 py-1.5'>
             <AlertTriangleIcon className='size-3.5 shrink-0' />
             <p className='mr-auto text-xs'>
               {unavailable.size === 1
                 ? t('1 invalid bet.')
                 : t('{n} invalid bets.', { n: unavailable.size })}
             </p>
-            <Button
-              variant='ghost'
-              size='icon-sm'
-              className='text-danger hover:bg-danger/30 hover:text-foreground -mr-1 size-6 rounded-full text-xs'
+            <button
+              type='button'
+              aria-label={t('Remove invalid bets')}
+              className='text-danger hover:bg-danger/15 -mr-1 flex size-6 shrink-0 items-center justify-center rounded-full transition-colors [&>svg]:size-3.5'
               onClick={() => setInput(prev => withoutItems(prev, unavailable))}
             >
               <XIcon />
-            </Button>
+            </button>
           </div>
         </Collapse>
       )}
@@ -462,7 +462,7 @@ function PlaceErrorBanner(props: { message: string | null }) {
   if (!props.message) return null
 
   return (
-    <div className='bg-danger/10 text-danger not-dark:panel not-dark:panel-danger flex items-start gap-2 px-5 py-1.5'>
+    <div className='bg-danger/10 dark:bg-danger/20 text-danger not-dark:panel not-dark:panel-danger flex items-start gap-2 px-5 py-1.5'>
       <AlertTriangleIcon className='mt-0.5 size-3.5 shrink-0' />
       <p className='text-xs'>{props.message}</p>
     </div>
@@ -482,7 +482,7 @@ function BlockersBanner(props: { quoteRef: BlockersBanner$key }) {
   if (blockers.length === 0) return null
 
   return (
-    <div className='bg-danger/10 text-danger not-dark:panel not-dark:panel-danger flex items-center gap-2 px-5 py-1.5'>
+    <div className='bg-danger/10 dark:bg-danger/20 text-danger not-dark:panel not-dark:panel-danger flex items-center gap-2 px-5 py-1.5'>
       <AlertTriangleIcon className='size-3.5 shrink-0' />
       <div className='mr-auto space-y-0.5 text-xs'>
         {[...new Set(blockers)].map(b => (
@@ -587,7 +587,7 @@ function PriceChangesBanner(props: { quoteRef: PriceChangesBanner$key }) {
     <AnimatePresence initial={false}>
       {hasPriceChanges && (
         <Collapse key='changes'>
-          <div className='bg-warning/10 text-warning not-dark:panel not-dark:panel-warning flex items-center gap-1.5 px-5 py-1.5'>
+          <div className='bg-warning/10 dark:bg-warning/12 text-warning not-dark:panel not-dark:panel-warning flex items-center gap-1.5 px-5 py-1.5'>
             <TrendingUpIcon className='size-3.5 shrink-0' />
             <p className='min-w-0 flex-1 truncate text-xs'>
               {count === 1 ? t('1 odd change.') : t('{n} odds changes.', { n: count })}
@@ -598,7 +598,10 @@ function PriceChangesBanner(props: { quoteRef: PriceChangesBanner$key }) {
               <Button
                 variant='outline'
                 size='sm'
-                className={cn(btn, 'border-warning/50')}
+                className={cn(
+                  btn,
+                  'border-warning/50 dark:border-warning/60 dark:hover:bg-warning/15 dark:bg-transparent'
+                )}
                 onClick={acceptHigher}
               >
                 {t('Accept higher')}
@@ -614,15 +617,14 @@ function PriceChangesBanner(props: { quoteRef: PriceChangesBanner$key }) {
             >
               {t('Accept all')}
             </Button>
-            <Button
-              variant='ghost'
-              size='icon-sm'
+            <button
+              type='button'
               aria-label={t('Remove lower odds')}
-              className='text-warning hover:bg-warning/30 hover:text-foreground -mr-1 size-6 shrink-0 rounded-full text-xs'
+              className='text-warning hover:bg-warning/15 -mr-1 flex size-6 shrink-0 items-center justify-center rounded-full transition-colors [&>svg]:size-3.5'
               onClick={reject}
             >
               <XIcon />
-            </Button>
+            </button>
           </div>
         </Collapse>
       )}
