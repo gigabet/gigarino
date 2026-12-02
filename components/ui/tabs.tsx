@@ -1,7 +1,7 @@
 'use client'
 
-import { cn } from '@/lib/utils'
 import { Tabs as TabsPrimitive } from 'radix-ui'
+import { cn } from '@/lib/utils'
 
 export function Root({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Root>) {
   return (

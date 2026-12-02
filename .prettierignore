@@ -3,3 +3,5 @@ build
 node_modules
 .pnp.cjs
 yarn.lock
+api/generated/*
+**/__generated__/*

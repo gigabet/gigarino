@@ -4,11 +4,11 @@ import { format } from 'date-fns'
 import { SearchXIcon } from 'lucide-react'
 import { Suspense, useEffect } from 'react'
 import { graphql, type PreloadedQuery, useFragment, usePreloadedQuery } from 'react-relay'
-import { CompetitorBadge } from '@/components/competitor-badge'
 import { GoalBadge, hasGoals } from '@/app/live/goal-badge'
 import { getPeriod, getPeriodAt } from '@/app/live/helpers'
 import { SET_SPORTS, useLiveClock } from '@/app/live/live-event'
 import { ServeDot } from '@/app/live/serve-dot'
+import { CompetitorBadge } from '@/components/competitor-badge'
 import { EventHeaderRow } from '@/components/event-header-row'
 import { FavouriteButton } from '@/components/favourite-button'
 import MarketGroups, { MarketGroupsSkeleton } from '@/components/market-groups'
@@ -251,7 +251,10 @@ function ServingIndicator(props: { event: ServingIndicator$key; side: 'HOME' | '
 
   if (!data.serving) return null
   return (
-    <ServeDot active={data.status === 'LIVE' && data.serving === props.side} sport={data.sport.key} />
+    <ServeDot
+      active={data.status === 'LIVE' && data.serving === props.side}
+      sport={data.sport.key}
+    />
   )
 }
 

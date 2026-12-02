@@ -129,7 +129,7 @@ export function ProviderCard({ provider }: { provider: GameProvider }) {
       onMouseLeave={handleMouseLeave}
     >
       <div
-        className='relative scale-100 overflow-hidden rounded-xl shadow-tile transition-all duration-300 group-hover:scale-104 group-hover:shadow-tile-hover'
+        className='shadow-tile group-hover:shadow-tile-hover relative scale-100 overflow-hidden rounded-xl transition-all duration-300 group-hover:scale-104'
         // style={{
         //   transform: `rotateX(${transform.rotateX}deg) rotateY(${transform.rotateY}deg)`,
         //   transformStyle: 'preserve-3d',

@@ -118,9 +118,11 @@ layer(base);
     --glass-bg-strong: --alpha(var(--color-white) / 82%);
     --glass-bg-row: var(--color-white);
     --glass-border: --alpha(var(--color-white) / 75%);
-    --glass-highlight: inset 0 1px 0 --alpha(var(--color-white) / 95%), 0 0 0 1px --alpha(var(--color-ink) / 7%);
+    --glass-highlight:
+      inset 0 1px 0 --alpha(var(--color-white) / 95%), 0 0 0 1px --alpha(var(--color-ink) / 7%);
     --glass-shadow:
-      0 1px 2px --alpha(var(--color-ink) / 6%), 0 14px 32px -12px --alpha(var(--color-indigo-900) / 24%);
+      0 1px 2px --alpha(var(--color-ink) / 6%),
+      0 14px 32px -12px --alpha(var(--color-indigo-900) / 24%);
     --glass-shadow-flat: 0 1px 2px --alpha(var(--color-ink) / 6%);
 
     /* Glow. A zero-offset halo disappears on a light page (or turns into a grey shadow), so in
@@ -134,30 +136,40 @@ layer(base);
     --glow-text-fg: transparent;
     --glow-text-fg-strong: transparent;
     --glow-shadow:
-      0 8px 20px -6px --alpha(var(--color-lime-600) / 55%), 0 2px 4px --alpha(var(--color-lime-700) / 25%),
+      0 8px 20px -6px --alpha(var(--color-lime-600) / 55%),
+      0 2px 4px --alpha(var(--color-lime-700) / 25%),
       inset 0 1px 0 --alpha(var(--color-white) / 45%);
     --glow-shadow-lg:
-      0 14px 32px -8px --alpha(var(--color-lime-600) / 60%), 0 3px 8px --alpha(var(--color-lime-700) / 30%),
+      0 14px 32px -8px --alpha(var(--color-lime-600) / 60%),
+      0 3px 8px --alpha(var(--color-lime-700) / 30%),
       inset 0 1px 0 --alpha(var(--color-white) / 50%);
     --glow-shadow-purple:
-      0 8px 20px -6px --alpha(var(--color-violet-brand) / 50%), 0 2px 4px --alpha(var(--color-violet-brand) / 25%),
+      0 8px 20px -6px --alpha(var(--color-violet-brand) / 50%),
+      0 2px 4px --alpha(var(--color-violet-brand) / 25%),
       inset 0 1px 0 --alpha(var(--color-white) / 30%);
 
     /* elevation: the stock Tailwind shadow scale, tinted instead of black */
     --elev-2xs: 0 1px --alpha(var(--color-ink) / 5%);
     --elev-xs: 0 1px 2px --alpha(var(--color-ink) / 6%);
-    --elev-sm: 0 1px 3px --alpha(var(--color-ink) / 8%), 0 1px 2px -1px --alpha(var(--color-ink) / 8%);
-    --elev-md: 0 4px 8px -2px --alpha(var(--color-ink) / 9%), 0 2px 4px -2px --alpha(var(--color-ink) / 6%);
+    --elev-sm:
+      0 1px 3px --alpha(var(--color-ink) / 8%), 0 1px 2px -1px --alpha(var(--color-ink) / 8%);
+    --elev-md:
+      0 4px 8px -2px --alpha(var(--color-ink) / 9%), 0 2px 4px -2px --alpha(var(--color-ink) / 6%);
     --elev-lg:
-      0 12px 24px -6px --alpha(var(--color-ink) / 12%), 0 4px 8px -4px --alpha(var(--color-ink) / 7%);
+      0 12px 24px -6px --alpha(var(--color-ink) / 12%),
+      0 4px 8px -4px --alpha(var(--color-ink) / 7%);
     --elev-xl:
-      0 20px 32px -8px --alpha(var(--color-ink) / 14%), 0 8px 12px -6px --alpha(var(--color-ink) / 8%);
+      0 20px 32px -8px --alpha(var(--color-ink) / 14%),
+      0 8px 12px -6px --alpha(var(--color-ink) / 8%);
     --elev-2xl: 0 32px 64px -16px --alpha(var(--color-indigo-900) / 28%);
 
     /* casino / provider tiles (image cards): rest, then lifted on hover */
-    --tile-shadow: 0 1px 2px --alpha(var(--color-ink) / 8%), 0 8px 24px -8px --alpha(var(--color-indigo-900) / 25%);
+    --tile-shadow:
+      0 1px 2px --alpha(var(--color-ink) / 8%),
+      0 8px 24px -8px --alpha(var(--color-indigo-900) / 25%);
     --tile-shadow-hover:
-      0 2px 4px --alpha(var(--color-ink) / 8%), 0 24px 48px -16px --alpha(var(--color-indigo-900) / 40%),
+      0 2px 4px --alpha(var(--color-ink) / 8%),
+      0 24px 48px -16px --alpha(var(--color-indigo-900) / 40%),
       0 12px 32px -12px --alpha(var(--color-lime-600) / 45%);
 
     /* background aurora + grid: off in light mode (washes on a light page read as stains, not
@@ -396,7 +408,6 @@ layer(base);
 
 /* Static design tokens */
 @theme {
-
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
   --animate-caret-blink: caret-blink 1.25s ease-out infinite;

@@ -13,7 +13,7 @@ export function ServeDot(props: { active: boolean; sport: string; margin?: boole
     return (
       <span
         role='img'
-        className='dark:glow-xs absolute top-1/2 -left-2 size-1 sm:hidden -translate-y-1/2 rounded-full bg-(--glow-c)'
+        className='dark:glow-xs absolute top-1/2 -left-2 size-1 -translate-y-1/2 rounded-full bg-(--glow-c) sm:hidden'
         style={{ '--glow-c': color } as React.CSSProperties}
       />
     )

@@ -235,21 +235,19 @@ function BetBoostCard(props: { bet: BetBoostCard$key; id: string }) {
     <div
       className={cn(
         CARD_SIZE,
-        'group bg-surface dark:promo-tint promo-motif promo-motif-boost not-dark:panel not-dark:panel-lime not-dark:[--panel-bg-2:oklch(92%_0.19_108)] not-dark:border-transparent border-brand/40 relative flex shrink-0 snap-start flex-col gap-2 overflow-hidden rounded-2xl border p-3.5 transition-colors duration-300'
+        'group bg-surface dark:promo-tint promo-motif promo-motif-boost not-dark:panel not-dark:panel-lime border-brand/40 relative flex shrink-0 snap-start flex-col gap-2 overflow-hidden rounded-2xl border p-3.5 transition-colors duration-300 not-dark:border-transparent not-dark:[--panel-bg-2:oklch(92%_0.19_108)]'
       )}
     >
-      <div className='pointer-events-none absolute inset-0 dark:hidden bg-[radial-gradient(circle_at_100%_0%,color-mix(in_oklab,var(--primary)_14%,transparent),transparent_55%)]' />
-      <div aria-hidden className='absolute -top-9 -right-9 size-28 rounded-full bg-(--panel-shine) dark:hidden' />
+      <div className='pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,color-mix(in_oklab,var(--primary)_14%,transparent),transparent_55%)] dark:hidden' />
+      <div
+        aria-hidden
+        className='absolute -top-9 -right-9 size-28 rounded-full bg-(--panel-shine) dark:hidden'
+      />
 
       <PromoWordmark
         phrase={t('Bet Boost')}
         accentClassName='text-brand text-glow-md'
-        icon={
-          <ChevronsUp
-            className='text-brand icon-glow size-8'
-            strokeWidth={3}
-          />
-        }
+        icon={<ChevronsUp className='text-brand icon-glow size-8' strokeWidth={3} />}
       />
 
       {endsIn && (
@@ -369,18 +367,19 @@ function ComboOfWeekCard(props: { bet: ComboOfWeekCard$key }) {
     <div
       className={cn(
         CARD_SIZE,
-        'group bg-surface dark:glow-accent dark:promo-tint promo-motif promo-motif-combo not-dark:panel not-dark:panel-violet not-dark:border-transparent border-purple-accent/40 relative flex shrink-0 snap-start flex-col gap-1.5 overflow-hidden rounded-2xl border p-3 transition-colors duration-300'
+        'group bg-surface dark:glow-accent dark:promo-tint promo-motif promo-motif-combo not-dark:panel not-dark:panel-violet border-purple-accent/40 relative flex shrink-0 snap-start flex-col gap-1.5 overflow-hidden rounded-2xl border p-3 transition-colors duration-300 not-dark:border-transparent'
       )}
     >
-      <div className='pointer-events-none absolute inset-0 dark:hidden bg-[radial-gradient(circle_at_100%_0%,color-mix(in_oklab,var(--accent)_16%,transparent),transparent_55%)]' />
-      <div aria-hidden className='absolute -top-9 -right-9 size-28 rounded-full bg-(--panel-shine) dark:hidden' />
+      <div className='pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,color-mix(in_oklab,var(--accent)_16%,transparent),transparent_55%)] dark:hidden' />
+      <div
+        aria-hidden
+        className='absolute -top-9 -right-9 size-28 rounded-full bg-(--panel-shine) dark:hidden'
+      />
 
       <PromoWordmark
         phrase={t('Combo of the Week')}
         accentClassName='text-purple-accent glow-accent text-glow-md'
-        icon={
-          <HiSquare3Stack3D className='text-purple-accent glow-accent icon-glow size-8' />
-        }
+        icon={<HiSquare3Stack3D className='text-purple-accent glow-accent icon-glow size-8' />}
       />
 
       <div className='text-secondary relative flex items-center gap-2 text-[0.6rem] tracking-wide uppercase'>
@@ -497,18 +496,19 @@ function FeaturedGameCard(props: { bet: FeaturedGameCard$key }) {
     <div
       className={cn(
         CARD_SIZE,
-        'group bg-surface dark:glow-info dark:promo-tint promo-motif promo-motif-pick not-dark:panel not-dark:panel-ink not-dark:border-transparent border-info/40 relative flex shrink-0 snap-start flex-col gap-2 overflow-hidden rounded-2xl border p-3.5 transition-colors duration-300'
+        'group bg-surface dark:glow-info dark:promo-tint promo-motif promo-motif-pick not-dark:panel not-dark:panel-ink border-info/40 relative flex shrink-0 snap-start flex-col gap-2 overflow-hidden rounded-2xl border p-3.5 transition-colors duration-300 not-dark:border-transparent'
       )}
     >
-      <div className='pointer-events-none absolute inset-0 dark:hidden bg-[radial-gradient(circle_at_100%_0%,color-mix(in_oklab,var(--info)_16%,transparent),transparent_55%)]' />
-      <div aria-hidden className='absolute -top-9 -right-9 size-28 rounded-full bg-(--panel-shine) dark:hidden' />
+      <div className='pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,color-mix(in_oklab,var(--info)_16%,transparent),transparent_55%)] dark:hidden' />
+      <div
+        aria-hidden
+        className='absolute -top-9 -right-9 size-28 rounded-full bg-(--panel-shine) dark:hidden'
+      />
 
       <PromoWordmark
         phrase={t('Top Pick')}
         accentClassName='text-info glow-info text-glow-md'
-        icon={
-          <GiLaurelCrown className='text-info glow-info icon-glow size-8' />
-        }
+        icon={<GiLaurelCrown className='text-info glow-info icon-glow size-8' />}
       />
 
       {event ? (

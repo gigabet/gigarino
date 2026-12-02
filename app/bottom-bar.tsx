@@ -14,9 +14,7 @@ type Icon = React.ForwardRefExoticComponent<
   Omit<LucideProps, 'ref'> & React.RefAttributes<SVGSVGElement>
 >
 
-export default function BottomBar(props: {
-  links: { label: string; href: string; icon: Icon }[]
-}) {
+export default function BottomBar(props: { links: { label: string; href: string; icon: Icon }[] }) {
   const pathname = usePathname()
   const t = useT()
 
@@ -65,9 +63,7 @@ function ItemContent(props: { icon: Icon; label: string; active: boolean; dot?: 
         <span
           className={cx(
             'absolute top-1/2 left-1/2 size-8 -translate-1/2 rounded-full blur-lg transition-all duration-300 not-dark:hidden',
-            props.active
-              ? 'bg-primary/40'
-              : 'bg-foreground/30 opacity-0 group-hover:opacity-100'
+            props.active ? 'bg-primary/40' : 'bg-foreground/30 opacity-0 group-hover:opacity-100'
           )}
         />
       </span>

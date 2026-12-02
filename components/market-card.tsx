@@ -128,11 +128,11 @@ function OutcomeToggle(props: {
     >
       <span
         title={props.odd.title}
-        className='group-data-[state=on]:text-foreground text-secondary max-w-full text-xs group-data-[state=on]:text-glow-fg'
+        className='group-data-[state=on]:text-foreground text-secondary group-data-[state=on]:text-glow-fg max-w-full text-xs'
       >
         {props.odd.label}
       </span>
-      <span className='group-data-[state=on]:text-brand text-foreground relative flex flex-col items-center justify-center gap-1 text-sm font-semibold group-data-[state=on]:text-glow-sm'>
+      <span className='group-data-[state=on]:text-brand text-foreground group-data-[state=on]:text-glow-sm relative flex flex-col items-center justify-center gap-1 text-sm font-semibold'>
         {locked ? (
           <LockKeyhole className='size-3.5' />
         ) : (

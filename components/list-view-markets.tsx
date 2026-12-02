@@ -297,11 +297,11 @@ function OddToggle(props: {
       >
         <span
           title={props.title}
-          className='group-data-[state=on]:text-foreground text-secondary max-w-full text-xs capitalize group-data-[state=on]:text-glow-fg'
+          className='group-data-[state=on]:text-foreground text-secondary group-data-[state=on]:text-glow-fg max-w-full text-xs capitalize'
         >
           {props.label}
         </span>
-        <span className='group-data-[state=on]:text-brand text-foreground relative flex flex-col items-center justify-center gap-1 text-sm font-semibold group-data-[state=on]:text-glow-sm'>
+        <span className='group-data-[state=on]:text-brand text-foreground group-data-[state=on]:text-glow-sm relative flex flex-col items-center justify-center gap-1 text-sm font-semibold'>
           {props.odd.status === 'OPEN' ? (
             <>
               <span suppressHydrationWarning>{Number(props.odd.price).toFixed(2)}</span>

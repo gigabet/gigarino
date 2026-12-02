@@ -286,7 +286,7 @@ function FullSidebarContent(props: {
         collapsible
         className='flex flex-col gap-2'
       >
-        <div className='bg-surface sport-texture overflow-hidden rounded-xl not-dark:hover:ring-line-2 not-dark:hover:ring-1 not-dark:hover:ring-inset'>
+        <div className='bg-surface sport-texture not-dark:hover:ring-line-2 overflow-hidden rounded-xl not-dark:hover:ring-1 not-dark:hover:ring-inset'>
           <Link
             href='/'
             className='group dark:hover:bg-foreground/4 data-[state=open]:bg-foreground/4 not-dark:data-[state=open]:bg-primary not-dark:data-[state=open]:text-primary-foreground flex w-full items-center gap-2 px-4 py-3 transition-colors'
@@ -347,12 +347,12 @@ function Sport(props: { sport: SidebarSport$key }) {
       data-slot='accordion-item'
       key={data.key}
       value={data.key}
-      className='bg-surface sport-texture overflow-hidden rounded-xl not-dark:hover:ring-line-2 not-dark:hover:ring-1 not-dark:hover:ring-inset'
+      className='bg-surface sport-texture not-dark:hover:ring-line-2 overflow-hidden rounded-xl not-dark:hover:ring-1 not-dark:hover:ring-inset'
     >
       <Accordion.Trigger
         data-slot='accordion-trigger'
         // light: open = a solid fill in the sport's colour, like the active tab on the live page
-        className='group dark:hover:bg-foreground/4 data-[state=open]:bg-foreground/4 not-dark:data-[state=open]:bg-(--sport-c) not-dark:data-[state=open]:text-(--sport-fg) not-dark:data-[state=open]:[&>span:first-child]:ring-[1.5px] not-dark:data-[state=open]:[&>span:first-child]:ring-(--sport-fg) flex w-full items-center gap-2 px-4 py-3 transition-colors'
+        className='group dark:hover:bg-foreground/4 data-[state=open]:bg-foreground/4 flex w-full items-center gap-2 px-4 py-3 transition-colors not-dark:data-[state=open]:bg-(--sport-c) not-dark:data-[state=open]:text-(--sport-fg) not-dark:data-[state=open]:[&>span:first-child]:ring-[1.5px] not-dark:data-[state=open]:[&>span:first-child]:ring-(--sport-fg)'
         style={
           {
             '--sport-c': getSportTheme(data.key).primary,
@@ -364,7 +364,7 @@ function Sport(props: { sport: SidebarSport$key }) {
       >
         <SportIconBadge sport={data.key} size='sm' />
         <span className='mr-auto text-sm'>{translateSportName(t, data.key, data.name)}</span>
-        <span className='text-secondary not-dark:group-data-[state=open]:text-(--sport-fg)/80 flex items-center text-xs'>
+        <span className='text-secondary flex items-center text-xs not-dark:group-data-[state=open]:text-(--sport-fg)/80'>
           {data.eventCount}
         </span>
       </Accordion.Trigger>
@@ -462,7 +462,7 @@ function CountryItem(props: { country: SidebarCountryItem$key }) {
   return (
     <Accordion.Item value={data.key}>
       <Accordion.Trigger
-        className='hover:bg-foreground/3 dark:data-[state=open]:bg-foreground/3 not-dark:data-[state=open]:shadow-[inset_3px_0_0_var(--primary)] not-dark:data-[state=open]:[&>span]:font-semibold flex w-full items-center gap-2.5 px-4 py-2 text-sm transition-all data-[state=open]:pt-4'
+        className='hover:bg-foreground/3 dark:data-[state=open]:bg-foreground/3 flex w-full items-center gap-2.5 px-4 py-2 text-sm transition-all data-[state=open]:pt-4 not-dark:data-[state=open]:shadow-[inset_3px_0_0_var(--primary)] not-dark:data-[state=open]:[&>span]:font-semibold'
         onMouseEnter={() => (timer.current = setTimeout(prefetch, HOVER_PREFETCH_DELAY_MS))}
         onMouseLeave={() => clearTimeout(timer.current)}
         onMouseDown={prefetch}
@@ -480,7 +480,7 @@ function CountryItem(props: { country: SidebarCountryItem$key }) {
       </Accordion.Trigger>
       <Accordion.Content
         data-slot='accordion-content'
-        className='data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down dark:bg-foreground/3 not-dark:shadow-[inset_3px_0_0_var(--primary)] overflow-hidden px-4 pt-2 pb-3 text-sm'
+        className='data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down dark:bg-foreground/3 overflow-hidden px-4 pt-2 pb-3 text-sm not-dark:shadow-[inset_3px_0_0_var(--primary)]'
       >
         <Suspense fallback={<TournamentListSkeleton />}>
           <Tournaments category={data} />
@@ -522,7 +522,6 @@ function Tournaments(props: { category: SidebarTournaments$key }) {
 
   return (
     <div className='relative pl-6'>
-      {/** biome-ignore lint/a11y/noSvgWithoutTitle: not semantic */}
       <svg
         className='pointer-events-none absolute top-0 left-0'
         width={20}
@@ -614,7 +613,6 @@ function TournamentListSkeleton() {
 
   return (
     <div className='relative pl-6'>
-      {/** biome-ignore lint/a11y/noSvgWithoutTitle: not semantic */}
       <svg
         className='pointer-events-none absolute top-0 left-0'
         width={20}

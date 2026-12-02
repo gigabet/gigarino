@@ -161,7 +161,7 @@ export function GameCard({ game }: { game: Game }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      <div className='relative scale-100 overflow-hidden rounded-xl shadow-tile transition-all duration-300 group-hover:scale-104 group-hover:shadow-tile-hover'>
+      <div className='shadow-tile group-hover:shadow-tile-hover relative scale-100 overflow-hidden rounded-xl transition-all duration-300 group-hover:scale-104'>
         {/* Image - 16:10 aspect ratio */}
         <div className='relative aspect-16/10 overflow-hidden'>
           {game.image ? (

@@ -5,14 +5,14 @@ import Link from 'next/link'
 import { useEffect } from 'react'
 import { MdSignalWifiStatusbarConnectedNoInternet1 } from 'react-icons/md'
 import { graphql, useFragment } from 'react-relay'
-import { CompetitorBadge } from '@/components/competitor-badge'
-import { CompetitorName } from '@/components/competitor-name'
 import { GoalBadge, hasGoals } from '@/app/live/goal-badge'
 import { getPeriod, isTiebreak, useNow, useNowSelector } from '@/app/live/helpers'
 import { FINISHED } from '@/app/live/live-state'
 import { useLiveRowRegistration } from '@/app/live/live-subscriptions'
 import { useRefetchBatcher, useRefetchRegistration } from '@/app/live/refetch-context'
 import { ServeDot } from '@/app/live/serve-dot'
+import { CompetitorBadge } from '@/components/competitor-badge'
+import { CompetitorName } from '@/components/competitor-name'
 import { FavouriteButton } from '@/components/favourite-button'
 import { ListViewMarkets, ROW_LEAD } from '@/components/list-view-markets'
 import { TrackerButton } from '@/components/tracker-button'
@@ -321,7 +321,7 @@ function RedCardMark(props: { count: number | undefined }) {
       aria-label={t('Red cards')}
       className='flex shrink-0 items-center gap-0.5 text-[0.65rem] font-bold'
     >
-      <span className='bg-danger h-3 w-2 rounded-[2px]' />
+      <span className='bg-danger h-3 w-2 rounded-md' />
       {props.count > 1 && props.count}
     </span>
   )

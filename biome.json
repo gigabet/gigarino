@@ -19,14 +19,7 @@
     ]
   },
   "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2
-  },
-  "javascript": {
-    "formatter": {
-      "semicolons": "asNeeded"
-    }
+    "enabled": false
   },
   "css": {
     "parser": {
@@ -36,6 +29,9 @@
   "linter": {
     "enabled": true,
     "rules": {
+      "a11y": {
+        "noSvgWithoutTitle": "off"
+      },
       "suspicious": {
         "noUnknownAtRules": "off"
       },

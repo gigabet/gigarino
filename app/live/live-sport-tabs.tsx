@@ -88,7 +88,7 @@ function TabIcon(props: { sport: string; active: boolean }) {
     <SportIcon
       sport={props.sport}
       colored={!props.active}
-      className={cn('size-5 lg:size-4', props.active && 'dark:text-(--sport-c) text-(--sport-fg)')}
+      className={cn('size-5 lg:size-4', props.active && 'text-(--sport-fg) dark:text-(--sport-c)')}
     />
   )
 }
@@ -105,7 +105,9 @@ function Tab(props: {
     <button
       type='button'
       onClick={props.onClick}
-      style={{ '--sport-c': props.theme.primary, '--sport-fg': props.theme.fg } as React.CSSProperties}
+      style={
+        { '--sport-c': props.theme.primary, '--sport-fg': props.theme.fg } as React.CSSProperties
+      }
       className={cn(
         'sport-texture bg-control border-control-border relative shrink-0 border text-xs whitespace-nowrap transition-colors',
         // <lg: vertical squircle (on supported browsers)
@@ -113,7 +115,7 @@ function Tab(props: {
         // lg+: original horizontal pill
         'lg:min-w-0 lg:flex-row lg:gap-2 lg:rounded-2xl lg:px-3.5 lg:py-2',
         props.active
-          ? 'text-foreground dark:border-(--sport-c) dark:shadow-[inset_0_0_10px_-2px_var(--sport-c)] not-dark:bg-(--sport-c) not-dark:border-transparent not-dark:text-(--sport-fg)'
+          ? 'text-foreground not-dark:border-transparent not-dark:bg-(--sport-c) not-dark:text-(--sport-fg) dark:border-(--sport-c) dark:shadow-[inset_0_0_10px_-2px_var(--sport-c)]'
           : 'lg:hover:bg-surface-2 hover:bg-surface-3 text-foreground/60 hover:text-foreground max-lg:text-foreground/75'
       )}
     >

@@ -1231,7 +1231,9 @@ function TableGroup(props: {
                   )}
                 >
                   {side && (
-                    <span className={cn('mr-2 inline-block size-2 rounded-full', TEAM[side].rowDot)} />
+                    <span
+                      className={cn('mr-2 inline-block size-2 rounded-full', TEAM[side].rowDot)}
+                    />
                   )}
                   {row.teamName}
                 </TableCell>

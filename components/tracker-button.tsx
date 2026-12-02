@@ -55,17 +55,14 @@ function TrackerToggle(props: { eventId: string; className?: string }) {
       className={cn(
         'rounded-full transition-shadow',
         props.className,
-        active && 'hover:filter-none! not-dark:bg-primary/10 not-dark:hover:bg-primary/15'
+        active && 'not-dark:bg-primary/10 not-dark:hover:bg-primary/15 hover:filter-none!'
       )}
       aria-pressed={active}
       aria-label={active ? t('Hide match tracker') : t('Show match tracker')}
       onClick={() => toggle(props.eventId)}
     >
       <GiSoccerField
-        className={cn(
-          'size-4 transition-colors',
-          active && 'text-brand icon-glow-strong'
-        )}
+        className={cn('size-4 transition-colors', active && 'text-brand icon-glow-strong')}
       />
     </Button>
   )

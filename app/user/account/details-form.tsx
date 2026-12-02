@@ -35,9 +35,9 @@ export default function DetailsForm(props: {
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
-            className='mb-6 flex items-center gap-3 border-danger/30 bg-danger/10 not-dark:panel not-dark:panel-danger rounded-lg border p-4 not-dark:border-transparent'
+            className='border-danger/30 bg-danger/10 not-dark:panel not-dark:panel-danger mb-6 flex items-center gap-3 rounded-lg border p-4 not-dark:border-transparent'
           >
-            <AlertCircleIcon className='size-5 text-danger shrink-0' />
+            <AlertCircleIcon className='text-danger size-5 shrink-0' />
             <p className='text-danger text-sm'>{state.error}</p>
           </motion.div>
         </Activity>
@@ -45,9 +45,9 @@ export default function DetailsForm(props: {
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
-            className='mb-6 flex items-center gap-3 border-success/30 bg-success/10 rounded-lg border p-4'
+            className='border-success/30 bg-success/10 mb-6 flex items-center gap-3 rounded-lg border p-4'
           >
-            <CheckCircle2Icon className='size-5 text-success shrink-0' />
+            <CheckCircle2Icon className='text-success size-5 shrink-0' />
             <p className='text-success text-sm'>{t('Details changed.')}</p>
           </motion.div>
         </Activity>
@@ -58,7 +58,7 @@ export default function DetailsForm(props: {
               {t('Username')}
             </Label>
             <div className='relative'>
-              <UserIcon className='absolute top-1/2 left-3 size-5 text-subtle -translate-y-1/2' />
+              <UserIcon className='text-subtle absolute top-1/2 left-3 size-5 -translate-y-1/2' />
               <Input
                 id='username'
                 type='text'
@@ -75,7 +75,7 @@ export default function DetailsForm(props: {
               {t('Display name')}
             </Label>
             <div className='relative'>
-              <UserIcon className='absolute top-1/2 left-3 size-5 text-subtle -translate-y-1/2' />
+              <UserIcon className='text-subtle absolute top-1/2 left-3 size-5 -translate-y-1/2' />
               <Input
                 id='displayName'
                 name='displayName'
@@ -92,7 +92,7 @@ export default function DetailsForm(props: {
               {t('Email')}
             </Label>
             <div className='relative'>
-              <MailIcon className='absolute top-1/2 left-3 size-5 text-subtle -translate-y-1/2' />
+              <MailIcon className='text-subtle absolute top-1/2 left-3 size-5 -translate-y-1/2' />
               <Input
                 id='email'
                 type='email'
@@ -107,7 +107,7 @@ export default function DetailsForm(props: {
           <button
             type='submit'
             disabled={isPending}
-            className='bg-primary enabled:hover:shadow-glow flex w-full cursor-default items-center justify-center gap-2 rounded-full px-4 py-2 text-primary-foreground text-sm font-medium uppercase transition-all'
+            className='bg-primary enabled:hover:shadow-glow text-primary-foreground flex w-full cursor-default items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium uppercase transition-all'
           >
             {isPending ? (
               <>

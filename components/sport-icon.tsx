@@ -75,7 +75,7 @@ export function SportIconBadge(props: { sport: Sport | string; size?: 'sm' | 'md
   return (
     <span
       className={cn(
-        'not-dark:bg-(--sport-c) relative flex shrink-0 items-center justify-center rounded-full',
+        'relative flex shrink-0 items-center justify-center rounded-full not-dark:bg-(--sport-c)',
         'dark:border dark:border-(--sport-glow) dark:bg-[radial-gradient(circle_at_30%_30%,var(--sport-soft),transparent_70%)]',
         props.size === 'sm' ? 'size-7' : 'size-9'
       )}
@@ -91,7 +91,7 @@ export function SportIconBadge(props: { sport: Sport | string; size?: 'sm' | 'md
       <SportIcon
         sport={props.sport}
         className={cn(
-          'dark:text-(--sport-c) text-(--sport-fg)',
+          'text-(--sport-fg) dark:text-(--sport-c)',
           props.size === 'sm' ? 'size-3.5' : 'size-4.5'
         )}
       />

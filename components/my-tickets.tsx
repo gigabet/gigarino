@@ -127,7 +127,7 @@ function MyTicketsContent() {
           href='/user/tickets'
           // the drawer would otherwise stay open on top of the new page
           onClick={() => setBetslipOpen(false)}
-          className='text-brand not-dark:decoration-primary text-xs font-medium underline decoration-2 underline-offset-4 not-dark:hover:bg-primary not-dark:rounded-sm hover:no-underline'
+          className='text-brand not-dark:decoration-primary not-dark:hover:bg-primary text-xs font-medium underline decoration-2 underline-offset-4 not-dark:rounded-sm hover:no-underline'
         >
           {t('View all')}
         </Link>

@@ -15,7 +15,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "biome check",
-    "format": "biome format --write",
+    "format": "prettier --write .",
     "relay": "relay-compiler --watch",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"

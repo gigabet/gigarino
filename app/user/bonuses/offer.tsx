@@ -52,7 +52,7 @@ export default function Offer({ claim, ...props }: OfferProps) {
           // data-claimed={claim?.status}
           // className='group bg-surface data-[claimed=PENDING_TRIGGER]:border-accent data-[claimed=ACTIVE]:border-brand data-[claimed=PENDING_TRIGGER]:shadow-accent data-[claimed=ACTIVE]:shadow-primary @container cursor-pointer gap-0 overflow-clip p-0 transition-transform duration-300 hover:scale-103 data-claimed:glow-xs'
           className={cn(
-            'group bg-surface @container cursor-pointer gap-0 overflow-clip p-0 transition-transform duration-300 hover:scale-103 data-claimed:glow-xs',
+            'group bg-surface data-claimed:glow-xs @container cursor-pointer gap-0 overflow-clip p-0 transition-transform duration-300 hover:scale-103',
             claim?.status === 'PENDING_TRIGGER' && 'border-accent glow-xs glow-accent',
             claim?.status === 'ACTIVE' && 'border-brand glow-xs',
             claim?.status === 'EXPIRED' && 'grayscale'
@@ -91,8 +91,7 @@ export default function Offer({ claim, ...props }: OfferProps) {
       <Dialog.Content
         className={cn(
           'data-claimed:border-accent data-claimed:shadow-accent w-full! max-w-3xl! gap-0 overflow-hidden p-0',
-          claim?.status === 'PENDING_TRIGGER' &&
-            'border-accent/70 glow-lg glow-accent',
+          claim?.status === 'PENDING_TRIGGER' && 'border-accent/70 glow-lg glow-accent',
           claim?.status === 'ACTIVE' && 'border-brand/60 glow-lg',
           claim?.status === 'EXPIRED' && 'grayscale'
         )}
