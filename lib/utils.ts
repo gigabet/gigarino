@@ -1,6 +1,13 @@
 import { type ClassValue, clsx } from 'clsx'
 import { type DateArg, format, isThisWeek, isToday, isTomorrow, isYesterday } from 'date-fns'
-import { twMerge } from 'tailwind-merge'
+import { extendTailwindMerge } from 'tailwind-merge'
+
+// our custom `text-glow-*` utilities (globals.css) are text-shadows, but tailwind-merge reads any
+// unknown `text-*` as a text colour and drops the real colour next to them (`text-brand
+// text-glow-sm` -> `text-glow-sm`); give them their own group
+const twMerge = extendTailwindMerge<'text-glow'>({
+  extend: { classGroups: { 'text-glow': [{ 'text-glow': ['', 'fg', 'sm', 'md'] }] } },
+})
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))

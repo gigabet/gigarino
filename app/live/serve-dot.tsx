@@ -1,7 +1,11 @@
 'use client'
 
+import { getSportTheme } from '@/lib/sport-theme'
+
 /** Fixed-size slot, so nothing shifts when the serve changes sides. */
-export function ServeDot(props: { active: boolean }) {
+export function ServeDot(props: { active: boolean; sport: string }) {
+  const color = getSportTheme(props.sport).primary
+
   return (
     <span
       role={props.active ? 'img' : undefined}
@@ -9,7 +13,11 @@ export function ServeDot(props: { active: boolean }) {
       className='flex size-2 shrink-0 items-center justify-center'
     >
       {props.active && (
-        <span className='bg-primary shadow-primary/60 size-1.5 rounded-full shadow-[0_0_6px]' />
+        // plain dot in the sport colour; the halo is dark-only
+        <span
+          className='dark:glow-xs size-1.5 rounded-full bg-(--glow-c)'
+          style={{ '--glow-c': color } as React.CSSProperties}
+        />
       )}
     </span>
   )

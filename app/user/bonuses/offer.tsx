@@ -50,11 +50,11 @@ export default function Offer({ claim, ...props }: OfferProps) {
       <Dialog.Trigger asChild>
         <Card
           // data-claimed={claim?.status}
-          // className='group bg-dark-200 data-[claimed=PENDING_TRIGGER]:border-accent data-[claimed=ACTIVE]:border-primary data-[claimed=PENDING_TRIGGER]:shadow-accent data-[claimed=ACTIVE]:shadow-primary @container cursor-pointer gap-0 overflow-clip p-0 transition-transform duration-300 hover:scale-103 data-claimed:shadow-[0_0_6px]'
+          // className='group bg-surface data-[claimed=PENDING_TRIGGER]:border-accent data-[claimed=ACTIVE]:border-brand data-[claimed=PENDING_TRIGGER]:shadow-accent data-[claimed=ACTIVE]:shadow-primary @container cursor-pointer gap-0 overflow-clip p-0 transition-transform duration-300 hover:scale-103 data-claimed:glow-xs'
           className={cn(
-            'group bg-dark-200 @container cursor-pointer gap-0 overflow-clip p-0 transition-transform duration-300 hover:scale-103 data-claimed:shadow-[0_0_6px]',
-            claim?.status === 'PENDING_TRIGGER' && 'border-accent shadow-accent shadow-[0_0_6px]',
-            claim?.status === 'ACTIVE' && 'border-primary shadow-primary shadow-[0_0_6px]',
+            'group bg-surface @container cursor-pointer gap-0 overflow-clip p-0 transition-transform duration-300 hover:scale-103 data-claimed:glow-xs',
+            claim?.status === 'PENDING_TRIGGER' && 'border-accent glow-xs glow-accent',
+            claim?.status === 'ACTIVE' && 'border-brand glow-xs',
             claim?.status === 'EXPIRED' && 'grayscale'
           )}
         >
@@ -68,7 +68,7 @@ export default function Offer({ claim, ...props }: OfferProps) {
                 className='size-full object-cover'
               />
             </div>
-            <div className='absolute inset-0 bg-linear-to-r from-transparent from-30% via-black via-50% to-black to-55%' />
+            <div className='via-surface to-surface absolute inset-0 bg-linear-to-r from-transparent from-30% via-50% to-55%' />
             <CardHeader className='absolute top-0 right-1 flex h-full w-1/2 flex-col items-center justify-center text-center'>
               <CardTitle className='scale-120 text-sm leading-tight uppercase'>
                 {props.name}
@@ -92,14 +92,14 @@ export default function Offer({ claim, ...props }: OfferProps) {
         className={cn(
           'data-claimed:border-accent data-claimed:shadow-accent w-full! max-w-3xl! gap-0 overflow-hidden p-0',
           claim?.status === 'PENDING_TRIGGER' &&
-            'border-accent/70 shadow-accent/70 shadow-[0_0_24px]',
-          claim?.status === 'ACTIVE' && 'border-primary/60 shadow-primary/50 shadow-[0_0_24px]',
+            'border-accent/70 glow-lg glow-accent',
+          claim?.status === 'ACTIVE' && 'border-brand/60 glow-lg',
           claim?.status === 'EXPIRED' && 'grayscale'
         )}
         aria-describedby={undefined}
       >
         <Dialog.Header className='relative'>
-          <Dialog.Title className='bg-dark-200 px-6 py-4 text-center'>{props.name}</Dialog.Title>
+          <Dialog.Title className='bg-surface px-6 py-4 text-center'>{props.name}</Dialog.Title>
         </Dialog.Header>
         <div className='flex flex-nowrap'>
           <div className='relative aspect-8/9 flex-2 overflow-hidden'>
@@ -148,7 +148,7 @@ export default function Offer({ claim, ...props }: OfferProps) {
 
 type Translate = ReturnType<typeof useT>
 
-const highlight = (value: ReactNode) => <span className='text-primary'>{value}</span>
+const highlight = (value: ReactNode) => <span className='text-brand'>{value}</span>
 const emphasis = (value: ReactNode) => <span className='font-semibold'>{value}</span>
 
 /**
@@ -187,7 +187,7 @@ const getDesc = (
     return {
       summary: (
         <div className='flex items-center justify-between text-xs'>
-          <div className='text-primary'>
+          <div className='text-brand'>
             {t('{amount} each', {
               amount: formatBalance(Number(offer.rules.resolvedStake?.perSpinAmount)),
             })}
@@ -204,7 +204,7 @@ const getDesc = (
           <h2 className='text-accent mb-2 text-sm font-bold tracking-wider uppercase'>
             {t('Bonus Details')}
           </h2>
-          <Card className='mb-6 bg-black'>
+          <Card className='bg-background mb-6'>
             <CardContent>
               <ul className='text-card-foreground/60 space-y-3 text-sm'>
                 <li>
@@ -278,7 +278,7 @@ const getDesc = (
               <span
                 className={cn(
                   'text-accent text-lg leading-tight font-semibold',
-                  claim.status === 'ACTIVE' && 'text-primary'
+                  claim.status === 'ACTIVE' && 'text-brand'
                 )}
               >
                 {formatBalance(Number(claim.bonusBalance))}
@@ -358,7 +358,7 @@ const getDesc = (
               <div className='mt-6 mb-10 flex flex-nowrap items-start gap-4'>
                 <div className='flex flex-col items-center gap-2'>
                   <span className={label}>{t('Bonus Balance')}</span>
-                  <span className='text-primary text-lg leading-tight font-semibold'>
+                  <span className='text-brand text-lg leading-tight font-semibold'>
                     {formatBalance(Number(claim.bonusBalance))}
                   </span>
                 </div>
@@ -438,7 +438,7 @@ const getDesc = (
                 {!!offer.rules.wagering.bonusMultiplier && (
                   <li>
                     {t('Bonus Multiplier:')}{' '}
-                    <span className='text-primary font-semibold'>
+                    <span className='text-brand font-semibold'>
                       &times;{offer.rules.wagering.bonusMultiplier}
                     </span>
                   </li>
@@ -446,7 +446,7 @@ const getDesc = (
                 {!!offer.rules.wagering.principalMultiplier && (
                   <li>
                     {t('Principal Multiplier:')}{' '}
-                    <span className='text-primary font-semibold'>
+                    <span className='text-brand font-semibold'>
                       &times;{offer.rules.wagering.principalMultiplier}
                     </span>
                   </li>
@@ -488,7 +488,7 @@ const getDesc = (
             <>
               <div className='my-2 flex flex-col'>
                 <span className={label}>{t('Balance')}</span>
-                <span className='text-primary text-lg leading-tight font-semibold'>
+                <span className='text-brand text-lg leading-tight font-semibold'>
                   {formatBalance(Number(claim.bonusBalance))}
                 </span>
               </div>
@@ -556,7 +556,7 @@ const getDesc = (
               <div className='mt-6 mb-10 flex flex-nowrap items-start gap-4'>
                 <div className='flex flex-col items-center gap-2'>
                   <span className={label}>{t('Bonus Balance')}</span>
-                  <span className='text-primary text-lg leading-tight font-semibold'>
+                  <span className='text-brand text-lg leading-tight font-semibold'>
                     {formatBalance(Number(claim.bonusBalance))}
                   </span>
                 </div>
@@ -597,7 +597,7 @@ const getDesc = (
                 {offer.rules.wagering.bonusMultiplier && (
                   <li>
                     {t('Bonus Multiplier:')}{' '}
-                    <span className='text-primary font-semibold'>
+                    <span className='text-brand font-semibold'>
                       &times;{offer.rules.wagering.bonusMultiplier}
                     </span>
                   </li>
@@ -605,7 +605,7 @@ const getDesc = (
                 {offer.rules.wagering.principalMultiplier && (
                   <li>
                     {t('Principal Multiplier:')}{' '}
-                    <span className='text-primary font-semibold'>
+                    <span className='text-brand font-semibold'>
                       &times;{offer.rules.wagering.principalMultiplier}
                     </span>
                   </li>

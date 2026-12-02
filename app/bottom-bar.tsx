@@ -23,17 +23,17 @@ export default function BottomBar(props: {
   const t = useT()
 
   return (
-    <div className='glass-dark fixed bottom-0 left-0 z-50 h-20 w-full lg:hidden [body[data-scroll-locked]_&]:pr-(--removed-body-scroll-bar-size,0px)'>
+    <div className='glass-strong fixed bottom-0 left-0 z-50 h-20 w-full lg:hidden [body[data-scroll-locked]_&]:pr-(--removed-body-scroll-bar-size,0px)'>
       <nav className='mx-auto flex h-full w-full max-w-480 items-center justify-around'>
         {props.links.map(link => (
           <Link
             key={link.label}
             href={link.href}
             className={cx(
-              'group flex flex-1 flex-col items-center justify-center gap-1.5 transition-all duration-300 text-shadow-[0_0_18px] text-shadow-transparent',
+              'group flex flex-1 flex-col items-center justify-center gap-1.5 transition-all duration-300',
               pathname === link.href
-                ? 'text-primary text-shadow-primary'
-                : 'text-gray-400 hover:text-white'
+                ? 'text-brand text-glow-md'
+                : 'text-secondary hover:text-foreground'
             )}
           >
             <span className='relative'>
@@ -43,7 +43,7 @@ export default function BottomBar(props: {
                   'absolute inset-0 top-1/2 left-1/2 size-8 -translate-1/2 scale-100 rounded-full blur-lg transition-all duration-300',
                   pathname === link.href
                     ? 'bg-primary/40'
-                    : 'bg-white/30 opacity-0 group-hover:opacity-100'
+                    : 'bg-foreground/30 opacity-0 group-hover:opacity-100'
                 )}
               />
             </span>
@@ -73,8 +73,8 @@ function MyTicketsButton() {
         setOpen(true)
       }}
       className={cx(
-        'group flex flex-1 flex-col items-center justify-center gap-1.5 transition-all duration-300 text-shadow-[0_0_18px] text-shadow-transparent',
-        active ? 'text-primary text-shadow-primary' : 'text-gray-400 hover:text-white'
+        'group flex flex-1 flex-col items-center justify-center gap-1.5 transition-all duration-300',
+        active ? 'text-brand text-glow-md' : 'text-secondary hover:text-foreground'
       )}
     >
       <span className='relative'>
@@ -85,7 +85,7 @@ function MyTicketsButton() {
         <div
           className={cx(
             'absolute inset-0 top-1/2 left-1/2 size-8 -translate-1/2 scale-100 rounded-full blur-lg transition-all duration-300',
-            active ? 'bg-primary/40' : 'bg-white/30 opacity-0 group-hover:opacity-100'
+            active ? 'bg-primary/40' : 'bg-foreground/30 opacity-0 group-hover:opacity-100'
           )}
         />
       </span>

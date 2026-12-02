@@ -113,6 +113,6 @@ Global client state: Jotai (`context/*.ts`). Betslip/tickets/favourites/tracker 
 ## Workflow rules
 
 - Read-only on the repo: never push. Post code in chat for manual review: whole file if heavily
-  changed; for multiple files, a `git diff`-style patch (`*.patch` is gitignored) reviewable in VS Code.
+  changed; for multiple files, a `git diff`-style patch (`*.patch` is gitignored) reviewable in VS Code. **(not needed for Claude Code)**
 - Keep diffs minimal and scoped; don't reformat unrelated code.
 - Commit messages are short, lowercase, imperative-ish (e.g. "persisting on/off switch for stats").

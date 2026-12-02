@@ -27,6 +27,7 @@ export function TeamBadge(props: {
   return (
     <div
       className={cn(
+        // white in both themes: the gradient is dark whatever the page
         'flex size-6 min-w-6 shrink-0 items-center justify-center rounded-full text-[0.55rem] font-bold text-white',
         props.className
       )}
