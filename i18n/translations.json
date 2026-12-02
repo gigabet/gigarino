@@ -741,7 +741,7 @@
   },
   "My Tickets": {
     "de": "Tickets",
-    "tr": "Kuponlarım"
+    "tr": "Kuponlar"
   },
   "new": {
     "de": "neu",
@@ -949,7 +949,7 @@
   },
   "Red cards": {
     "de": "Rote Karten",
-    "tr": "Kırmızı kartlar"
+    "tr": "Kırmızı Kartlar"
   },
   "Referee": {
     "de": "Schiedsrichter",
@@ -961,7 +961,7 @@
   },
   "Register": {
     "de": "Registrieren",
-    "tr": "Kayıt Ol"
+    "tr": "Kayıt Ol Maç"
   },
   "Register now": {
     "de": "Jetzt registrieren",
@@ -1325,11 +1325,11 @@
   },
   "Yellow cards": {
     "de": "Gelbe Karten",
-    "tr": "Sarı kartlar"
+    "tr": "Sarı Kartlar"
   },
   "Yellow/red cards": {
     "de": "Gelb/Rote Karten",
-    "tr": "Sarı/kırmızı kartlar"
+    "tr": "Sarı/Kırmızı Kartlar"
   },
   "Yes": {
     "de": "Ja",
