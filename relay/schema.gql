@@ -280,6 +280,7 @@ enum ClockDirection {
 Why a ticket was corrected after acceptance.
 """
 enum CorrectionKind {
+  LATE_BET
   NOT_PLAYED
   NO_RESULT
   PALPABLE_ERROR
@@ -647,9 +648,9 @@ type Market implements Node {
   index: Int!
 
   """
-  Family kind (never carries the line): `match_winner`, `over_under`, `both_teams_to_score`, `draw_no_bet`, `correct_score`, …
+  Family kind (never carries the line or period).
   """
-  kind: String!
+  kind: MarketKind!
 
   """
   Line / handicap for lined markets (e.g. `2.5` for over/under goals); null otherwise. Distinct lines are distinct markets.
@@ -679,6 +680,40 @@ enum MarketGroup {
   PLAYERS
   POINTS
   SPECIAL
+}
+
+"""
+Market family; the line and period are separate fields.
+"""
+enum MarketKind {
+  anytime_goalscorer
+  both_teams_to_score
+  cards_both_teams
+  cards_both_teams_red
+  cards_over_under
+  corners_3_way
+  corners_away_over_under
+  corners_bands
+  corners_home_over_under
+  corners_over_under
+  correct_score
+  correct_set_score
+  deciding_set
+  double_chance
+  draw_no_bet
+  first_goal
+  first_set_winner
+  game_winner
+  handicap
+  last_goal
+  match_winner
+  next_goal
+  over_under
+  set_correct_score
+  set_handicap
+  set_winner
+  teams_to_score
+  total_odd_even
 }
 
 """
@@ -1425,6 +1460,11 @@ type Ticket {
   What the ticket pays if every item wins, within the maximum winnings.
   """
   potentialPayout: Decimal!
+
+  """
+  Short reference shown to the player (e.g. "#37D5EF2B"): the same one their wallet history shows for this ticket's stake and payout.
+  """
+  reference: String!
   rejectReason: String
 
   """
