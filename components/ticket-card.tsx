@@ -391,17 +391,17 @@ export function TicketCardDetails(props: {
         })}
       </div>
 
-      <div className='border-line-2 flex items-center justify-between border-t pt-3 text-xs'>
+      <div className='border-line-2 flex items-center justify-between border-t pt-3 text-sm'>
         <span className='text-secondary'>{t('Stake')}</span>
         <span className='text-foreground font-mono'>
           {formatBalance(Number(data.stake), data.currency)}
         </span>
       </div>
-      <div className='flex items-center justify-between text-xs'>
+      <div className='flex items-center justify-between text-sm'>
         <span className='text-secondary'>{t('Combined odds')}</span>
         <span className='text-foreground font-mono'>{Number(data.effectiveOdds).toFixed(2)}</span>
       </div>
-      <div className='flex items-center justify-between text-xs'>
+      <div className='flex items-center justify-between text-sm'>
         <span className='text-secondary'>{t('Potential payout')}</span>
         <span className='text-brand not-dark:bg-primary not-dark:text-primary-foreground font-mono font-semibold not-dark:-mr-1.5 not-dark:rounded-md not-dark:px-1.5'>
           {formatBalance(Number(data.potentialPayout), data.currency)}
@@ -415,7 +415,7 @@ export function TicketCardDetails(props: {
       )}
 
       {data.settledAt && (
-        <div className='flex items-center justify-between text-xs'>
+        <div className='flex items-center justify-between text-sm'>
           <span className='text-secondary'>{t('Settled')}</span>
           <span className='text-foreground/70'>
             {formatDistanceToNowStrict(new Date(data.settledAt), {
@@ -426,7 +426,7 @@ export function TicketCardDetails(props: {
       )}
 
       {data.payout != null && (
-        <div className='flex items-center justify-between text-xs'>
+        <div className='flex items-center justify-between text-sm'>
           <span className='text-secondary'>{t('Payout')}</span>
           <span className='text-foreground font-mono font-semibold'>
             {formatBalance(Number(data.payout), data.currency)}
