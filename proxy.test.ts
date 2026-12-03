@@ -99,7 +99,7 @@ describe('proxy: /user protection', () => {
       const location = new URL(res.headers.get('location') as string)
       expect(location.pathname).toBe('/login')
       expect(location.searchParams.get('from')).toBe(path)
-      expect(location.searchParams.get('error')).toBe('You must be logged in')
+      expect(location.searchParams.get('error')).toBe('login-required')
     }
   )
 
