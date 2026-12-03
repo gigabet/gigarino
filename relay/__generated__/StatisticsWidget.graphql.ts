@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<afd92522c4121ccfde55ab66e73a7976>>
+ * @generated SignedSource<<5f5ee41e2da0b345eb601bc83b831fdf>>
  * @lightSyntaxTransform
  */
 
@@ -13,7 +13,9 @@ export type MatchOutcome = "D" | "L" | "W" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type StatisticsWidget$data = {
   readonly awayCompetitor: string;
+  readonly awayTeamId: string | null | undefined;
   readonly homeCompetitor: string;
+  readonly homeTeamId: string | null | undefined;
   readonly id: string;
   readonly insights: {
     readonly awayPosition: number | null | undefined;
@@ -113,6 +115,20 @@ return {
       "args": null,
       "kind": "ScalarField",
       "name": "awayCompetitor",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "homeTeamId",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "awayTeamId",
       "storageKey": null
     },
     {
@@ -312,6 +328,6 @@ return {
 };
 })();
 
-(node as any).hash = "9991d7d1edf43e2bf0e2537f4946fab7";
+(node as any).hash = "e5460fe1a9e99e011148da814e6dd925";
 
 export default node;

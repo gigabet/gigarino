@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<1dadb040a8fad889b9e4279aa3f30e4b>>
+ * @generated SignedSource<<adc8c4c685e337a2b4e85b3099bc9243>>
  * @lightSyntaxTransform
  */
 
@@ -19,6 +19,7 @@ export type StatisticsWidgetTableGroup$data = {
     readonly played: number;
     readonly points: number;
     readonly position: number;
+    readonly teamId: string | null | undefined;
     readonly teamName: string;
     readonly won: number;
     readonly zone: string | null | undefined;
@@ -56,6 +57,13 @@ const node: ReaderFragment = {
           "args": null,
           "kind": "ScalarField",
           "name": "position",
+          "storageKey": null
+        },
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "teamId",
           "storageKey": null
         },
         {
@@ -129,6 +137,6 @@ const node: ReaderFragment = {
   "abstractKey": null
 };
 
-(node as any).hash = "1430483b3a9a234ae516cdd338108ec8";
+(node as any).hash = "f61fe982438a981e167cbe5584616aa8";
 
 export default node;

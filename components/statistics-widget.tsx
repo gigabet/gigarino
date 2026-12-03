@@ -78,6 +78,8 @@ export default function StatisticsWidget(props: { event: StatisticsWidget$key; b
         status
         homeCompetitor
         awayCompetitor
+        homeTeamId
+        awayTeamId
         # must list the same types as StatisticsWidgetTimeline: the API only returns corners
         # and yellow cards when asked, and one response key can't have two different filters
         timeline(types: [GOAL, RED_CARD, PENALTY, CORNER, YELLOW_CARD]) {
@@ -265,8 +267,8 @@ export default function StatisticsWidget(props: { event: StatisticsWidget$key; b
           <Tabs.Content value='table'>
             <TableTab
               tournament={data.tournament}
-              home={data.homeCompetitor}
-              away={data.awayCompetitor}
+              home={{ id: data.homeTeamId, name: data.homeCompetitor }}
+              away={{ id: data.awayTeamId, name: data.awayCompetitor }}
             />
           </Tabs.Content>
         </Tabs.Root>
@@ -1084,12 +1086,22 @@ const ZONE_COLORS = [
   'bg-info not-dark:bg-sky-500',
 ]
 
+type TableTeam = { id: string | null | undefined; name: string }
+
+/** Whether a table row is this team: by provider id, by name only when either id is unknown. */
+const isTeam = (row: TableTeam, team: TableTeam) =>
+  row.id != null && team.id != null ? row.id === team.id : row.name === team.name
+
 /** Which of the event's teams a table row is, if either. */
-const rowSide = (teamName: string, home: string, away: string): Side | null =>
-  teamName === home ? 'home' : teamName === away ? 'away' : null
+const rowSide = (row: TableTeam, home: TableTeam, away: TableTeam): Side | null =>
+  isTeam(row, home) ? 'home' : isTeam(row, away) ? 'away' : null
 
 /** The competition's league table, with the event's two teams marked in their team colours. */
-function TableTab(props: { tournament: StatisticsWidgetTable$key; home: string; away: string }) {
+function TableTab(props: {
+  tournament: StatisticsWidgetTable$key
+  home: TableTeam
+  away: TableTeam
+}) {
   const data = useFragment(
     graphql`
       fragment StatisticsWidgetTable on Tournament {
@@ -1142,8 +1154,8 @@ function TableGroup(props: {
   group: StatisticsWidgetTableGroup$key
   /** Cups have several groups, which need telling apart; a league's single table does not. */
   titled: boolean
-  home: string
-  away: string
+  home: TableTeam
+  away: TableTeam
 }) {
   const data = useFragment(
     graphql`
@@ -1151,6 +1163,7 @@ function TableGroup(props: {
         name
         rows {
           position
+          teamId
           teamName
           played
           won
@@ -1209,10 +1222,10 @@ function TableGroup(props: {
         </TableHeader>
         <TableBody>
           {data.rows.map(row => {
-            const side = rowSide(row.teamName, props.home, props.away)
+            const side = rowSide({ id: row.teamId, name: row.teamName }, props.home, props.away)
 
             return (
-              <TableRow key={row.teamName} className={cn('border-line', side && TEAM[side].tint)}>
+              <TableRow key={row.teamId ?? row.teamName} className={cn('border-line', side && TEAM[side].tint)}>
                 <TableCell className={cn(cell, 'relative')}>
                   {/* the bar is out of flow so the number stays centred under the "#" header */}
                   {row.zone && (

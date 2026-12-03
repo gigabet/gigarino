@@ -57,6 +57,7 @@ import {
 import { useMediaQuery } from '@/context/hooks'
 import { useBetslipQuote, useCurrency, useT, useUser } from '@/context/providers'
 import { unseenResettlementsAtom } from '@/context/tickets'
+import { trackedEventIdAtom } from '@/context/tracker'
 import {
   translateOutcomeKey,
   translateOutcomeName,
@@ -1238,7 +1239,7 @@ function PlacedState(props: { ticket: Placed; onNewBet: () => void; onViewTicket
   const clearBetslip = useClearBetslip()
   return (
     <div className='flex max-h-[calc(100dvh-7rem)] w-full flex-col items-center justify-center gap-4 overflow-hidden px-6 py-16 text-center'>
-      <div className='bg-primary/15 flex size-14 items-center justify-center rounded-full'>
+      <div className='bg-primary/15 not-dark:bg-primary flex size-14 items-center justify-center rounded-full'>
         <TicketIcon className='text-brand size-6' />
       </div>
       <div>
@@ -1325,6 +1326,7 @@ export function BetslipDrawerHost() {
 export function BetslipDrawer(props: { query: Betslip$key | null }) {
   const [open, setOpen] = useAtom(betslipOpenAtom)
   const [tab, setTab] = useAtom(betslipTabAtom)
+  const setTrackedEventId = useSetAtom(trackedEventIdAtom)
   const isWiderThanMobile = useMediaQuery('(min-width: 640px)')
   const direction = isWiderThanMobile ? 'right' : 'bottom'
   const t = useT()
@@ -1334,7 +1336,10 @@ export function BetslipDrawer(props: { query: Betslip$key | null }) {
       open={open}
       onOpenChange={o => {
         setOpen(o)
-        if (!o) setTab('betslip') // next open (e.g. from the selections bar) starts on the slip
+        if (!o) {
+          setTab('betslip') // next open (e.g. from the selections bar) starts on the slip
+          setTrackedEventId(null) // the tracker lives in the drawer below xl: dismissing it unselects
+        }
       }}
       direction={direction}
     >
