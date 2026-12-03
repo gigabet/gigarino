@@ -623,6 +623,10 @@
     "de": "Favoriten nicht aktualisiert.",
     "tr": "Favoriler güncellenemedi."
   },
+  "Couldn't update your betslip.": {
+    "de": "Dein Wettschein konnte nicht aktualisiert werden.",
+    "tr": "Kuponun güncellenemedi."
+  },
   "Country": {
     "de": "Land",
     "tr": "Ülke"
@@ -1974,6 +1978,10 @@
   "Theme": {
     "de": "Design",
     "tr": "Tema"
+  },
+  "This betslip can't be priced. Remove some selections to continue.": {
+    "de": "Für diesen Wettschein kann keine Quote berechnet werden. Entferne einige Tipps, um fortzufahren.",
+    "tr": "Bu kupon için oran hesaplanamıyor. Devam etmek için bazı seçimleri kaldır."
   },
   "This event is no longer available.": {
     "de": "Dieses Ereignis ist nicht mehr verfügbar.",

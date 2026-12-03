@@ -55,7 +55,13 @@ import {
   withoutItems,
 } from '@/context/betslip'
 import { useMediaQuery } from '@/context/hooks'
-import { useBetslipQuote, useCurrency, useT, useUser } from '@/context/providers'
+import {
+  useBetslipQuote,
+  useBetslipQuoteStatus,
+  useCurrency,
+  useT,
+  useUser,
+} from '@/context/providers'
 import { unseenResettlementsAtom } from '@/context/tickets'
 import { trackedEventIdAtom } from '@/context/tracker'
 import {
@@ -104,6 +110,7 @@ export default function Betslip(props: {
 
   const input = useAtomValue(betslipInputAtom)
   const resetOddsPrompt = useResetOddsPrompt()
+  const { failure } = useBetslipQuoteStatus()
 
   const [mainTab, setMainTab] = useState<MainTab>(props.initialTab ?? 'betslip')
   const [ticketsKey, setTicketsKey] = useState(0)
@@ -142,11 +149,17 @@ export default function Betslip(props: {
       ) : isEmpty ? (
         <EmptyState />
       ) : !data ? (
-        <BetslipBodySkeleton count={input.items.length} />
+        failure ? (
+          <QuoteErrorBanner />
+        ) : (
+          <BetslipBodySkeleton count={input.items.length} />
+        )
       ) : (
         <>
+          {/* the quote below is the last good one, for a different slip than the current */}
+          {failure && <QuoteErrorBanner />}
           <BetslipBody quoteRef={data} />
-          <BetslipFooter quoteRef={data} onPlaced={onPlaced} />
+          <BetslipFooter quoteRef={data} onPlaced={onPlaced} stale={!!failure} />
         </>
       )}
     </div>
@@ -470,6 +483,33 @@ function PlaceErrorBanner(props: { message: string | null }) {
   )
 }
 
+/** The betslip couldn't be quoted: a server error (retryable) or a slip it refuses outright. */
+function QuoteErrorBanner() {
+  const t = useT()
+  const { failure, retry } = useBetslipQuoteStatus()
+  if (!failure) return null
+
+  return (
+    <div className='bg-danger/10 dark:bg-danger/20 text-danger not-dark:panel not-dark:panel-danger flex items-center gap-2 px-5 py-1.5'>
+      <AlertTriangleIcon className='size-3.5 shrink-0' />
+      <p className='flex-1 text-xs'>
+        {failure === 'rejected'
+          ? t("This betslip can't be priced. Remove some selections to continue.")
+          : t("Couldn't update your betslip.")}
+      </p>
+      {failure === 'failed' && (
+        <button
+          type='button'
+          onClick={retry}
+          className='shrink-0 text-xs font-semibold underline underline-offset-2'
+        >
+          {t('Retry')}
+        </button>
+      )}
+    </div>
+  )
+}
+
 function BlockersBanner(props: { quoteRef: BlockersBanner$key }) {
   const { blockers } = useFragment(
     graphql`
@@ -638,7 +678,12 @@ function PriceChangesBanner(props: { quoteRef: PriceChangesBanner$key }) {
 /* -------------------------------------------------------------------------- */
 
 /** Pinned to the bottom of the rail/drawer: the figures, and placing the bet. */
-function BetslipFooter(props: { quoteRef: BetslipFooter$key; onPlaced: (ticket: Placed) => void }) {
+function BetslipFooter(props: {
+  quoteRef: BetslipFooter$key
+  onPlaced: (ticket: Placed) => void
+  /** The quote is for a previous version of the slip: its figures can't be bet on. */
+  stale: boolean
+}) {
   const data = useFragment(
     graphql`
       fragment BetslipFooter on BetslipQuote {
@@ -716,7 +761,12 @@ function BetslipFooter(props: { quoteRef: BetslipFooter$key; onPlaced: (ticket: 
 
   const hasInvalidLegs = data.items.some(i => i.availability !== 'AVAILABLE')
   const canPlace =
-    !isPlacing && data.placeable && !hasInvalidLegs && !hasPriceChanges && !overBoostMax
+    !props.stale &&
+    !isPlacing &&
+    data.placeable &&
+    !hasInvalidLegs &&
+    !hasPriceChanges &&
+    !overBoostMax
 
   const place = () => {
     // guests can't place bets: ask them to log in instead of hitting the API
@@ -986,11 +1036,7 @@ function Tip(props: { item: Tip$key }) {
         blocked ? 'border-line-2 bg-foreground/5 opacity-80' : 'border-line'
       )}
     >
-      <Link
-        prefetch={false}
-        href={`${data.isLive ? '/live' : ''}/event/${data.eventId}`}
-        className='flex items-start gap-2'
-      >
+      <div className='flex items-start gap-2'>
         {!blocked && input.betType === 'SYSTEM' && (
           <button
             type='button'
@@ -998,10 +1044,7 @@ function Tip(props: { item: Tip$key }) {
             aria-pressed={banker}
             title={t('Banker')}
             disabled={bankerDisabled}
-            onClick={e => {
-              e.preventDefault() // the row is a link to the event
-              setInput(prev => withBanker(prev, data.outcomeId, !banker))
-            }}
+            onClick={() => setInput(prev => withBanker(prev, data.outcomeId, !banker))}
             className={cn(
               'flex size-5 shrink-0 items-center justify-center self-center rounded-full border text-[0.65rem] leading-none font-bold transition-colors disabled:pointer-events-none disabled:opacity-40',
               banker
@@ -1012,7 +1055,12 @@ function Tip(props: { item: Tip$key }) {
             B
           </button>
         )}
-        <div className='min-w-0 flex-1'>
+        {/* only the text opens the event: the controls beside it act on the slip */}
+        <Link
+          prefetch={false}
+          href={`${data.isLive ? '/live' : ''}/event/${data.eventId}`}
+          className='min-w-0 flex-1'
+        >
           {/* market + pick share the line when they fit; otherwise the pick wraps whole to a 2nd line */}
           <p
             title={marketLabel ? `${marketLabel}: ${pick}` : pick}
@@ -1045,7 +1093,7 @@ function Tip(props: { item: Tip$key }) {
               {data.eventName}
             </p>
           )}
-        </div>
+        </Link>
 
         <span className='text-foreground flex shrink-0 items-center gap-1 font-mono text-sm font-semibold'>
           {changed ? (
@@ -1082,7 +1130,7 @@ function Tip(props: { item: Tip$key }) {
         >
           <XIcon className='size-3.5' />
         </button>
-      </Link>
+      </div>
 
       {blocked && (
         <p className='text-danger mt-1 flex items-center gap-1.5 text-xs'>

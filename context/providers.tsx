@@ -161,6 +161,22 @@ export function useCurrency() {
 
 type Quote = BetslipSubscription$data['betslipUpdated'] | null
 const BetslipQuoteContext = createContext<Quote>(null)
+
+/**
+ * Why the current betslip has no up-to-date quote: `rejected` when the server refused the input
+ * itself (e.g. too many selections; retrying the same slip can't help), `failed` for anything
+ * else (5xx, dropped stream), which `retry` resubscribes for.
+ */
+type QuoteFailure = 'rejected' | 'failed'
+const BetslipQuoteStatusContext = createContext<{
+  failure: QuoteFailure | null
+  retry: () => void
+}>({ failure: null, retry: () => {} })
+
+const isRejection = (err: Error) =>
+  (err as { source?: { errors?: { extensions?: { code?: string } }[] | null } }).source?.errors?.some(
+    e => e.extensions?.code === 'BAD_USER_INPUT'
+  ) ?? false
 const betslipSubscription = graphql`
   subscription BetslipSubscription($input: BetslipQuoteInput!) {
     betslipUpdated(input: $input) {
@@ -181,6 +197,15 @@ export function BetslipQuoteProvider({ children }: { children: React.ReactNode }
     operation: OperationDescriptor
     quote: Quote
   } | null>(null)
+  // bumped by retry() to resubscribe with the same input
+  const [attempt, setAttempt] = useState(0)
+  // tagged with what failed, so it no longer applies once the input changes or a retry starts
+  const [failure, setFailure] = useState<{
+    input: typeof betslipInput
+    boostId: typeof boostId
+    attempt: number
+    kind: QuoteFailure
+  } | null>(null)
 
   useEffect(() => {
     if (betslipInput.items.length === 0) {
@@ -198,14 +223,23 @@ export function BetslipQuoteProvider({ children }: { children: React.ReactNode }
       variables,
       onNext: response =>
         setState({ environment, operation, quote: response?.betslipUpdated ?? null }),
-      onError: (err: Error) => console.error('[betslip] subscription failed', err),
+      // shown in the betslip, so not a console.error (which Next's dev overlay reports as a crash)
+      onError: (err: Error) => {
+        console.warn('[betslip] subscription failed', err)
+        setFailure({
+          input: betslipInput,
+          boostId,
+          attempt,
+          kind: isRejection(err) ? 'rejected' : 'failed',
+        })
+      },
     })
 
     return () => {
       dispose()
       retained.dispose()
     }
-  }, [environment, betslipInput, boostId])
+  }, [environment, betslipInput, boostId, attempt])
 
   // the quote on screen outlives its subscription when the input changes, until the new one's
   // first payload replaces it (or forever, if that never comes). Its record is keyed by the old
@@ -219,7 +253,17 @@ export function BetslipQuoteProvider({ children }: { children: React.ReactNode }
   // after an HMR-recreated environment, the held ref points into a store nobody reads anymore
   const quote = state?.environment === environment ? state.quote : null
 
-  return <BetslipQuoteContext.Provider value={quote}>{children}</BetslipQuoteContext.Provider>
+  const current =
+    failure?.input === betslipInput && failure.boostId === boostId && failure.attempt === attempt
+  const status = { failure: current ? failure.kind : null, retry: () => setAttempt(a => a + 1) }
+
+  return (
+    <BetslipQuoteContext.Provider value={quote}>
+      <BetslipQuoteStatusContext.Provider value={status}>{children}</BetslipQuoteStatusContext.Provider>
+    </BetslipQuoteContext.Provider>
+  )
 }
 
 export const useBetslipQuote = () => useContext(BetslipQuoteContext)
+/** Whether the quote from useBetslipQuote() is missing or stale because the server failed it. */
+export const useBetslipQuoteStatus = () => useContext(BetslipQuoteStatusContext)
