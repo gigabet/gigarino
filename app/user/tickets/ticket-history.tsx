@@ -24,6 +24,7 @@ import { SectionErrorFallback } from '@/components/section-error-fallback'
 import {
   betTypeLabel,
   TicketCardDetails,
+  TicketReference,
   TicketStatusPill,
   useAcknowledgeCorrections,
 } from '@/components/ticket-card'
@@ -317,6 +318,7 @@ function TicketDetailsPanel(props: {
           id
         }
         ...TicketCardDetails
+        ...TicketReference
       }
     `,
     props.ticket
@@ -342,6 +344,7 @@ function TicketDetailsPanel(props: {
           <p className='text-secondary text-[0.7rem]'>
             {t('Placed')} {format(new Date(data.createdAt), 'dd MMM, HH:mm')}
           </p>
+          <TicketReference ticketRef={data} />
         </div>
         <Button
           type='button'

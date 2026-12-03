@@ -2,7 +2,15 @@
 
 import { format, formatDistanceToNowStrict } from 'date-fns'
 import { useSetAtom } from 'jotai'
-import { AlertTriangleIcon, ChevronDownIcon, ChevronsUpIcon, Loader2Icon } from 'lucide-react'
+import { noop } from 'lodash'
+import {
+  AlertTriangleIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronsUpIcon,
+  CopyIcon,
+  Loader2Icon,
+} from 'lucide-react'
 import { Popover } from 'radix-ui'
 import { Suspense, useEffect, useState } from 'react'
 import {
@@ -31,8 +39,10 @@ import type { TicketCardCashoutQuoteQuery } from '@/relay/__generated__/TicketCa
 import TicketCardCashoutQuoteQueryNode from '@/relay/__generated__/TicketCardCashoutQuoteQuery.graphql'
 import type {
   BetItemStatus,
+  CorrectionKind,
   TicketCardDetails$key,
 } from '@/relay/__generated__/TicketCardDetails.graphql'
+import type { TicketReference$key } from '@/relay/__generated__/TicketReference.graphql'
 import type { KnownEnum } from '@/types'
 
 const CASHOUT_ELIGIBLE = new Set<KnownEnum<TicketStatus>>(['ACCEPTED', 'PARTIALLY_CASHED_OUT'])
@@ -77,10 +87,33 @@ const ITEM_STATUS_META: Record<KnownEnum<BetItemStatus>, { label: string; classN
   VOID: { label: tKey('V'), className: 'bg-foreground/20 text-secondary' },
 }
 
-const CORRECTION_LABEL: Record<string, string> = {
+const CORRECTION_LABEL: Record<KnownEnum<CorrectionKind>, string> = {
+  LATE_BET: tKey('Placed after the start'),
+  NOT_PLAYED: tKey('Match not played'),
+  NO_RESULT: tKey('No official result'),
   PALPABLE_ERROR: tKey('Price error corrected'),
   RESULT_CORRECTION: tKey('Result corrected'),
 }
+
+const ITEM_STATUS_NAME: Record<KnownEnum<BetItemStatus>, string> = {
+  PENDING: tKey('Pending'),
+  WON: tKey('Won'),
+  HALF_WON: tKey('Half won'),
+  LOST: tKey('Lost'),
+  HALF_LOST: tKey('Half lost'),
+  PUSH: tKey('Push'),
+  VOID: tKey('Void'),
+}
+
+/** Kinds and statuses newer than this build get a generic text instead of the raw enum. */
+const correctionLabel = (kind: CorrectionKind) =>
+  Object.hasOwn(CORRECTION_LABEL, kind)
+    ? CORRECTION_LABEL[kind as KnownEnum<CorrectionKind>]
+    : tKey('Corrected')
+const itemStatusName = (status: BetItemStatus) =>
+  Object.hasOwn(ITEM_STATUS_NAME, status)
+    ? ITEM_STATUS_NAME[status as KnownEnum<BetItemStatus>]
+    : status
 
 /**
  * Items are frozen at placement and only carry the generic outcome name ("Home", "Away",
@@ -121,6 +154,52 @@ export function TicketStatusPill(props: { status: string }) {
     >
       {t(meta.label)}
     </span>
+  )
+}
+
+/** The ticket's short reference, the same one wallet history shows, with a copy button. */
+export function TicketReference(props: { ticketRef: TicketReference$key; className?: string }) {
+  const { reference } = useFragment(
+    graphql`
+      fragment TicketReference on Ticket {
+        reference
+      }
+    `,
+    props.ticketRef
+  )
+  const t = useT()
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (!copied) return
+    const id = setTimeout(() => setCopied(false), 1500)
+    return () => clearTimeout(id)
+  }, [copied])
+
+  return (
+    <div className={cn('text-secondary flex items-center gap-1 text-[0.7rem]', props.className)}>
+      <span>{t('Reference')}</span>
+      <span className='text-foreground/80 font-mono select-all'>{reference}</span>
+      <span className='relative inline-flex'>
+        <button
+          type='button'
+          aria-label={t('Copy reference')}
+          // the text stays selectable for when the clipboard is unavailable
+          onClick={() => navigator.clipboard.writeText(reference).then(() => setCopied(true), noop)}
+          className='hover:text-foreground rounded p-0.5 transition-colors'
+        >
+          {copied ? <CheckIcon className='text-brand size-3' /> : <CopyIcon className='size-3' />}
+        </button>
+        {copied && (
+          <span
+            role='status'
+            className='bg-foreground text-background animate-in fade-in-0 slide-in-from-bottom-1 pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 rounded px-1.5 py-0.5 text-[0.65rem] font-medium whitespace-nowrap'
+          >
+            {t('Copied!')}
+          </span>
+        )}
+      </span>
+    </div>
   )
 }
 
@@ -172,6 +251,7 @@ export default function TicketCard(props: { ticket: TicketCard$key; action?: () 
           outcomeName
         }
         ...TicketCardDetails
+        ...TicketReference
       }
     `,
     props.ticket
@@ -235,6 +315,7 @@ export default function TicketCard(props: { ticket: TicketCard$key; action?: () 
 
       {expanded && (
         <div className='border-line mt-3 border-t pt-3'>
+          <TicketReference ticketRef={data} className='mb-2' />
           <TicketCardDetails ticket={data} onCashedOutAction={props.action} />
         </div>
       )}
@@ -443,13 +524,14 @@ export function TicketCardDetails(props: {
             return (
               <div key={c.id} className='space-y-0.5'>
                 <p className='text-foreground/90'>
-                  {t(CORRECTION_LABEL[c.kind] ?? c.kind)} ·{' '}
+                  {t(correctionLabel(c.kind))} ·{' '}
                   {item && translateOutcomeName(t, item.outcomeName)}
                 </p>
                 <div className='text-secondary flex justify-between font-mono'>
                   <span>
                     {Number(c.previousPrice).toFixed(2)} → {Number(c.newPrice).toFixed(2)}
-                    {c.previousStatus !== c.newStatus && ` · ${c.previousStatus} → ${c.newStatus}`}
+                    {c.previousStatus !== c.newStatus &&
+                      ` · ${t(itemStatusName(c.previousStatus))} → ${t(itemStatusName(c.newStatus))}`}
                   </span>
                   {amount !== 0 && (
                     <span className={amount > 0 ? 'text-brand' : 'text-danger'}>

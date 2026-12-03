@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<813e94d406ed22393e8714b7721cce8d>>
+ * @generated SignedSource<<a88fbd7c2c815a774e632645a6e0a27f>>
  * @lightSyntaxTransform
  */
 
@@ -25,7 +25,7 @@ export type TicketCard$data = {
   readonly resettlementSeen: boolean;
   readonly stake: any;
   readonly status: TicketStatus;
-  readonly " $fragmentSpreads": FragmentRefs<"TicketCardDetails">;
+  readonly " $fragmentSpreads": FragmentRefs<"TicketCardDetails" | "TicketReference">;
   readonly " $fragmentType": "TicketCard";
 };
 export type TicketCard$key = {
@@ -127,6 +127,11 @@ return {
       "args": null,
       "kind": "FragmentSpread",
       "name": "TicketCardDetails"
+    },
+    {
+      "args": null,
+      "kind": "FragmentSpread",
+      "name": "TicketReference"
     }
   ],
   "type": "Ticket",
@@ -134,6 +139,6 @@ return {
 };
 })();
 
-(node as any).hash = "4a6f811822bd171b61289a9c179dbce2";
+(node as any).hash = "2a767ac6b74a710808a39f34693d549a";
 
 export default node;

@@ -951,6 +951,14 @@
     "de": "Viel Glück – verfolgen Sie sie unter Tickets.",
     "tr": "İyi şanslar — Biletlerim'den takip edin."
   },
+  "Half lost": {
+    "de": "Halb verloren",
+    "tr": "Yarı kaybetti"
+  },
+  "Half won": {
+    "de": "Halb gewonnen",
+    "tr": "Yarı kazandı"
+  },
   "Halftime": {
     "de": "Halbzeit",
     "tr": "Devre"
@@ -1143,6 +1151,10 @@
     "de": "Spiel geschlossen",
     "tr": "Maç kapalı"
   },
+  "Match not played": {
+    "de": "Spiel nicht ausgetragen",
+    "tr": "Maç oynanmadı"
+  },
   "Match paused": {
     "de": "Spiel pausiert",
     "tr": "Maç duraklatıldı"
@@ -1258,6 +1270,10 @@
   "No matches for \"{query}\"": {
     "de": "Keine Treffer für „{query}“",
     "tr": "\"{query}\" için sonuç bulunamadı"
+  },
+  "No official result": {
+    "de": "Kein offizielles Ergebnis",
+    "tr": "Resmi sonuç yok"
   },
   "No other events in this tournament right now.": {
     "de": "Derzeit keine weiteren Events in diesem Turnier.",
@@ -1467,6 +1483,10 @@
     "de": "Platziert",
     "tr": "Yerleştirildi"
   },
+  "Placed after the start": {
+    "de": "Nach Spielbeginn platziert",
+    "tr": "Maç başladıktan sonra oynandı"
+  },
   "Placing bet...": {
     "de": "Wette wird platziert...",
     "tr": "Bahis yapılıyor..."
@@ -1539,6 +1559,10 @@
     "de": "Pkt.",
     "tr": "Puan"
   },
+  "Push": {
+    "de": "Einsatz zurück",
+    "tr": "İade"
+  },
   "Quick Stats": {
     "de": "Schnellübersicht",
     "tr": "Hızlı İstatistikler"
@@ -1570,6 +1594,10 @@
   "Referee": {
     "de": "Schiedsrichter",
     "tr": "Hakem"
+  },
+  "Reference": {
+    "de": "Referenz",
+    "tr": "Referans"
   },
   "Refresh": {
     "de": "Aktualisieren",
@@ -2198,5 +2226,13 @@
   "Your betslip is empty": {
     "de": "Ihr Wettschein ist leer",
     "tr": "Kuponunuz boş"
+  },
+  "Copied!": {
+    "de": "Kopiert!",
+    "tr": "Kopyalandı!"
+  },
+  "Copy reference": {
+    "de": "Referenz kopieren",
+    "tr": "Referansı kopyala"
   }
 }
