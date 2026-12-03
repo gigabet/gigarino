@@ -15,6 +15,7 @@ import type {
   MarketGroup,
   MarketGroups$data,
   MarketGroups$key,
+  MarketKind,
 } from '@/relay/__generated__/MarketGroups.graphql'
 import type { KnownEnum } from '@/types'
 
@@ -109,7 +110,11 @@ export default function MarketGroups(props: { event: MarketGroups$key }) {
       </Tabs.List>
 
       {populatedGroups.map(group => {
-        const kinds = entries(groupBy(byGroup[group], m => m?.kind))
+        // groupBy keys are exactly the markets' kinds
+        const kinds = entries(groupBy(byGroup[group], m => m?.kind)) as [
+          MarketKind,
+          MarketGroups$data['markets'],
+        ][]
         const open = openByGroup[group] ?? kinds.slice(0, DEFAULT_OPEN_COUNT).map(([kind]) => kind)
 
         return (

@@ -1,6 +1,7 @@
 import { tKey } from '@/i18n/tKey'
-import { MARKET_LABEL, MARKET_NAME, OUTCOME_NAME, splitMarketName } from '@/lib/sport-markets'
+import { MARKET_NAME, OUTCOME_NAME, splitMarketName } from '@/lib/sport-markets'
 import type { SuspensionReason } from '@/relay/__generated__/MarketCard.graphql'
+import type { MarketKind } from '@/relay/__generated__/MarketGroups.graphql'
 import type { KnownEnum } from '@/types'
 
 /** The `t` from `useT()` / `getT()`. */
@@ -47,15 +48,43 @@ export function translateSportName(t: Translate, key: string, name: string) {
   return has(SPORT_NAME, key) ? t(SPORT_NAME[key]) : name
 }
 
-// keyed by `Market.kind`
-const MARKET_KIND_NAME: Record<string, string> = {
-  ...MARKET_LABEL,
+// keyed by `Market.kind`; exhaustive, so a kind added to the schema fails the typecheck until named
+const MARKET_KIND_NAME: Record<KnownEnum<MarketKind>, string> = {
+  anytime_goalscorer: tKey('Anytime Goalscorer'),
+  both_teams_to_score: tKey('Both Teams to Score'),
+  cards_both_teams: tKey('Both Teams to Get a Card'),
+  cards_both_teams_red: tKey('Both Teams to Get a Red Card'),
+  cards_over_under: tKey('Total Cards'),
+  corners_3_way: tKey('Most Corners'),
+  corners_away_over_under: tKey('Away Team Corners'),
+  corners_bands: tKey('Corners Range'),
+  corners_home_over_under: tKey('Home Team Corners'),
+  corners_over_under: tKey('Total Corners'),
   correct_score: tKey('Correct Score'),
+  correct_set_score: tKey('Set Betting'),
+  deciding_set: tKey('Deciding Set'),
+  double_chance: tKey('Double Chance'),
+  draw_no_bet: tKey('Draw No Bet'),
+  first_goal: tKey('First Goal'),
+  first_set_winner: tKey('First Set Winner'),
+  game_winner: tKey('Game Winner'),
+  handicap: tKey('Handicap'),
+  last_goal: tKey('Last Goal'),
+  match_winner: tKey('Match Winner'),
+  next_goal: tKey('Next Goal'),
+  over_under: tKey('Over/Under'),
+  set_correct_score: tKey('Set Correct Score'),
+  set_handicap: tKey('Set Handicap'),
+  set_winner: tKey('Set Winner'),
+  teams_to_score: tKey('Teams to Score'),
+  total_odd_even: tKey('Even/Odd'),
 }
 
-/** Title for a family of markets. Unknown kinds fall back to the prettified slug. */
-export function translateMarketKind(t: Translate, kind: string) {
-  return has(MARKET_KIND_NAME, kind) ? t(MARKET_KIND_NAME[kind]) : kind.replaceAll('_', ' ')
+/** Title for a family of markets. Kinds newer than this build fall back to the prettified slug. */
+export function translateMarketKind(t: Translate, kind: MarketKind) {
+  return has(MARKET_KIND_NAME, kind)
+    ? t(MARKET_KIND_NAME[kind as KnownEnum<MarketKind>])
+    : kind.replaceAll('_', ' ')
 }
 
 /** "Over/Under 2.5" -> the translated market name followed by the untouched line. */

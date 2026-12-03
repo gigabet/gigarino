@@ -1,7 +1,7 @@
 'use client'
 
 import { atom, useAtomValue, useSetAtom } from 'jotai'
-import { keys, minBy, sortBy } from 'lodash'
+import { minBy, sortBy } from 'lodash'
 import { LockKeyhole } from 'lucide-react'
 import { Toggle } from 'radix-ui'
 import { useCallback } from 'react'
@@ -18,7 +18,6 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useHasOdd, useToggleOdd } from '@/context/betslip'
 import { useUpDown } from '@/context/hooks'
 import { useT } from '@/context/providers'
-import { tKey } from '@/i18n/tKey'
 import {
   fitOutcomeLabels,
   shortOutcomeKey,
@@ -26,17 +25,20 @@ import {
   translateSuspensionReason,
 } from '@/lib/api-names'
 import {
+  type ColumnKind,
   getAvailableMarkets,
   MARKET_LABEL,
   MAX_COLUMNS,
-  type MarketKind,
 } from '@/lib/sport-markets'
 import { cn, swap } from '@/lib/utils'
 import type {
   ListViewMarket$data,
   ListViewMarket$key,
 } from '@/relay/__generated__/ListViewMarket.graphql'
-import type { ListViewMarkets$key } from '@/relay/__generated__/ListViewMarkets.graphql'
+import type {
+  ListViewMarkets$key,
+  MarketKind,
+} from '@/relay/__generated__/ListViewMarkets.graphql'
 
 // Odds area: grows first (huge grow factor) up to a cap of 4 cells + gaps,
 // so everything beyond the cap flows to the name block.
@@ -64,7 +66,7 @@ const marketVisibility = [
 ]
 
 // column selection per scope (a sport key, or MIXED_SCOPE)
-const selectedMarketsByScope = atom<Record<string, MarketKind[]>>({})
+const selectedMarketsByScope = atom<Record<string, ColumnKind[]>>({})
 
 function useMarketColumns(scope?: string | null) {
   const available = getAvailableMarkets(scope)
@@ -80,7 +82,7 @@ function useMarketColumns(scope?: string | null) {
   }
 
   const choose = useCallback(
-    (index: number, value: MarketKind) =>
+    (index: number, value: ColumnKind) =>
       setAll(prev => {
         const current = prev[key] ?? selected
         const target = current.indexOf(value)
@@ -96,28 +98,15 @@ function useMarketColumns(scope?: string | null) {
   return { selected: selected.slice(0, MAX_COLUMNS), available, choose }
 }
 
-const availableMarkets = {
-  match_winner: tKey('Match Winner'),
-  over_under: tKey('Over/Under'),
-  both_teams_to_score: tKey('Both to Score'),
-  double_chance: tKey('Double Chance'),
-  handicap: tKey('Handicap'),
-  even_odd: tKey('Even/Odd'),
-  draw_no_bet: tKey('Draw No Bet'),
-}
-export const selectedMarketsState = atom(
-  keys(availableMarkets) as (keyof typeof availableMarkets)[]
-)
-
 type PickableMarket = {
-  kind: string
+  kind: MarketKind
   period: string
   line: unknown
   outcomes: ReadonlyArray<{ price: unknown }>
 }
 
 /** One market per column: full-time only, and the main line when there are several. */
-function pickMarket<T extends PickableMarket>(markets: ReadonlyArray<T>, kind: string): T | null {
+function pickMarket<T extends PickableMarket>(markets: ReadonlyArray<T>, kind: ColumnKind): T | null {
   const all = markets.filter(m => m.kind === kind)
   const fullTime = all.filter(m => m.period === 'FULL_TIME' || m.period === 'INCLUDING_OVERTIME')
   const pool = fullTime.length > 0 ? fullTime : all
@@ -190,7 +179,7 @@ export function ListViewMarketDropdowns(props: { sport?: string | null }) {
   return (
     <div className={cn(MARKETS_COL, 'text-foreground')}>
       {selected.map((market, i) => (
-        <Select key={market} value={market} onValueChange={(v: MarketKind) => choose(i, v)}>
+        <Select key={market} value={market} onValueChange={(v: ColumnKind) => choose(i, v)}>
           <SelectTrigger className={cn(MARKET_CELL, marketVisibility[i] ?? 'hidden')} size='sm'>
             <SelectValue>{t(MARKET_LABEL[market])}</SelectValue>
           </SelectTrigger>

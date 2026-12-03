@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import {
+  type ColumnKind,
   getAvailableMarkets,
   MARKET_LABEL,
-  type MarketKind,
   MIXED_SCOPE,
   splitMarketName,
 } from '@/lib/sport-markets'
 
 describe('getAvailableMarkets', () => {
-  const MIXED: MarketKind[] = ['match_winner', 'over_under', 'handicap', 'even_odd']
+  const MIXED: ColumnKind[] = ['match_winner', 'over_under', 'handicap', 'total_odd_even']
 
   it.each([[undefined], [null], [''], [MIXED_SCOPE], ['curling']])(
     'falls back to the markets every mainstream sport offers for scope %j',

@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<c4bb59859c642db82d5e4059ad1b9347>>
+ * @generated SignedSource<<efe789a3b73029c75d606704610abe51>>
  * @lightSyntaxTransform
  */
 
@@ -9,7 +9,7 @@
 
 import { ReaderFragment } from 'relay-runtime';
 export type BetItemStatus = "HALF_LOST" | "HALF_WON" | "LOST" | "PENDING" | "PUSH" | "VOID" | "WON" | "%future added value";
-export type CorrectionKind = "NOT_PLAYED" | "NO_RESULT" | "PALPABLE_ERROR" | "RESULT_CORRECTION" | "%future added value";
+export type CorrectionKind = "LATE_BET" | "NOT_PLAYED" | "NO_RESULT" | "PALPABLE_ERROR" | "RESULT_CORRECTION" | "%future added value";
 export type TicketStatus = "ACCEPTED" | "CASHED_OUT" | "CASHOUT_PENDING" | "LOST" | "PARTIALLY_CASHED_OUT" | "PENDING_ACCEPTANCE" | "REJECTED" | "VOID" | "WON" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type TicketCardDetails$data = {

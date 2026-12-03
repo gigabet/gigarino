@@ -9,6 +9,7 @@ import {
   translateOutcomeName,
   translateSportName,
 } from '@/lib/api-names'
+import type { MarketKind } from '@/relay/__generated__/MarketGroups.graphql'
 
 // stands in for t() in another language: tags whatever it is asked to translate
 const t = (key: string) => `<${key}>`
@@ -30,8 +31,8 @@ describe('translateMarketKind', () => {
     expect(translateMarketKind(t, 'correct_score')).toBe('<Correct Score>')
   })
 
-  it('prettifies unknown kinds', () => {
-    expect(translateMarketKind(t, 'first_goal_scorer')).toBe('first goal scorer')
+  it('prettifies kinds newer than this build', () => {
+    expect(translateMarketKind(t, 'first_goal_scorer' as MarketKind)).toBe('first goal scorer')
   })
 })
 

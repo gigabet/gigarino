@@ -1,16 +1,20 @@
 import { tKey } from '@/i18n/tKey'
+import type { MarketKind } from '@/relay/__generated__/MarketGroups.graphql'
+import type { KnownEnum } from '@/types'
 
+/** Short labels for the market kinds that can be a list column. */
 export const MARKET_LABEL = {
   match_winner: tKey('Match Winner'),
   over_under: tKey('Over/Under'),
   both_teams_to_score: tKey('Both to Score'),
   double_chance: tKey('Double Chance'),
   handicap: tKey('Handicap'),
-  even_odd: tKey('Even/Odd'),
+  total_odd_even: tKey('Even/Odd'),
   draw_no_bet: tKey('Draw No Bet'),
-} as const
+} as const satisfies Partial<Record<KnownEnum<MarketKind>, string>>
 
-export type MarketKind = keyof typeof MARKET_LABEL
+/** A `MarketKind` that can be shown as a list column. */
+export type ColumnKind = keyof typeof MARKET_LABEL
 
 /** Columns shown in a list row (matches marketVisibility in list-view-markets). */
 export const MAX_COLUMNS = 4
@@ -21,38 +25,38 @@ export const MIXED_SCOPE = 'mixed'
 // Order = default column order. Only list what the sport genuinely offers.
 
 // 3-way result, draw is possible, both teams can fail to score
-const FOOTBALL: MarketKind[] = [
+const FOOTBALL: ColumnKind[] = [
   'match_winner',
   'over_under',
   'both_teams_to_score',
   'double_chance',
   'draw_no_bet',
   'handicap',
-  'even_odd',
+  'total_odd_even',
 ]
 
 // No draw -> no double chance / DNB. Total games over/under, games handicap.
 // BTTS is meaningless.
-const TENNIS: MarketKind[] = ['match_winner', 'handicap', 'over_under', 'even_odd']
+const TENNIS: ColumnKind[] = ['match_winner', 'handicap', 'over_under', 'total_odd_even']
 
 // Moneyline (2-way, overtime included), point spread, total points.
-const BASKETBALL: MarketKind[] = ['match_winner', 'handicap', 'over_under', 'even_odd']
+const BASKETBALL: ColumnKind[] = ['match_winner', 'handicap', 'over_under', 'total_odd_even']
 
 // 60-min 3-way result keeps draw-based markets valid; BTTS is offered but rare.
-const ICE_HOCKEY: MarketKind[] = [
+const ICE_HOCKEY: ColumnKind[] = [
   'match_winner',
   'over_under',
   'handicap',
   'double_chance',
   'draw_no_bet',
   'both_teams_to_score',
-  'even_odd',
+  'total_odd_even',
 ]
 
 // Generic esports (CS, LoL, Dota...): winner, map handicap, total maps.
-const ESPORTS: MarketKind[] = ['match_winner', 'handicap', 'over_under']
+const ESPORTS: ColumnKind[] = ['match_winner', 'handicap', 'over_under']
 
-const BY_SPORT: Record<string, MarketKind[]> = {
+const BY_SPORT: Record<string, ColumnKind[]> = {
   football: FOOTBALL,
   esoccer: FOOTBALL,
   tennis: TENNIS,
@@ -65,11 +69,11 @@ const BY_SPORT: Record<string, MarketKind[]> = {
 }
 
 // Markets every mainstream sport offers, for lists that mix sports.
-const MIXED: MarketKind[] = FOOTBALL.filter(k =>
+const MIXED: ColumnKind[] = FOOTBALL.filter(k =>
   [TENNIS, BASKETBALL, ICE_HOCKEY].every(list => list.includes(k))
 )
 
-export function getAvailableMarkets(scope?: string | null): MarketKind[] {
+export function getAvailableMarkets(scope?: string | null): ColumnKind[] {
   if (!scope || scope === MIXED_SCOPE) return MIXED
   return BY_SPORT[scope] ?? MIXED
 }

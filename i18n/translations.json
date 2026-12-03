@@ -251,6 +251,10 @@
     "de": "Betrag",
     "tr": "Tutar"
   },
+  "Anytime Goalscorer": {
+    "de": "Torschütze jederzeit",
+    "tr": "Maç Boyunca Gol Atan"
+  },
   "Attacks": {
     "de": "Angriffe",
     "tr": "Ataklar"
@@ -270,6 +274,10 @@
   "Away": {
     "de": "Auswärts",
     "tr": "Deplasman"
+  },
+  "Away Team Corners": {
+    "de": "Ecken Auswärtsteam",
+    "tr": "Deplasman Takımı Kornerleri"
   },
   "Back to Login": {
     "de": "Zurück zur Anmeldung",
@@ -370,6 +378,14 @@
   "Boost used": {
     "de": "Boost verwendet",
     "tr": "Boost kullanıldı"
+  },
+  "Both Teams to Get a Card": {
+    "de": "Beide Teams erhalten eine Karte",
+    "tr": "İki Takım da Kart Görür"
+  },
+  "Both Teams to Get a Red Card": {
+    "de": "Beide Teams erhalten eine Rote Karte",
+    "tr": "İki Takım da Kırmızı Kart Görür"
   },
   "Both Teams to Score": {
     "de": "Beide Teams treffen",
@@ -571,6 +587,10 @@
     "de": "Ecken Spielende",
     "tr": "Maç sonu korner"
   },
+  "Corners Range": {
+    "de": "Ecken-Bereich",
+    "tr": "Korner Aralığı"
+  },
   "Correct Score": {
     "de": "Korrektes Ergebnis",
     "tr": "Doğru Skor"
@@ -654,6 +674,10 @@
   "Debit": {
     "de": "Belastung",
     "tr": "Borç"
+  },
+  "Deciding Set": {
+    "de": "Entscheidungssatz",
+    "tr": "Belirleyici Set"
   },
   "Deposit": {
     "de": "Einzahlung",
@@ -847,6 +871,14 @@
     "de": "Spiele nach Team, Liga oder Turnier finden.",
     "tr": "Maçları takım, lig veya turnuvaya göre bulun."
   },
+  "First Goal": {
+    "de": "Erstes Tor",
+    "tr": "İlk Gol"
+  },
+  "First Set Winner": {
+    "de": "Sieger 1. Satz",
+    "tr": "İlk Set Kazananı"
+  },
   "Football": {
     "de": "Fußball",
     "tr": "Futbol"
@@ -890,6 +922,10 @@
   "Game unavailable.": {
     "de": "Spiel nicht verfügbar.",
     "tr": "Oyun mevcut değil."
+  },
+  "Game Winner": {
+    "de": "Spielgewinner",
+    "tr": "Oyun Kazananı"
   },
   "Games": {
     "de": "Spiele",
@@ -946,6 +982,10 @@
   "Home": {
     "de": "Heim",
     "tr": "Ev Sahibi"
+  },
+  "Home Team Corners": {
+    "de": "Ecken Heimteam",
+    "tr": "Ev Sahibi Takım Kornerleri"
   },
   "HT": {
     "de": "HZ",
@@ -1018,6 +1058,10 @@
   "Last {n} meetings": {
     "de": "Letzte {n} Duelle",
     "tr": "Son {n} karşılaşma"
+  },
+  "Last Goal": {
+    "de": "Letztes Tor",
+    "tr": "Son Gol"
   },
   "League table": {
     "de": "Tabelle",
@@ -1155,6 +1199,10 @@
     "de": "Mobil optimiert",
     "tr": "Mobil Uyumlu"
   },
+  "Most Corners": {
+    "de": "Meiste Ecken",
+    "tr": "En Çok Korner"
+  },
   "My Tickets": {
     "de": "Tickets",
     "tr": "Kuponlar"
@@ -1174,6 +1222,10 @@
   "New Releases": {
     "de": "Neuheiten",
     "tr": "Yeni Çıkanlar"
+  },
+  "Next Goal": {
+    "de": "Nächstes Tor",
+    "tr": "Sıradaki Gol"
   },
   "No": {
     "de": "Nein",
@@ -1695,6 +1747,22 @@
     "de": "SEPA, Überweisung",
     "tr": "SEPA, Havale"
   },
+  "Set Betting": {
+    "de": "Satzwette",
+    "tr": "Set Bahsi"
+  },
+  "Set Correct Score": {
+    "de": "Korrektes Satzergebnis",
+    "tr": "Set Doğru Skor"
+  },
+  "Set Handicap": {
+    "de": "Satz-Handicap",
+    "tr": "Set Handikapı"
+  },
+  "Set Winner": {
+    "de": "Satzgewinner",
+    "tr": "Set Kazananı"
+  },
   "Settled": {
     "de": "Abgerechnet",
     "tr": "Sonuçlandı"
@@ -1843,6 +1911,10 @@
     "de": "Team",
     "tr": "Takım"
   },
+  "Teams to Score": {
+    "de": "Torschützen-Teams",
+    "tr": "Gol Atacak Takımlar"
+  },
   "Tennis": {
     "de": "Tennis",
     "tr": "Tenis"
@@ -1914,6 +1986,14 @@
   "Total": {
     "de": "Gesamt",
     "tr": "Toplam"
+  },
+  "Total Cards": {
+    "de": "Karten gesamt",
+    "tr": "Toplam Kart"
+  },
+  "Total Corners": {
+    "de": "Ecken gesamt",
+    "tr": "Toplam Korner"
   },
   "Total Deposited": {
     "de": "Gesamt eingezahlt",
@@ -2103,6 +2183,10 @@
     "de": "Ja",
     "tr": "Evet"
   },
+  "You must be logged in": {
+    "de": "Sie müssen angemeldet sein",
+    "tr": "Giriş yapmanız gerekiyor"
+  },
   "You must bet a total of {amount} before you can withdraw your bonus winnings.": {
     "de": "Sie müssen insgesamt {amount} setzen, bevor Sie Ihre Bonusgewinne abheben können.",
     "tr": "Bonus kazancınızı çekebilmek için toplam {amount} bahis yapmalısınız."
@@ -2114,9 +2198,5 @@
   "Your betslip is empty": {
     "de": "Ihr Wettschein ist leer",
     "tr": "Kuponunuz boş"
-  },
-  "You must be logged in": {
-    "de": "Sie müssen angemeldet sein",
-    "tr": "Giriş yapmanız gerekiyor"
   }
 }
