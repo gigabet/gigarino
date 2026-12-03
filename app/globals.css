@@ -404,6 +404,8 @@ layer(base);
   --shadow-lg: var(--elev-lg);
   --shadow-xl: var(--elev-xl);
   --shadow-2xl: var(--elev-2xl);
+
+  --radius-2xs: calc(var(--radius) - 8px);
 }
 
 /* Static design tokens */
@@ -545,7 +547,7 @@ layer(base);
   }
   @keyframes odds-flash-up {
     0% {
-      background-color: --alpha(var(--color-green-400) / 35%);
+      background-color: --alpha(var(--color-emerald-400) / 35%);
     }
     100% {
       background-color: transparent;
@@ -590,6 +592,27 @@ layer(base);
 
   @variant dark {
     @apply to-brand/70 bg-linear-135 from-(--glow-c) bg-clip-text text-transparent;
+  }
+}
+
+/* Text link. Dark: lime text, underline on hover. Light: lime can't be text, so ink on a lime
+   underline that deepens on hover (no fill: a lime block behind a word reads as a selection) */
+@utility link {
+  color: var(--brand);
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--primary);
+  transition: text-decoration-color 150ms;
+  &:hover {
+    text-decoration-color: var(--lime-deep);
+  }
+
+  @variant dark {
+    text-decoration-color: transparent;
+    &:hover {
+      text-decoration-color: currentColor;
+    }
   }
 }
 

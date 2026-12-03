@@ -6,7 +6,12 @@ import { atom, useAtomValue } from 'jotai'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { graphql, requestSubscription, useRelayEnvironment } from 'react-relay'
 import { BarLoader } from 'react-spinners'
-import { createOperationDescriptor, getRequest } from 'relay-runtime'
+import {
+  createOperationDescriptor,
+  getRequest,
+  type IEnvironment,
+  type OperationDescriptor,
+} from 'relay-runtime'
 import { Toaster } from '@/components/ui/sonner'
 import { betslipInputAtom, useActiveBoost } from '@/context/betslip'
 import type {
@@ -171,24 +176,28 @@ export function BetslipQuoteProvider({ children }: { children: React.ReactNode }
   // only an active boost (exactly the boosted selections) is sent, so the server quotes at its
   // price and reports `boostApplied`; the id is a primitive so the subscription isn't recreated
   const boostId = useActiveBoost()?.id
-  const [quote, setQuote] = useState<Quote>(null)
+  const [state, setState] = useState<{
+    environment: IEnvironment
+    operation: OperationDescriptor
+    quote: Quote
+  } | null>(null)
 
   useEffect(() => {
     if (betslipInput.items.length === 0) {
-      setQuote(null)
+      setState(null)
       return
     }
 
     const variables = { input: boostId ? { ...betslipInput, boostId } : betslipInput }
+    const operation = createOperationDescriptor(getRequest(betslipSubscription), variables)
     // subscription payloads aren't retained by Relay, so the next GC (e.g. a query disposed by
     // router.refresh() on locale switch) would delete the quote we still hold a ref to
-    const retained = environment.retain(
-      createOperationDescriptor(getRequest(betslipSubscription), variables)
-    )
+    const retained = environment.retain(operation)
     const { dispose } = requestSubscription<BetslipSubscription>(environment, {
       subscription: betslipSubscription,
       variables,
-      onNext: response => setQuote(response?.betslipUpdated ?? null),
+      onNext: response =>
+        setState({ environment, operation, quote: response?.betslipUpdated ?? null }),
       onError: (err: Error) => console.error('[betslip] subscription failed', err),
     })
 
@@ -197,6 +206,18 @@ export function BetslipQuoteProvider({ children }: { children: React.ReactNode }
       retained.dispose()
     }
   }, [environment, betslipInput, boostId])
+
+  // the quote on screen outlives its subscription when the input changes, until the new one's
+  // first payload replaces it (or forever, if that never comes). Its record is keyed by the old
+  // input, so keep it retained while we still hand out a ref to it
+  useEffect(() => {
+    if (!state) return
+    const retained = state.environment.retain(state.operation)
+    return () => retained.dispose()
+  }, [state])
+
+  // after an HMR-recreated environment, the held ref points into a store nobody reads anymore
+  const quote = state?.environment === environment ? state.quote : null
 
   return <BetslipQuoteContext.Provider value={quote}>{children}</BetslipQuoteContext.Provider>
 }

@@ -321,7 +321,7 @@ function RedCardMark(props: { count: number | undefined }) {
       aria-label={t('Red cards')}
       className='flex shrink-0 items-center gap-0.5 text-[0.65rem] font-bold'
     >
-      <span className='bg-danger h-3 w-2 rounded-md' />
+      <span className='bg-danger rounded-2xs h-3 w-2' />
       {props.count > 1 && props.count}
     </span>
   )

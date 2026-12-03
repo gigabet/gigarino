@@ -133,7 +133,7 @@ export default function HeroBanner() {
       <div className='relative mx-auto max-w-4xl px-4 text-center'>
         <div
           className={cx(
-            'bg-primary/10 border-brand/30 mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 transition-all duration-700',
+            'bg-primary/10 not-dark:bg-primary border-brand/30 not-dark:border-transparent mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 transition-all duration-700',
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
           )}
         >
@@ -185,7 +185,7 @@ export default function HeroBanner() {
           )}
         >
           <div className='text-secondary flex items-center gap-2'>
-            <div className='bg-primary/10 flex h-8 w-8 items-center justify-center rounded-full'>
+            <div className='bg-primary/10 not-dark:bg-primary flex h-8 w-8 items-center justify-center rounded-full'>
               <ShieldCheckIcon className='text-brand size-4' />
             </div>
             <span className='text-sm'>
@@ -193,7 +193,7 @@ export default function HeroBanner() {
             </span>
           </div>
           <div className='text-secondary flex items-center gap-2'>
-            <div className='bg-primary/10 flex h-8 w-8 items-center justify-center rounded-full'>
+            <div className='bg-primary/10 not-dark:bg-primary flex h-8 w-8 items-center justify-center rounded-full'>
               <ZapIcon className='text-brand size-4' />
             </div>
             <span className='text-sm'>{t('Fast Payouts')}</span>

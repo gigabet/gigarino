@@ -127,7 +127,7 @@ function MyTicketsContent() {
           href='/user/tickets'
           // the drawer would otherwise stay open on top of the new page
           onClick={() => setBetslipOpen(false)}
-          className='text-brand not-dark:decoration-primary not-dark:hover:bg-primary text-xs font-medium underline decoration-2 underline-offset-4 not-dark:rounded-sm hover:no-underline'
+          className='link text-xs font-medium'
         >
           {t('View all')}
         </Link>
@@ -174,7 +174,7 @@ function FakeTicketRow(props: { status: 'Open' | 'Won' | 'Lost'; combi?: boolean
     props.status === 'Open'
       ? { label: t('Open'), className: 'bg-info/10 text-info' }
       : props.status === 'Won'
-        ? { label: t('Won'), className: 'bg-primary/10 text-brand' }
+        ? { label: t('Won'), className: 'bg-primary/10 text-brand not-dark:bg-primary not-dark:text-primary-foreground' }
         : { label: t('Lost'), className: 'bg-danger/10 text-danger' }
 
   return (

@@ -399,7 +399,7 @@ export function TicketCardDetails(props: {
       )}
 
       {data.boost && (
-        <div className='border-brand/40 bg-primary/10 flex items-center justify-between rounded-lg border px-3 py-1 text-xs'>
+        <div className='border-brand/40 bg-primary/10 flex items-center justify-between rounded-lg border px-3 py-1 text-xs not-dark:border-transparent not-dark:bg-primary'>
           <span className='text-brand flex items-center gap-1.5 font-bold uppercase'>
             <ChevronsUpIcon className='size-3.5' />
             {t('Bet Boost')}

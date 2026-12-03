@@ -1,10 +1,8 @@
 'use client'
-import { cx } from 'class-variance-authority'
 import { ChevronRightIcon, HistoryIcon } from 'lucide-react'
 import { motion } from 'motion/react'
 import Link from 'next/link'
 import TransactionsTable from '@/app/user/transactions-table'
-import { buttonVariants } from '@/components/ui/button'
 import { useT } from '@/context/providers'
 
 export default function TransactionsPreview(props: { id: string }) {
@@ -24,10 +22,7 @@ export default function TransactionsPreview(props: { id: string }) {
         </h3>
         <Link
           href='/user/transactions'
-          className={cx(
-            buttonVariants({ variant: 'ghost' }),
-            'text-brand hover:bg-primary/10 hover:text-brand/80 px-0! md:px-3!'
-          )}
+          className='link inline-flex items-center gap-1 text-sm font-medium'
         >
           {t('View All')}
           <ChevronRightIcon className='size-4' />

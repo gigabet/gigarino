@@ -571,6 +571,14 @@
     "de": "Cookie-Hinweis",
     "tr": "Çerez Bildirimi"
   },
+  "Copied!": {
+    "de": "Kopiert!",
+    "tr": "Kopyalandı!"
+  },
+  "Copy reference": {
+    "de": "Referenz kopieren",
+    "tr": "Referansı kopyala"
+  },
   "Corner": {
     "de": "Ecke",
     "tr": "Korner"
@@ -2226,13 +2234,5 @@
   "Your betslip is empty": {
     "de": "Ihr Wettschein ist leer",
     "tr": "Kuponunuz boş"
-  },
-  "Copied!": {
-    "de": "Kopiert!",
-    "tr": "Kopyalandı!"
-  },
-  "Copy reference": {
-    "de": "Referenz kopieren",
-    "tr": "Referansı kopyala"
   }
 }

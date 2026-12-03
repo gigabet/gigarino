@@ -308,7 +308,7 @@ function BetBoostCard(props: { bet: BetBoostCard$key; id: string }) {
           className={cn(
             'group/cta ml-auto flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold uppercase transition-all',
             allAdded
-              ? 'bg-primary/15 text-brand cursor-default'
+              ? 'bg-primary/15 text-brand cursor-default not-dark:bg-primary not-dark:text-primary-foreground'
               : 'bg-primary hover:shadow-glow text-primary-foreground'
           )}
         >

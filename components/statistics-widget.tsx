@@ -323,19 +323,20 @@ type Side = 'home' | 'away'
 
 const TEAM = {
   home: {
-    // light: brand text is ink, so the home side's fills are the lime itself
-    dot: 'bg-brand not-dark:bg-primary',
+    // light: brand text is ink, so the home side's fills are the lime itself. The dot gets an
+    // ink hairline: bare lime-300 vanishes on white and on the grey active tab
+    dot: 'bg-brand not-dark:bg-primary not-dark:ring-1 not-dark:ring-foreground/30',
     text: 'text-brand',
     bar: 'bg-brand not-dark:bg-primary',
-    barDim: 'bg-primary/30',
+    barDim: 'bg-primary/30 not-dark:bg-primary/40',
     pill: 'bg-primary/10 text-brand not-dark:bg-primary not-dark:text-primary-foreground',
     // Row highlight, on the cells (*:): Chrome doesn't paint a row background behind the
     // position:relative # cell. hover:bg-transparent replaces TableRow's hover:bg-muted, which
-    // would muddy it. Light: lime needs ~3x violet's alpha to read as strongly on white.
-    tint: '*:bg-primary/10 not-dark:*:bg-primary/30 hover:bg-transparent',
-    // name + dot on the tinted row: lime vanishes into the lime tint in light, so a deeper lime
-    rowText: 'text-brand not-dark:text-lime-deep',
-    rowDot: 'bg-brand not-dark:bg-lime-deep',
+    // would muddy it. Light: a solid lime row, any alpha of lime is invisible on white.
+    tint: '*:bg-primary/10 not-dark:*:bg-primary hover:bg-transparent',
+    // name + dot on the tinted row: ink on the solid lime in light
+    rowText: 'text-brand not-dark:text-primary-foreground',
+    rowDot: 'bg-brand not-dark:bg-primary-foreground',
   },
   away: {
     dot: 'bg-purple-accent',
@@ -858,11 +859,11 @@ function IncidentIcon(props: {
 }) {
   switch (props.type) {
     case 'RED_CARD':
-      return <span className='bg-danger h-3.5 w-2.5 shrink-0 rounded-[2px]' />
+      return <span className='bg-danger rounded-2xs h-3.5 w-2.5 shrink-0' />
     case 'YELLOW_CARD':
       // light: --warning is a readable amber (brown as a fill); a card is the referee's yellow
       return (
-        <span className='bg-warning not-dark:bg-card-yellow h-3.5 w-2.5 shrink-0 rounded-[2px] not-dark:shadow-[inset_0_0_0_1px_oklch(0%_0_0/0.08)]' />
+        <span className='bg-warning not-dark:bg-card-yellow rounded-2xs h-3.5 w-2.5 shrink-0 not-dark:shadow-[inset_0_0_0_1px_oklch(0%_0_0/0.08)]' />
       )
     case 'CORNER':
       return <FlagTriangleRightIcon className='text-secondary size-4 shrink-0' />

@@ -21,7 +21,7 @@ const buttonVariants = cva(
         // ghost: 'hover:bg-current/15',
         ghost:
           'hover:text-foreground hover:icon-glow-strong hover:glow-current not-dark:hover:bg-foreground/5',
-        link: 'text-brand underline-offset-4 hover:underline',
+        link: 'link',
       },
       size: {
         default: 'h-9 px-4 py-2 has-[>svg]:px-3',

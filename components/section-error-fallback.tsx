@@ -22,7 +22,7 @@ export function SectionErrorFallback({ error, resetErrorBoundary }: FallbackProp
       <button
         type='button'
         onClick={resetErrorBoundary}
-        className='hover:bg-primary/10 hover:border-brand/30 hover:text-brand group border-line-2 bg-glass text-foreground inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium uppercase transition-all'
+        className='hover:bg-primary/10 not-dark:hover:bg-primary hover:border-brand/30 hover:text-brand group border-line-2 bg-glass text-foreground inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium uppercase transition-all'
       >
         <RotateCwIcon className='size-3.5' />
         {t('Retry')}
