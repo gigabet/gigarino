@@ -334,11 +334,11 @@ const TEAM = {
     pill: 'bg-primary/10 text-brand not-dark:bg-primary not-dark:text-primary-foreground',
     // Row highlight, on the cells (*:): Chrome doesn't paint a row background behind the
     // position:relative # cell. hover:bg-transparent replaces TableRow's hover:bg-muted, which
-    // would muddy it. Light: a solid lime row, any alpha of lime is invisible on white.
-    tint: '*:bg-primary/10 not-dark:*:bg-primary hover:bg-transparent',
-    // name + dot on the tinted row: ink on the solid lime in light
-    rowText: 'text-brand not-dark:text-primary-foreground',
-    rowDot: 'bg-brand not-dark:bg-primary-foreground',
+    // would muddy it. Light: lime needs ~3x violet's alpha to read as strongly on white.
+    tint: '*:bg-primary/10 not-dark:*:bg-primary/30 hover:bg-transparent',
+    // name + dot on the tinted row: lime vanishes into the lime tint in light, so a deeper lime
+    rowText: 'text-brand not-dark:text-lime-deep',
+    rowDot: 'bg-brand not-dark:bg-lime-deep',
   },
   away: {
     dot: 'bg-purple-accent',
@@ -1225,7 +1225,10 @@ function TableGroup(props: {
             const side = rowSide({ id: row.teamId, name: row.teamName }, props.home, props.away)
 
             return (
-              <TableRow key={row.teamId ?? row.teamName} className={cn('border-line', side && TEAM[side].tint)}>
+              <TableRow
+                key={row.teamId ?? row.teamName}
+                className={cn('border-line', side && TEAM[side].tint)}
+              >
                 <TableCell className={cn(cell, 'relative')}>
                   {/* the bar is out of flow so the number stays centred under the "#" header */}
                   {row.zone && (
