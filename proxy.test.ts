@@ -113,6 +113,38 @@ describe('proxy: /user protection', () => {
   })
 })
 
+describe('proxy: duplicate token cookies', () => {
+  const tokenSet = (res: Response) =>
+    (res as import('next/server').NextResponse).cookies.get('token')
+
+  it('expires the host-only token when two are sent', async () => {
+    vi.stubEnv('COOKIE_DOMAIN', '.site.test')
+    tokenCookie = 'new'
+    const res = await proxy(req('/', { cookie: 'token=old; token=new; locale=en' }))
+    const cookie = tokenSet(res)
+    expect(cookie?.maxAge).toBe(0)
+    expect(cookie?.domain).toBeUndefined()
+  })
+
+  it('also expires it on the login redirect', async () => {
+    vi.stubEnv('COOKIE_DOMAIN', '.site.test')
+    const res = await proxy(req('/user/tickets', { cookie: 'token=old; token=new' }))
+    expect(res.status).toBe(307)
+    expect(tokenSet(res)?.maxAge).toBe(0)
+  })
+
+  it('leaves a single token alone', async () => {
+    vi.stubEnv('COOKIE_DOMAIN', '.site.test')
+    tokenCookie = 'jwt'
+    expect(tokenSet(await proxy(req('/', { cookie: 'token=jwt; locale=en' })))).toBeUndefined()
+  })
+
+  it('does nothing without COOKIE_DOMAIN (local dev)', async () => {
+    const res = await proxy(req('/', { cookie: 'token=a; token=b; locale=en' }))
+    expect(tokenSet(res)).toBeUndefined()
+  })
+})
+
 describe('proxy: locale cookie', () => {
   it.each([
     ['de-DE,de;q=0.9,en;q=0.8', 'de'],

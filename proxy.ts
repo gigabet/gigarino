@@ -20,6 +20,29 @@ function isAdminAuthorized(req: NextRequest) {
   return safeEqual(password, expected)
 }
 
+/**
+ * Logins before COOKIE_DOMAIN existed set a host-only `token` that logout (which deletes the
+ * domain cookie) can't reach. Browsers then send both: Next reads the last, the sports API the
+ * first, so they authenticate as different sessions. Expire the host-only one; the domain cookie
+ * stays. Drop once those 30-day cookies are gone (after 2026-12-10).
+ */
+function expireHostOnlyToken(req: NextRequest, res: NextResponse) {
+  if (!process.env.COOKIE_DOMAIN) return res // locally the real cookie IS host-only
+  const cookieHeader = req.headers.get('cookie') ?? ''
+  const tokens = cookieHeader.split(/; */).filter(c => c.startsWith('token='))
+  if (tokens.length < 2) return res
+
+  // no `domain`: matches only the host-only cookie
+  res.cookies.set('token', '', {
+    path: '/',
+    maxAge: 0,
+    httpOnly: true,
+    secure: true,
+    sameSite: 'lax',
+  })
+  return res
+}
+
 export default async function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname
 
@@ -42,12 +65,13 @@ export default async function proxy(req: NextRequest) {
       cookieNames: req.cookies.getAll().map(c => c.name),
       userAgent: req.headers.get('user-agent'),
     })
-    return NextResponse.redirect(
-      new URL(`/login?error=login-required&from=${path}`, req.nextUrl)
+    return expireHostOnlyToken(
+      req,
+      NextResponse.redirect(new URL(`/login?error=login-required&from=${path}`, req.nextUrl))
     )
   }
 
-  const res = NextResponse.next()
+  const res = expireHostOnlyToken(req, NextResponse.next())
   if (!req.cookies.get('locale')) {
     const lang = req.headers.get('accept-language')?.split(',')[0].split('-')[0] ?? 'en'
     const locale = ['en', 'de', 'tr'].includes(lang) ? lang : 'en'
