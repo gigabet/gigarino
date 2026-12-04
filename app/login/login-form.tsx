@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { useT } from '@/context/providers'
+import { useT, useUser } from '@/context/providers'
 import { tKeysObj } from '@/i18n/tKey'
 
 // `?error=` codes sent by proxy.ts and the /user pages. Unknown codes are not shown, so a crafted
@@ -21,7 +21,7 @@ const REDIRECT_ERROR_LABELS: Record<string, string | undefined> = tKeysObj({
   'login-required': 'You must be logged in',
 })
 
-export default function LoginForm(props: { from?: string }) {
+export default function LoginForm(props: { from?: string; loggedOut?: boolean }) {
   const [formData, action, isPending] = useActionState(login, {
     identifier: '',
     password: '',
@@ -49,6 +49,12 @@ export default function LoginForm(props: { from?: string }) {
       router.replace('/login')
     }
   }, [router.replace, searchParams.get])
+
+  // the server sees no session: drop the client's stale user so the navbar matches
+  const { clearUser } = useUser()
+  useEffect(() => {
+    if (props.loggedOut) clearUser()
+  }, [props.loggedOut, clearUser])
 
   const t = useT()
   const redirectErrorLabel = REDIRECT_ERROR_LABELS[searchParams.get('error') ?? '']

@@ -37,7 +37,11 @@ export default async function proxy(req: NextRequest) {
   const token = (await cookies()).get('token')?.value
 
   if (isProtectedRoute && !token) {
-    console.log('Redirecting to login from proxy for path:', path)
+    // TEMP diagnostics (iOS logout bug): which cookies arrived, names only
+    console.log('Redirecting to login from proxy for path:', path, {
+      cookieNames: req.cookies.getAll().map(c => c.name),
+      userAgent: req.headers.get('user-agent'),
+    })
     return NextResponse.redirect(
       new URL(`/login?error=login-required&from=${path}`, req.nextUrl)
     )

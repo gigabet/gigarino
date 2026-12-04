@@ -125,6 +125,8 @@ function MyTicketsContent() {
       <div className='-mb-3 flex justify-end'>
         <Link
           href='/user/tickets'
+          // a prefetch can cache the auth redirect to /login (seen on iOS Safari)
+          prefetch={false}
           // the drawer would otherwise stay open on top of the new page
           onClick={() => setBetslipOpen(false)}
           className='link text-xs font-medium'

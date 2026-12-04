@@ -1,7 +1,7 @@
 'use server'
 
 import { isArray } from 'lodash'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import type { ApiResponse, ErrorResponse, User, Wallet } from '@/types'
 
 export async function getToken() {
@@ -28,6 +28,16 @@ export async function getUser() {
       const { message } = (await res.json().catch(() => ({}))) as Partial<ErrorResponse>
       const text = isArray(message) ? message[0] : message
       if (text && /^account is /i.test(text)) console.warn('[auth] session rejected:', text)
+      // TEMP diagnostics (iOS logout bug): Next reads the LAST `token` cookie, the sports guard the
+      // FIRST, so duplicates make them disagree. Logs counts only, never token values.
+      const h = await headers()
+      const tokenCookies = (h.get('cookie') ?? '').split(/; */).filter(c => c.startsWith('token='))
+      console.warn('[auth] token rejected', {
+        status: res.status,
+        message: text,
+        tokenCookies: tokenCookies.length,
+        userAgent: h.get('user-agent'),
+      })
       return null
     }
 
