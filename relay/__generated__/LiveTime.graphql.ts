@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<1be3dd31b563dbe7af10f22afb50dc76>>
+ * @generated SignedSource<<00014ee74d74fbce875037a7e35c77b6>>
  * @lightSyntaxTransform
  */
 
@@ -10,7 +10,7 @@
 import { ReaderFragment } from 'relay-runtime';
 export type ClockDirection = "DOWN" | "UP" | "%future added value";
 export type EventStatus = "ABANDONED" | "CANCELLED" | "ENDED" | "LIVE" | "POSTPONED" | "SCHEDULED" | "%future added value";
-export type MatchPeriod = "BREAK" | "EXTRA_TIME" | "FIFTH_SET" | "FIRST_HALF" | "FIRST_PERIOD" | "FIRST_SET" | "FOURTH_PERIOD" | "FOURTH_SET" | "HALF_TIME" | "OVERTIME" | "PENALTIES" | "SECOND_HALF" | "SECOND_PERIOD" | "SECOND_SET" | "THIRD_PERIOD" | "THIRD_SET" | "%future added value";
+export type MatchPeriod = "BREAK" | "EXTRA_TIME" | "FIFTH_SET" | "FIRST_HALF" | "FIRST_PERIOD" | "FIRST_SET" | "FOURTH_PERIOD" | "FOURTH_SET" | "HALF_TIME" | "OVERTIME" | "PENALTIES" | "SECOND_HALF" | "SECOND_PERIOD" | "SECOND_SET" | "SEVENTH_SET" | "SIXTH_SET" | "THIRD_PERIOD" | "THIRD_SET" | "%future added value";
 export type TradingStatus = "CLOSED" | "OPEN" | "SUSPENDED" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type LiveTime$data = {

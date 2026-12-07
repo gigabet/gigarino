@@ -5,7 +5,13 @@ import type { KnownEnum } from '@/types'
 /** Short labels for the market kinds that can be a list column. */
 export const MARKET_LABEL = {
   match_winner: tKey('Match Winner'),
+  rest_of_game: tKey('Rest of Game'),
   over_under: tKey('Over/Under'),
+  next_goal: tKey('Next Goal'),
+  first_goal: tKey('First Goal'),
+  last_goal: tKey('Last Goal'),
+  set_winner: tKey('Set Winner'),
+  set_handicap: tKey('Set Handicap'),
   both_teams_to_score: tKey('Both to Score'),
   double_chance: tKey('Double Chance'),
   handicap: tKey('Handicap'),
@@ -27,6 +33,9 @@ export const MIXED_SCOPE = 'mixed'
 // 3-way result, draw is possible, both teams can fail to score
 const FOOTBALL: ColumnKind[] = [
   'match_winner',
+  'rest_of_game',
+  'first_goal',
+  'next_goal',
   'over_under',
   'both_teams_to_score',
   'double_chance',
@@ -37,7 +46,7 @@ const FOOTBALL: ColumnKind[] = [
 
 // No draw -> no double chance / DNB. Total games over/under, games handicap.
 // BTTS is meaningless.
-const TENNIS: ColumnKind[] = ['match_winner', 'handicap', 'over_under', 'total_odd_even']
+const TENNIS: ColumnKind[] = ['match_winner', 'set_handicap', 'over_under', 'set_winner']
 
 // Moneyline (2-way, overtime included), point spread, total points.
 const BASKETBALL: ColumnKind[] = ['match_winner', 'handicap', 'over_under', 'total_odd_even']

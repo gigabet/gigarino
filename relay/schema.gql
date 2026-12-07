@@ -423,6 +423,11 @@ type Event implements Node {
   redCards: RedCards
 
   """
+  The final result once the match is over (see the `results` query); null before, and for matches older than the results window.
+  """
+  result: EventResult
+
+  """
   Who is serving (tennis). Null when not live or for other sports.
   """
   serving: Side
@@ -483,6 +488,51 @@ type EventEdge {
   """
   cursor: String!
   node: Event!
+}
+
+"""
+A finished (or called-off) match as the results page shows it. Display only: bets settle from their own sources.
+"""
+type EventResult {
+  awayScore: Int
+
+  """
+  The data provider has confirmed it. False for bet365's full time seen live, which shows first; it can still change.
+  """
+  confirmed: Boolean!
+
+  """
+  Football; null without stats coverage.
+  """
+  corners: TeamCount
+
+  """
+  Final score bets settle on: football after 90 minutes, sets won in tennis, volleyball and table tennis. Null when not played.
+  """
+  homeScore: Int
+
+  """
+  Each period's own score in order: football halves, basketball quarters (5 = overtime), hockey periods, tennis / volleyball sets, table tennis games. Empty when unknown.
+  """
+  periodScores: [PeriodScore!]!
+  redCards: TeamCount
+
+  """
+  The source's full score text, e.g. "2-1" or "6-4,3-6,7-6". Differs from homeScore-awayScore when a football match went to extra time.
+  """
+  scoreText: String
+
+  """
+  Football; empty when not known.
+  """
+  scorers: [ResultScorer!]!
+
+  """
+  ENDED, ABANDONED, CANCELLED or POSTPONED.
+  """
+  status: EventStatus!
+  updatedAt: DateTimeISO!
+  yellowCards: TeamCount
 }
 
 """
@@ -709,6 +759,7 @@ enum MarketKind {
   match_winner
   next_goal
   over_under
+  rest_of_game
   set_correct_score
   set_handicap
   set_winner
@@ -720,15 +771,19 @@ enum MarketKind {
 Match segment a market applies to. FULL_TIME = regulation time; INCLUDING_OVERTIME covers extra time / penalties.
 """
 enum MarketPeriod {
+  FIFTH_SET
   FIRST_HALF
   FIRST_PERIOD
   FIRST_SET
   FOURTH_PERIOD
+  FOURTH_SET
   FULL_TIME
   INCLUDING_OVERTIME
   SECOND_HALF
   SECOND_PERIOD
   SECOND_SET
+  SEVENTH_SET
+  SIXTH_SET
   THIRD_PERIOD
   THIRD_SET
 }
@@ -877,6 +932,8 @@ enum MatchPeriod {
   SECOND_HALF
   SECOND_PERIOD
   SECOND_SET
+  SEVENTH_SET
+  SIXTH_SET
   THIRD_PERIOD
   THIRD_SET
 }
@@ -1231,6 +1288,48 @@ type Query {
   node(id: ID!): Node
 
   """
+  Finished matches, newest kick-off first, each with `result`. Kept 7 days; the default range is the last 24 hours. Includes abandoned, cancelled and postponed matches (see `result.status`). `totalCount` is the exact count for the filter; `truncated` is always false.
+  """
+  results(
+    after: String
+
+    """
+    Category (country) `key`, e.g. `england`.
+    """
+    category: String
+
+    """
+    Page size (default 20, max 100).
+    """
+    first: Int
+
+    """
+    Matches that kicked off at or after this instant. Default: 24 hours ago. Clamped to the results window (7 days).
+    """
+    from: DateTimeISO
+
+    """
+    Free-text search over competitor and tournament names.
+    """
+    search: String
+
+    """
+    Sport `key`, e.g. `football`.
+    """
+    sport: String
+
+    """
+    Matches that kicked off before this instant. Default: now. For one day in the player's time zone pass that day's local midnight to the next.
+    """
+    to: DateTimeISO
+
+    """
+    Tournament `key`s.
+    """
+    tournaments: [String!]
+  ): EventConnection!
+
+  """
   The server's clock now. Correct the device clock with offset = serverTime + roundTrip / 2 - Date.now() (take the fastest of a few calls; refresh on wake).
   """
   serverTime: DateTimeISO!
@@ -1272,6 +1371,17 @@ Red cards shown to each side so far.
 type RedCards {
   away: Int!
   home: Int!
+}
+
+"""
+A goalscorer in regulation time; own goals left out.
+"""
+type ResultScorer {
+  """
+  As the official timeline writes it, often the surname.
+  """
+  name: String!
+  side: Side!
 }
 
 """
@@ -1414,6 +1524,14 @@ enum SuspensionReason {
   No valid price: it would pay out no more than the stake (<= 1.00).
   """
   NO_PRICE
+}
+
+"""
+A count per side, e.g. corners.
+"""
+type TeamCount {
+  away: Int!
+  home: Int!
 }
 
 """
