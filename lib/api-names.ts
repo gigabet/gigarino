@@ -73,6 +73,7 @@ const MARKET_KIND_NAME: Record<KnownEnum<MarketKind>, string> = {
   match_winner: tKey('Match Winner'),
   next_goal: tKey('Next Goal'),
   over_under: tKey('Over/Under'),
+  rest_of_game: tKey('Rest of the Game'),
   set_correct_score: tKey('Set Correct Score'),
   set_handicap: tKey('Set Handicap'),
   set_winner: tKey('Set Winner'),

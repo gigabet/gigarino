@@ -5,7 +5,7 @@ import type { KnownEnum } from '@/types'
 /** Short labels for the market kinds that can be a list column. */
 export const MARKET_LABEL = {
   match_winner: tKey('Match Winner'),
-  rest_of_game: tKey('Rest of Game'),
+  rest_of_game: tKey('Rest of the Game'),
   over_under: tKey('Over/Under'),
   next_goal: tKey('Next Goal'),
   first_goal: tKey('First Goal'),
