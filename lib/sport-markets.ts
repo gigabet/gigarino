@@ -34,7 +34,6 @@ export const MIXED_SCOPE = 'mixed'
 const FOOTBALL: ColumnKind[] = [
   'match_winner',
   'rest_of_game',
-  'first_goal',
   'next_goal',
   'over_under',
   'both_teams_to_score',
