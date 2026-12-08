@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronLeftIcon, ChevronRightIcon, SearchIcon } from 'lucide-react'
+import { ChevronLeftIcon, ChevronRightIcon, HistoryIcon, SearchIcon } from 'lucide-react'
 import Link from 'next/link'
 import { Accordion, Popover } from 'radix-ui'
 import { Suspense, useEffect, useRef, useState } from 'react'
@@ -88,6 +88,13 @@ export default function Sidebar(props: { queryRef: PreloadedQuery<PrematchLayout
             <SportIcon sport='highlights' colored className='size-4' />
             {t('Highlights')}
           </Link>
+          <Link
+            href='/results'
+            className='bg-surface-2 sport-texture hover:bg-foreground/5 flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-xs whitespace-nowrap transition-colors'
+          >
+            <HistoryIcon className='text-brand size-4' />
+            {t('Results')}
+          </Link>
           {filteredSports.map(sport => (
             <SportSubmenu
               key={sport.key}
@@ -130,6 +137,14 @@ export default function Sidebar(props: { queryRef: PreloadedQuery<PrematchLayout
             className='text-secondary hover:bg-surface-2 hover:text-foreground flex size-9 items-center justify-center rounded-full transition-colors'
           >
             <SportIcon sport='highlights' colored className='size-5' />
+          </Link>
+          <Link
+            href='/results'
+            aria-label={t('Results')}
+            title={t('Results')}
+            className='text-secondary hover:bg-surface-2 hover:text-foreground flex size-9 items-center justify-center rounded-full transition-colors'
+          >
+            <HistoryIcon className='text-brand size-5' />
           </Link>
           {filteredSports.map(sport => (
             <SportSubmenu
@@ -273,6 +288,16 @@ function FullSidebarContent(props: {
   return (
     <div className='flex w-full flex-col gap-4'>
       <SidebarSearch />
+      <Link
+        href='/results'
+        className='bg-surface sport-texture dark:hover:bg-foreground/4 not-dark:hover:ring-line-2 flex items-center gap-2 rounded-xl px-4 py-3 text-sm transition-colors not-dark:hover:ring-1 not-dark:hover:ring-inset'
+      >
+        <span className='bg-primary/10 text-brand flex size-6 items-center justify-center rounded-full'>
+          <HistoryIcon className='size-3.5' />
+        </span>
+        <span className='mr-auto'>{t('Results')}</span>
+        <ChevronRightIcon className='text-secondary size-4' />
+      </Link>
 
       <Separator className='bg-foreground/7' />
       <SectionLabel>{t('Top tournaments')}</SectionLabel>

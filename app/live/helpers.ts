@@ -72,6 +72,10 @@ export function getPeriod(period: MatchPeriod | null | undefined) {
       return tKeysObj({ long: '2. Set', short: '2S' })
     case 'THIRD_SET':
       return tKeysObj({ long: '3. Set', short: '3S' })
+    case 'SIXTH_SET':
+      return tKeysObj({ long: '6. Set', short: '6S' })
+    case 'SEVENTH_SET':
+      return tKeysObj({ long: '7. Set', short: '7S' })
     default:
       return { long: 'Live', short: 'Live' }
   }
@@ -86,7 +90,15 @@ const QUARTERS: MatchPeriod[] = [
   'OVERTIME',
 ]
 const THIRDS: MatchPeriod[] = ['FIRST_PERIOD', 'SECOND_PERIOD', 'THIRD_PERIOD', 'OVERTIME']
-const SETS: MatchPeriod[] = ['FIRST_SET', 'SECOND_SET', 'THIRD_SET', 'FOURTH_SET', 'FIFTH_SET']
+const SETS: MatchPeriod[] = [
+  'FIRST_SET',
+  'SECOND_SET',
+  'THIRD_SET',
+  'FOURTH_SET',
+  'FIFTH_SET',
+  'SIXTH_SET',
+  'SEVENTH_SET',
+]
 
 // what the n-th entry of Event.periodScores means, per sport
 const PERIODS_BY_SPORT: Record<string, MatchPeriod[]> = {

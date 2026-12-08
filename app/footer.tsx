@@ -36,6 +36,7 @@ const footerLinks = {
   SPORTS: [
     [tKey('Sportsbook')],
     [tKey('Live Betting')],
+    [tKey('Results'), '/results'],
     [tKey('Virtual Sports')],
     [tKey('Football')],
     [tKey('Tennis')],

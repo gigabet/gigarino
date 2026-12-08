@@ -3,6 +3,10 @@
     "de": "{amount} jeweils",
     "tr": "Her biri {amount}"
   },
+  "{count} matches": {
+    "de": "{count} Spiele",
+    "tr": "{count} maç"
+  },
   "{k} out of {n} ({b} bets)": {
     "de": "{k} von {n} ({b} Wetten)",
     "tr": "{k} / {n} ({b} bahis)"
@@ -131,6 +135,10 @@
     "de": "2S",
     "tr": "2S"
   },
+  "3-Way Handicap": {
+    "de": "3-Weg-Handicap",
+    "tr": "3 Yollu Handikap"
+  },
   "3. Period": {
     "de": "3. Periode",
     "tr": "3. Periyot"
@@ -170,6 +178,22 @@
   "5S": {
     "de": "5S",
     "tr": "5S"
+  },
+  "6. Set": {
+    "de": "6. Satz",
+    "tr": "6. Set"
+  },
+  "6S": {
+    "de": "6S",
+    "tr": "6S"
+  },
+  "7. Set": {
+    "de": "7. Satz",
+    "tr": "7. Set"
+  },
+  "7S": {
+    "de": "7S",
+    "tr": "7S"
   },
   "Abandoned": {
     "de": "Abgebrochen",
@@ -235,6 +259,10 @@
     "de": "Alle Spiele",
     "tr": "Tüm Oyunlar"
   },
+  "All sports": {
+    "de": "Alle Sportarten",
+    "tr": "Tüm sporlar"
+  },
   "All Transactions": {
     "de": "Alle Transaktionen",
     "tr": "Tüm İşlemler"
@@ -278,6 +306,10 @@
   "Away Team Corners": {
     "de": "Ecken Auswärtsteam",
     "tr": "Deplasman Takımı Kornerleri"
+  },
+  "Away Team Total": {
+    "de": "Auswärtsteam Gesamt",
+    "tr": "Deplasman Takımı Toplamı"
   },
   "Back to Login": {
     "de": "Zurück zur Anmeldung",
@@ -683,6 +715,10 @@
     "de": "Datum",
     "tr": "Tarih"
   },
+  "Day": {
+    "de": "Tag",
+    "tr": "Gün"
+  },
   "Debit": {
     "de": "Belastung",
     "tr": "Borç"
@@ -726,6 +762,10 @@
   "Double Chance": {
     "de": "Doppelte Chance",
     "tr": "Çifte Şans"
+  },
+  "Double Chance & Goals Range": {
+    "de": "Doppelte Chance & Tore-Bereich",
+    "tr": "Çifte Şans & Gol Aralığı"
   },
   "double your deposit": {
     "de": "verdoppeln Sie Ihre Einzahlung",
@@ -919,6 +959,10 @@
     "de": "Alle Spielquoten",
     "tr": "Tüm maç oranları"
   },
+  "Full score": {
+    "de": "Endstand",
+    "tr": "Tam skor"
+  },
   "Fulltime Result": {
     "de": "Endergebnis",
     "tr": "Maç sonucu"
@@ -959,6 +1003,10 @@
     "de": "Tore",
     "tr": "Goller"
   },
+  "Goals Range": {
+    "de": "Tore-Bereich",
+    "tr": "Gol Aralığı"
+  },
   "Good luck — track it under My Tickets.": {
     "de": "Viel Glück – verfolgen Sie sie unter Tickets.",
     "tr": "İyi şanslar — Biletlerim'den takip edin."
@@ -995,6 +1043,10 @@
     "de": "High Energy Gaming",
     "tr": "High Energy Gaming"
   },
+  "Highest Scoring Period": {
+    "de": "Torreichster Spielabschnitt",
+    "tr": "En Çok Gol Olan Periyot"
+  },
   "Highlights": {
     "de": "Highlights",
     "tr": "Öne Çıkanlar"
@@ -1006,6 +1058,10 @@
   "Home Team Corners": {
     "de": "Ecken Heimteam",
     "tr": "Ev Sahibi Takım Kornerleri"
+  },
+  "Home Team Total": {
+    "de": "Heimteam Gesamt",
+    "tr": "Ev Sahibi Takım Toplamı"
   },
   "HT": {
     "de": "HZ",
@@ -1267,6 +1323,10 @@
     "de": "Derzeit keine Live-Events.",
     "tr": "Şu anda canlı etkinlik yok."
   },
+  "No finished matches for this selection.": {
+    "de": "Keine beendeten Spiele für diese Auswahl.",
+    "tr": "Bu seçim için tamamlanmış maç yok."
+  },
   "No games": {
     "de": "Keine Spiele",
     "tr": "Oyun yok"
@@ -1295,6 +1355,10 @@
     "de": "Keine Quote verfügbar",
     "tr": "Oran mevcut değil"
   },
+  "No results": {
+    "de": "Keine Ergebnisse",
+    "tr": "Sonuç yok"
+  },
   "No tickets match this filter": {
     "de": "Keine Tickets entsprechen diesem Filter",
     "tr": "Bu filtreye uygun kupon yok"
@@ -1306,6 +1370,10 @@
   "Not offered in play": {
     "de": "Nicht im Live-Angebot",
     "tr": "Canlıda sunulmuyor"
+  },
+  "Not yet confirmed": {
+    "de": "Noch nicht bestätigt",
+    "tr": "Henüz onaylanmadı"
   },
   "Odd": {
     "de": "Ungerade",
@@ -1567,6 +1635,10 @@
     "de": "Anbieter",
     "tr": "Sağlayıcılar"
   },
+  "Provisional": {
+    "de": "Vorläufig",
+    "tr": "Geçici"
+  },
   "Pts": {
     "de": "Pkt.",
     "tr": "Puan"
@@ -1667,9 +1739,29 @@
     "de": "Verantwortungsvolles Spielen",
     "tr": "Sorumlu Oyun"
   },
+  "Rest of the Game": {
+    "de": "Restzeit",
+    "tr": "Maçın Geri Kalanı"
+  },
+  "Result & Both Teams to Score": {
+    "de": "Ergebnis & Beide Teams treffen",
+    "tr": "Maç Sonucu & Karşılıklı Gol"
+  },
+  "Result & Goals Range": {
+    "de": "Ergebnis & Tore-Bereich",
+    "tr": "Maç Sonucu & Gol Aralığı"
+  },
+  "Result & Total Goals": {
+    "de": "Ergebnis & Tore gesamt",
+    "tr": "Maç Sonucu & Toplam Gol"
+  },
   "Result corrected": {
     "de": "Ergebnis korrigiert",
     "tr": "Sonuç düzeltildi"
+  },
+  "Results": {
+    "de": "Ergebnisse",
+    "tr": "Sonuçlar"
   },
   "Retry": {
     "de": "Erneut versuchen",
@@ -1726,6 +1818,10 @@
   "search games...": {
     "de": "Spiele suchen...",
     "tr": "oyun ara..."
+  },
+  "Search results": {
+    "de": "Ergebnisse durchsuchen",
+    "tr": "Sonuçlarda ara"
   },
   "Search sports": {
     "de": "Sport suchen",
@@ -1843,6 +1939,10 @@
     "de": "Statistik anzeigen",
     "tr": "İstatistikleri göster"
   },
+  "Show yesterday": {
+    "de": "Gestern anzeigen",
+    "tr": "Dünü göster"
+  },
   "Sign in to view your tickets": {
     "de": "Anmelden, um Tickets zu sehen",
     "tr": "Biletleri görmek için giriş yapın"
@@ -1878,6 +1978,10 @@
   "Special": {
     "de": "Spezial",
     "tr": "Özel"
+  },
+  "Sport": {
+    "de": "Sportart",
+    "tr": "Spor"
   },
   "Sport Betting": {
     "de": "Sportwetten",
@@ -1951,6 +2055,18 @@
     "de": "Team",
     "tr": "Takım"
   },
+  "Team Goals Range": {
+    "de": "Team-Tore-Bereich",
+    "tr": "Takım Gol Aralığı"
+  },
+  "Team or tournament": {
+    "de": "Team oder Turnier",
+    "tr": "Takım veya turnuva"
+  },
+  "Team to Score": {
+    "de": "Team trifft",
+    "tr": "Gol Atacak Takım"
+  },
   "Teams to Score": {
     "de": "Torschützen-Teams",
     "tr": "Gol Atacak Takımlar"
@@ -1999,6 +2115,10 @@
     "de": "Tiebreak",
     "tr": "Tiebreak"
   },
+  "Tied After Regulation": {
+    "de": "Unentschieden nach regulärer Spielzeit",
+    "tr": "Normal Sürede Beraberlik"
+  },
   "Time remaining": {
     "de": "Verbleibende Zeit",
     "tr": "Kalan süre"
@@ -2010,6 +2130,10 @@
   "Timeline": {
     "de": "Zeitverlauf",
     "tr": "Zaman çizelgesi"
+  },
+  "Today": {
+    "de": "Heute",
+    "tr": "Bugün"
   },
   "Too many singles.": {
     "de": "Zu viele Einzelwetten.",
@@ -2042,6 +2166,10 @@
   "Total Deposited": {
     "de": "Gesamt eingezahlt",
     "tr": "Toplam Yatırılan"
+  },
+  "Total Goals & Both Teams to Score": {
+    "de": "Tore gesamt & Beide Teams treffen",
+    "tr": "Toplam Gol & Karşılıklı Gol"
   },
   "Total stake": {
     "de": "Gesamteinsatz",
@@ -2191,6 +2319,10 @@
     "de": "Sieger",
     "tr": "Kazanan"
   },
+  "Winning Margin": {
+    "de": "Siegesvorsprung",
+    "tr": "Galibiyet Farkı"
+  },
   "Withdraw": {
     "de": "Auszahlen",
     "tr": "Para Çek"
@@ -2227,6 +2359,10 @@
     "de": "Ja",
     "tr": "Evet"
   },
+  "Yesterday": {
+    "de": "Gestern",
+    "tr": "Dün"
+  },
   "You must be logged in": {
     "de": "Sie müssen angemeldet sein",
     "tr": "Giriş yapmanız gerekiyor"
@@ -2242,9 +2378,5 @@
   "Your betslip is empty": {
     "de": "Ihr Wettschein ist leer",
     "tr": "Kuponunuz boş"
-  },
-  "Rest of the Game": {
-    "de": "Restzeit",
-    "tr": "Maçın Geri Kalanı"
   }
 }
