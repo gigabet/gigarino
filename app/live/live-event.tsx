@@ -81,7 +81,7 @@ export default function LiveEvent(props: { eventRef: LiveEvent$key; scope?: stri
           <LiveTeams event={event} />
           <LiveScore event={event} />
         </Link>
-        <ListViewMarkets event={event} scope={props.scope} />
+        <ListViewMarkets event={event} scope={props.scope} live />
       </div>
 
       <div className='relative flex items-center justify-between gap-4 lg:contents'>

@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<c087574967244ca0a3975dce1249e651>>
+ * @generated SignedSource<<a0c20d8e81ef95c7ba7e9dd5f957f0b6>>
  * @lightSyntaxTransform
  */
 
@@ -10,6 +10,7 @@
 import { ReaderFragment } from 'relay-runtime';
 export type MarketKind = "anytime_goalscorer" | "away_over_under" | "both_teams_to_score" | "cards_both_teams" | "cards_both_teams_red" | "cards_over_under" | "corners_3_way" | "corners_away_over_under" | "corners_bands" | "corners_home_over_under" | "corners_over_under" | "correct_score" | "correct_set_score" | "deciding_set" | "double_chance" | "double_chance_goals_range" | "draw_no_bet" | "first_goal" | "first_set_winner" | "game_winner" | "goals_range" | "handicap" | "highest_scoring_period" | "home_over_under" | "last_goal" | "match_winner" | "next_goal" | "over_under" | "rest_of_game" | "result_btts" | "result_goals_range" | "result_total_goals" | "set_correct_score" | "set_handicap" | "set_winner" | "team_goals_range" | "team_to_score" | "teams_to_score" | "three_way_handicap" | "tied_after_regulation" | "total_goals_btts" | "total_odd_even" | "winning_margin" | "%future added value";
 export type MarketPeriod = "FIFTH_SET" | "FIRST_HALF" | "FIRST_PERIOD" | "FIRST_SET" | "FOURTH_PERIOD" | "FOURTH_SET" | "FULL_TIME" | "INCLUDING_OVERTIME" | "SECOND_HALF" | "SECOND_PERIOD" | "SECOND_SET" | "SEVENTH_SET" | "SIXTH_SET" | "THIRD_PERIOD" | "THIRD_SET" | "%future added value";
+export type OutcomeStatus = "OPEN" | "REMOVED" | "SUSPENDED" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type ListViewMarkets$data = {
   readonly markets: ReadonlyArray<{
@@ -18,6 +19,7 @@ export type ListViewMarkets$data = {
     readonly line: any | null | undefined;
     readonly outcomes: ReadonlyArray<{
       readonly price: any;
+      readonly status: OutcomeStatus;
     }>;
     readonly period: MarketPeriod;
     readonly " $fragmentSpreads": FragmentRefs<"ListViewMarket">;
@@ -106,6 +108,13 @@ const node: ReaderFragment = {
               "kind": "ScalarField",
               "name": "price",
               "storageKey": null
+            },
+            {
+              "alias": null,
+              "args": null,
+              "kind": "ScalarField",
+              "name": "status",
+              "storageKey": null
             }
           ],
           "storageKey": null
@@ -123,6 +132,6 @@ const node: ReaderFragment = {
   "abstractKey": null
 };
 
-(node as any).hash = "32f2252bdfa15b62b788f0d49adeedfe";
+(node as any).hash = "5402cdd6442b9c50678119ffaebc0edd";
 
 export default node;

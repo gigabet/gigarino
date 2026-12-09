@@ -13,7 +13,7 @@ export function HeaderRow(props: { left?: React.ReactNode; sport?: string | null
   return (
     <div className='text-secondary border-line relative flex h-12 items-center gap-4 border-b text-sm'>
       <div className={HEADER_LEAD}>{props.left}</div>
-      <ListViewMarketDropdowns sport={props.sport} />
+      <ListViewMarketDropdowns sport={props.sport} live />
       <div className='hidden sm:block sm:w-0 lg:w-34' />
     </div>
   )

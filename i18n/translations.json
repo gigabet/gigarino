@@ -1279,6 +1279,10 @@
     "de": "Mobil optimiert",
     "tr": "Mobil Uyumlu"
   },
+  "Money Line": {
+    "de": "Tipp 1 2",
+    "tr": "Maç Sonucu 2"
+  },
   "Most Corners": {
     "de": "Meiste Ecken",
     "tr": "En Çok Korner"
@@ -2378,5 +2382,9 @@
   "Your betslip is empty": {
     "de": "Ihr Wettschein ist leer",
     "tr": "Kuponunuz boş"
+  },
+  "None": {
+    "de": "Kein Tor",
+    "tr": "Gol Yok"
   }
 }

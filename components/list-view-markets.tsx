@@ -24,26 +24,28 @@ import {
   translateOutcomeKey,
   translateSuspensionReason,
 } from '@/lib/api-names'
-import {
-  type ColumnKind,
-  getAvailableMarkets,
-  MARKET_LABEL,
-  MAX_COLUMNS,
-} from '@/lib/sport-markets'
+import { COLUMNS, type ColumnKind, getMarketColumns, MAX_COLUMNS } from '@/lib/sport-markets'
 import { cn, swap } from '@/lib/utils'
 import type {
   ListViewMarket$data,
   ListViewMarket$key,
 } from '@/relay/__generated__/ListViewMarket.graphql'
-import type {
-  ListViewMarkets$key,
-  MarketKind,
-} from '@/relay/__generated__/ListViewMarkets.graphql'
+import type { ListViewMarkets$key, MarketKind } from '@/relay/__generated__/ListViewMarkets.graphql'
 
-// Odds area: grows first (huge grow factor) up to a cap of 4 cells + gaps,
+// Odds area: grows first (huge grow factor) up to a cap of its cells + gaps,
 // so everything beyond the cap flows to the name block.
-export const MARKETS_COL =
-  '@container/markets flex min-w-0 flex-[1_1_10.5rem] max-w-212 items-center justify-end gap-4 lg:flex-[1000_1_0%] xl:max-w-252'
+const MARKETS_COL =
+  '@container/markets flex min-w-0 flex-[1_1_10.5rem] items-center justify-end gap-4 lg:flex-[1000_1_0%]'
+
+// Cap per column count: n cells of 12.5rem (xl: 15rem) + 1rem gaps.
+// Sports with fewer columns leave the rest to the team names.
+const MARKETS_MAX_W = [
+  'max-w-0',
+  'max-w-50 xl:max-w-60',
+  'max-w-104 xl:max-w-124',
+  'max-w-158 xl:max-w-188',
+  'max-w-212 xl:max-w-252',
+]
 
 // One odds column. No max-w: it fills the container.
 export const MARKET_CELL = 'min-w-42 flex-1'
@@ -68,16 +70,18 @@ const marketVisibility = [
 // column selection per scope (a sport key, or MIXED_SCOPE)
 const selectedMarketsByScope = atom<Record<string, ColumnKind[]>>({})
 
-function useMarketColumns(scope?: string | null) {
-  const available = getAvailableMarkets(scope)
-  const key = scope ?? 'mixed'
+function useMarketColumns(scope: string | null | undefined, live: boolean) {
+  const { defaults, available } = getMarketColumns(scope, live)
+  const key = `${live ? 'live' : 'prematch'}:${scope ?? 'mixed'}`
   const stored = useAtomValue(selectedMarketsByScope)[key]
   const setAll = useSetAtom(selectedMarketsByScope)
 
-  // drop anything the sport doesn't offer, then fill up from the defaults
-  const selected = (stored ?? []).filter(k => available.includes(k))
+  // as many columns as the sport has defaults; drop anything it doesn't offer,
+  // then fill up from the defaults
+  const count = Math.min(defaults.length, MAX_COLUMNS)
+  const selected = (stored ?? []).filter(k => available.includes(k)).slice(0, count)
   for (const k of available) {
-    if (selected.length >= MAX_COLUMNS) break
+    if (selected.length >= count) break
     if (!selected.includes(k)) selected.push(k)
   }
 
@@ -95,22 +99,34 @@ function useMarketColumns(scope?: string | null) {
     [setAll, key, selected]
   )
 
-  return { selected: selected.slice(0, MAX_COLUMNS), available, choose }
+  return { selected, available, choose, width: MARKETS_MAX_W[count] }
 }
 
 type PickableMarket = {
   kind: MarketKind
   period: string
   line: unknown
-  outcomes: ReadonlyArray<{ price: unknown }>
+  outcomes: ReadonlyArray<{ price: unknown; status: string }>
 }
 
-/** One market per column: full-time only, and the main line when there are several. */
-function pickMarket<T extends PickableMarket>(markets: ReadonlyArray<T>, kind: ColumnKind): T | null {
-  const all = markets.filter(m => m.kind === kind)
-  const fullTime = all.filter(m => m.period === 'FULL_TIME' || m.period === 'INCLUDING_OVERTIME')
-  const pool = fullTime.length > 0 ? fullTime : all
+/**
+ * One market per column: the column's first period that has one (never another period),
+ * then the main line, or for per-set markets the lowest open set.
+ */
+function pickMarket<T extends PickableMarket>(
+  markets: ReadonlyArray<T>,
+  column: ColumnKind
+): T | null {
+  const spec: { kind: string; periods: readonly string[]; lowestLine?: boolean } = COLUMNS[column]
+  const all = markets.filter(m => m.kind === spec.kind)
+  const period = spec.periods.find(p => all.some(m => m.period === p))
+  const pool = all.filter(m => m.period === period)
   if (pool.length < 2 || pool.some(m => m.line == null)) return pool[0] ?? null
+
+  if (spec.lowestLine) {
+    const open = pool.filter(m => m.outcomes.some(o => o.status === 'OPEN'))
+    return minBy(open.length > 0 ? open : pool, m => Number(m.line)) ?? null
+  }
 
   const spread = (m: T) => {
     const prices = m.outcomes.map(o => Number(o.price))
@@ -119,7 +135,11 @@ function pickMarket<T extends PickableMarket>(markets: ReadonlyArray<T>, kind: C
   return minBy(pool, spread) ?? null
 }
 
-export function ListViewMarkets(props: { event: ListViewMarkets$key; scope?: string }) {
+export function ListViewMarkets(props: {
+  event: ListViewMarkets$key
+  scope?: string
+  live?: boolean
+}) {
   const data = useFragment(
     graphql`
       fragment ListViewMarkets on Event {
@@ -133,6 +153,7 @@ export function ListViewMarkets(props: { event: ListViewMarkets$key; scope?: str
           line
           outcomes {
             price
+            status
           }
           ...ListViewMarket
         }
@@ -141,14 +162,14 @@ export function ListViewMarkets(props: { event: ListViewMarkets$key; scope?: str
     props.event
   )
 
-  const { selected } = useMarketColumns(props.scope ?? data?.sport.key)
+  const { selected, width } = useMarketColumns(props.scope ?? data?.sport.key, !!props.live)
 
   if (!data?.markets) return <div className='ml-auto grow' />
 
   const sortedMarkets = selected.map(kind => pickMarket(data.markets, kind))
 
   return (
-    <div className={cn(MARKETS_COL, 'lg:order-4')}>
+    <div className={cn(MARKETS_COL, width, 'lg:order-4')}>
       {sortedMarkets.map((market, i) =>
         market ? (
           <Market key={market.id} className={marketVisibility[i] ?? 'hidden'} market={market} />
@@ -162,31 +183,32 @@ export function ListViewMarkets(props: { event: ListViewMarkets$key; scope?: str
     </div>
   )
 }
-export function ListViewMarketsSkeleton() {
+export function ListViewMarketsSkeleton(props: { scope?: string; live?: boolean }) {
+  const { selected, width } = useMarketColumns(props.scope, !!props.live)
   return (
-    <div className={cn(MARKETS_COL, 'lg:order-4')}>
-      {[0, 1, 2, 3].map(i => (
-        <MarketSkeleton key={i} className={marketVisibility[i] ?? 'hidden'} />
+    <div className={cn(MARKETS_COL, width, 'lg:order-4')}>
+      {selected.map((kind, i) => (
+        <MarketSkeleton key={kind} className={marketVisibility[i] ?? 'hidden'} />
       ))}
     </div>
   )
 }
 
-export function ListViewMarketDropdowns(props: { sport?: string | null }) {
-  const { selected, available, choose } = useMarketColumns(props.sport)
+export function ListViewMarketDropdowns(props: { sport?: string | null; live?: boolean }) {
+  const { selected, available, choose, width } = useMarketColumns(props.sport, !!props.live)
   const t = useT()
 
   return (
-    <div className={cn(MARKETS_COL, 'text-foreground')}>
+    <div className={cn(MARKETS_COL, width, 'text-foreground')}>
       {selected.map((market, i) => (
         <Select key={market} value={market} onValueChange={(v: ColumnKind) => choose(i, v)}>
           <SelectTrigger className={cn(MARKET_CELL, marketVisibility[i] ?? 'hidden')} size='sm'>
-            <SelectValue>{t(MARKET_LABEL[market])}</SelectValue>
+            <SelectValue>{t(COLUMNS[market].label)}</SelectValue>
           </SelectTrigger>
           <SelectContent>
             {available.map(kind => (
               <SelectItem key={kind} value={kind}>
-                {t(MARKET_LABEL[kind])}
+                {t(COLUMNS[kind].label)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -223,7 +245,7 @@ function Market(props: { className?: string; market: ListViewMarket$key }) {
 
     if (data.kind === 'over_under') return String(n)
 
-    if (data.kind === 'handicap') {
+    if (data.kind === 'handicap' || data.kind === 'set_handicap') {
       const v = outcomeKey === 'home' ? n : outcomeKey === 'away' ? -n : null
       if (v === null) return null
       return v > 0 ? `+${v}` : String(v)

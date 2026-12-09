@@ -96,7 +96,7 @@ export default function PrematchEvent(props: { node: PrematchEvent$key; scope?: 
           </div>
         </Link>
 
-        <Suspense fallback={<ListViewMarketsSkeleton />}>
+        <Suspense fallback={<ListViewMarketsSkeleton scope={props.scope ?? data.sport.key} />}>
           <ListViewMarkets event={data} scope={props.scope} />
         </Suspense>
       </div>
