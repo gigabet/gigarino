@@ -617,15 +617,15 @@
   },
   "Corners": {
     "de": "Ecken",
-    "tr": "Korner"
+    "tr": "Kornerler"
   },
   "Corners 1st half": {
     "de": "Ecken 1. Halbzeit",
-    "tr": "İlk yarı Korner"
+    "tr": "İlk yarı Kornerler"
   },
   "Corners full time": {
     "de": "Ecken Spielende",
-    "tr": "Maç sonu korner"
+    "tr": "Maç sonu Kornerler"
   },
   "Corners Range": {
     "de": "Ecken-Bereich",
@@ -2169,7 +2169,7 @@
   },
   "Total Corners": {
     "de": "Ecken gesamt",
-    "tr": "Toplam Korner"
+    "tr": "Toplam Kornerler"
   },
   "Total Deposited": {
     "de": "Gesamt eingezahlt",
