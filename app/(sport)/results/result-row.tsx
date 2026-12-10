@@ -199,7 +199,7 @@ export default function ResultRow(props: { eventRef: ResultRow$key }) {
           )}
           {result.scorers.length > 0 && (
             <DetailRow
-              label={t('Goals')}
+              label={t('Goal scorer')}
               home={<Scorers scorers={result.scorers} side='HOME' />}
               away={<Scorers scorers={result.scorers} side='AWAY' />}
             />

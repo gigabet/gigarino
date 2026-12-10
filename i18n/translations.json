@@ -1371,6 +1371,10 @@
     "de": "Noch keine Tickets",
     "tr": "Henüz bilet yok"
   },
+  "None": {
+    "de": "Kein Tor",
+    "tr": "Gol Yok"
+  },
   "Not offered in play": {
     "de": "Nicht im Live-Angebot",
     "tr": "Canlıda sunulmuyor"
@@ -2383,8 +2387,8 @@
     "de": "Ihr Wettschein ist leer",
     "tr": "Kuponunuz boş"
   },
-  "None": {
-    "de": "Kein Tor",
-    "tr": "Gol Yok"
+  "Goal scorer": {
+    "de": "Torschütze",
+    "tr": "Golcü"
   }
 }
