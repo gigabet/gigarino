@@ -1,29 +1,43 @@
 'use client'
 
-import { useInfiniteQuery } from '@tanstack/react-query'
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { cx } from 'class-variance-authority'
 import { Gamepad2Icon, OctagonAlertIcon } from 'lucide-react'
 import { motion } from 'motion/react'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { Activity, useEffect, useRef } from 'react'
 import { useInView } from 'react-intersection-observer'
-import { getGameQuery } from '@/app/casino/context'
+import {
+  GAME_TYPE_LABELS,
+  gameTagsQuery,
+  gameTypesQuery,
+  getGameQuery,
+  withFilters,
+} from '@/app/casino/context'
 import { GameCard } from '@/app/casino/game-section'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useT } from '@/context/providers'
+import { cn } from '@/lib/utils'
 
 interface GameListProps {
   title: string
   query: string
+  /** Show type/tag chips; the picks live in the URL (`?type=`, `?tag=`). */
+  filterable?: boolean
 }
 
-export default function GameList({ title, query }: GameListProps) {
+export default function GameList({ title, query: baseQuery, filterable }: GameListProps) {
   const sectionRef = useRef<HTMLDivElement>(null)
   const router = useRouter()
   const t = useT()
+  const searchParams = useSearchParams()
+  const query = filterable
+    ? withFilters(baseQuery, { type: searchParams.get('type'), tag: searchParams.get('tag') })
+    : baseQuery
 
   const { ref, inView } = useInView()
   const { data, hasNextPage, isFetchingNextPage, fetchNextPage, error, isPending } =
@@ -73,6 +87,7 @@ export default function GameList({ title, query }: GameListProps) {
             <h2 className='font-display text-2xl font-bold sm:text-3xl'>{title}</h2>
           </div>
         </motion.div>
+        {filterable && <GameFilters />}
 
         {!data?.pages && !isPending && (
           <Empty className='text-muted-foreground'>
@@ -155,5 +170,68 @@ export default function GameList({ title, query }: GameListProps) {
         <div ref={ref} />
       </div>
     </section>
+  )
+}
+
+/** Type and tag chips from the catalog. Hidden when the catalog has none. */
+function GameFilters() {
+  const t = useT()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const { data: types = [] } = useQuery({ queryKey: ['game-types'], queryFn: gameTypesQuery })
+  const { data: tags = [] } = useQuery({ queryKey: ['game-tags'], queryFn: gameTagsQuery })
+
+  const type = searchParams.get('type')
+  const tag = searchParams.get('tag')
+  // clicking the active chip clears it
+  const href = (key: 'type' | 'tag', value: string) => {
+    const params = new URLSearchParams(searchParams)
+    if (params.get(key) === value) params.delete(key)
+    else params.set(key, value)
+    const s = params.toString()
+    return s ? `${pathname}?${s}` : pathname
+  }
+
+  const chip = (active: boolean) =>
+    cn(
+      'shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors',
+      active
+        ? 'bg-primary text-primary-foreground'
+        : 'bg-surface text-foreground/70 hover:bg-foreground/10 hover:text-foreground'
+    )
+
+  // one type only is no choice at all
+  const showTypes = types.length > 1
+  if (!showTypes && !tags.length) return null
+
+  return (
+    <div className='mb-6 space-y-2'>
+      {showTypes && (
+        <div className='custom-scrollbar flex gap-2 overflow-x-auto pb-1'>
+          {types.map(({ type: value, count }) => {
+            const label = GAME_TYPE_LABELS[value.toLowerCase()]
+            return (
+              <Link
+                key={value}
+                href={href('type', value)}
+                scroll={false}
+                className={chip(type === value)}
+              >
+                {label ? t(label) : value} <span className='opacity-60'>{count}</span>
+              </Link>
+            )
+          })}
+        </div>
+      )}
+      {tags.length > 0 && (
+        <div className='custom-scrollbar flex gap-2 overflow-x-auto pb-1'>
+          {tags.map(({ code, label, gamesCount }) => (
+            <Link key={code} href={href('tag', code)} scroll={false} className={chip(tag === code)}>
+              {label} <span className='opacity-60'>{gamesCount}</span>
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }

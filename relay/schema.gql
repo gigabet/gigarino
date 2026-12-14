@@ -755,6 +755,9 @@ enum MarketKind {
   draw_no_bet
   first_goal
   first_set_winner
+    @deprecated(
+      reason: "No longer offered: the 1st set (game) winner is `set_winner` with line 1, before and during the match. Kept for bets already placed."
+    )
   game_winner
   goals_range
   handicap

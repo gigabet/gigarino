@@ -1,5 +1,6 @@
 import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query'
 import { redirect } from 'next/navigation'
+import BonusHistory from '@/app/user/bonuses/bonus-history'
 import BonusList from '@/app/user/bonuses/bonus-list'
 import { feedQuery } from '@/app/user/context'
 import Header from '@/app/user/header'
@@ -23,6 +24,7 @@ export default async function Bonuses() {
       <main className='grow'>
         <Header title={t('Bonuses')} subtitle={t('View your claimed and available bonuses')} />
         <BonusList user={user} />
+        <BonusHistory userId={user.id} />
       </main>
     </HydrationBoundary>
   )

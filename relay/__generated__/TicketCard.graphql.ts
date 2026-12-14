@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<a88fbd7c2c815a774e632645a6e0a27f>>
+ * @generated SignedSource<<9ea04d1f268e891177c6b9693fb9ec96>>
  * @lightSyntaxTransform
  */
 
@@ -17,6 +17,7 @@ export type TicketCard$data = {
   readonly currency: string;
   readonly id: string;
   readonly items: ReadonlyArray<{
+    readonly banker: boolean;
     readonly eventName: string;
     readonly id: string;
     readonly outcomeName: string;
@@ -25,6 +26,7 @@ export type TicketCard$data = {
   readonly resettlementSeen: boolean;
   readonly stake: any;
   readonly status: TicketStatus;
+  readonly systemSize: number | null | undefined;
   readonly " $fragmentSpreads": FragmentRefs<"TicketCardDetails" | "TicketReference">;
   readonly " $fragmentType": "TicketCard";
 };
@@ -53,6 +55,13 @@ return {
       "args": null,
       "kind": "ScalarField",
       "name": "betType",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "systemSize",
       "storageKey": null
     },
     {
@@ -119,6 +128,13 @@ return {
           "kind": "ScalarField",
           "name": "outcomeName",
           "storageKey": null
+        },
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "banker",
+          "storageKey": null
         }
       ],
       "storageKey": null
@@ -139,6 +155,6 @@ return {
 };
 })();
 
-(node as any).hash = "2a767ac6b74a710808a39f34693d549a";
+(node as any).hash = "e0f10c66fd931a957f960d39bced54c3";
 
 export default node;

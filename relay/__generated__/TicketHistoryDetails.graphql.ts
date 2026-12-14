@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<2ed22b5d230432371276f187ef4d396a>>
+ * @generated SignedSource<<96fa13c6f7ebc7be6cf6e8ec2259cdb0>>
  * @lightSyntaxTransform
  */
 
@@ -16,11 +16,12 @@ export type TicketHistoryDetails$data = {
   readonly createdAt: string;
   readonly id: string;
   readonly items: ReadonlyArray<{
-    readonly id: string;
+    readonly banker: boolean;
   }>;
   readonly resettled: boolean;
   readonly resettlementSeen: boolean;
   readonly status: TicketStatus;
+  readonly systemSize: number | null | undefined;
   readonly " $fragmentSpreads": FragmentRefs<"TicketCardDetails" | "TicketReference">;
   readonly " $fragmentType": "TicketHistoryDetails";
 };
@@ -29,26 +30,31 @@ export type TicketHistoryDetails$key = {
   readonly " $fragmentSpreads": FragmentRefs<"TicketHistoryDetails">;
 };
 
-const node: ReaderFragment = (function(){
-var v0 = {
-  "alias": null,
-  "args": null,
-  "kind": "ScalarField",
-  "name": "id",
-  "storageKey": null
-};
-return {
+const node: ReaderFragment = {
   "argumentDefinitions": [],
   "kind": "Fragment",
   "metadata": null,
   "name": "TicketHistoryDetails",
   "selections": [
-    (v0/*:: as any*/),
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "id",
+      "storageKey": null
+    },
     {
       "alias": null,
       "args": null,
       "kind": "ScalarField",
       "name": "betType",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "systemSize",
       "storageKey": null
     },
     {
@@ -87,7 +93,13 @@ return {
       "name": "items",
       "plural": true,
       "selections": [
-        (v0/*:: as any*/)
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "banker",
+          "storageKey": null
+        }
       ],
       "storageKey": null
     },
@@ -105,8 +117,7 @@ return {
   "type": "Ticket",
   "abstractKey": null
 };
-})();
 
-(node as any).hash = "a91d986fda42e4cf674d80ee457139b9";
+(node as any).hash = "29026d64c0fd3151e06bad50b61a339d";
 
 export default node;

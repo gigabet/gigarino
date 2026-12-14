@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<efe789a3b73029c75d606704610abe51>>
+ * @generated SignedSource<<aae0d67eb66618b2e54be2c6d4c4e805>>
  * @lightSyntaxTransform
  */
 
@@ -32,6 +32,7 @@ export type TicketCardDetails$data = {
   readonly effectiveOdds: any;
   readonly id: string;
   readonly items: ReadonlyArray<{
+    readonly banker: boolean;
     readonly eventName: string;
     readonly eventStartTime: string;
     readonly id: string;
@@ -307,6 +308,13 @@ return {
           "alias": null,
           "args": null,
           "kind": "ScalarField",
+          "name": "banker",
+          "storageKey": null
+        },
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
           "name": "eventStartTime",
           "storageKey": null
         },
@@ -359,6 +367,6 @@ return {
 };
 })();
 
-(node as any).hash = "ddb957b861a10406cbc8f941c8ef99bf";
+(node as any).hash = "17578ea6af56b4ecc7efda990d92564c";
 
 export default node;

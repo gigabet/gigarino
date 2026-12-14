@@ -20,6 +20,8 @@ pnpm i18n:extract | i18n:validate | i18n:prune   # see i18n below
 - Dev env lives in `.env.development` (gitignored). Needs `NEXT_PUBLIC_API_URL` (casino REST, :3001),
   `NEXT_PUBLIC_GRAPHQL_URL` (:3002), `NEXT_PUBLIC_CURRENCY`, `SUPERVISOR_ID`, `BRANCH_ID`.
   Admin editor also uses `ADMIN_PASSWORD`, `GITHUB_REPO`, `GITHUB_BASE_BRANCH`.
+  Optional `PAYMENT_PROVIDER` (server-only) picks the payment provider; unset = backend default.
+  For local deposits/withdrawals use `SIMULATOR` (backend needs `PAYMENTS_SIMULATOR_ENABLED=true`).
 
 ## Layout
 

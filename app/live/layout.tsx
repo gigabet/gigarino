@@ -4,11 +4,12 @@ import { useAtomValue } from 'jotai'
 import { usePathname } from 'next/navigation'
 import { Suspense, startTransition, useEffect, useMemo } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
-import { graphql, useQueryLoader } from 'react-relay'
+import { graphql, useQueryLoader, useRelayEnvironment } from 'react-relay'
 import LiveEventSidebar, {
   LiveEventSidebarSkeleton,
 } from '@/app/live/event/[id]/live-event-sidebar'
 import FavouriteLiveSection from '@/app/live/favourite-live-events'
+import { syncServerClock } from '@/app/live/helpers'
 import LiveHeader, { LiveHeaderSkeleton } from '@/app/live/live-header'
 import {
   liveCountryFilterState,
@@ -71,6 +72,10 @@ export default function LiveLayout({ children }: React.PropsWithChildren) {
       )
     })
   }, [loadQuery, sort, sportFilter, search, country, hasUser])
+
+  // live clocks extrapolate from server timestamps, so they need the server's notion of now
+  const env = useRelayEnvironment()
+  useEffect(() => syncServerClock(env), [env])
 
   const betslip = useBetslipQuote()
 

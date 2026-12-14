@@ -6,6 +6,7 @@ import CategorySection from '@/app/casino/category-section'
 import { categories, getGameQuery, providersQuery } from '@/app/casino/context'
 import GameSection from '@/app/casino/game-section'
 import HeroBanner from '@/app/casino/hero-banner'
+import RecentlyPlayed from '@/app/casino/recently-played'
 import { getT } from '@/i18n/t'
 
 export default async function Casino() {
@@ -34,6 +35,8 @@ export default async function Casino() {
       <main>
         {/* <CategoryTabs categories={categories} /> */}
         <HeroBanner />
+
+        <RecentlyPlayed />
 
         <GameSection title={t('Top Games')} category={categories['Top Games']}>
           <div className='from-background absolute inset-0 h-full bg-linear-to-b via-transparent to-transparent' />

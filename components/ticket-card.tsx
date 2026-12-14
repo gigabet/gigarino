@@ -127,14 +127,27 @@ export function selectionLabel(outcomeName: string, eventName: string) {
   })
 }
 
+/** Each caller passes the fields from its own fragment. */
 export function betTypeLabel(
   t: ReturnType<typeof useT>,
-  betType: TicketCard$data['betType'],
-  itemCount: number
+  ticket: {
+    betType: TicketCard$data['betType']
+    systemSize: number | null | undefined
+    items: ReadonlyArray<{ banker: boolean }>
+  }
 ) {
+  const { betType, systemSize, items } = ticket
   if (betType === 'SINGLE') return t('Single')
-  if (betType === 'SYSTEM') return t('System')
-  return t('{n}-fold Combi', { n: itemCount })
+  if (betType === 'SYSTEM') {
+    if (!systemSize) return t('System')
+    // bankers sit in every combination, so "k/n" counts only the other selections
+    const bankers = items.filter(i => i.banker).length
+    const n = items.length - bankers
+    return bankers
+      ? t('System {k}/{n} + {b}B', { k: systemSize, n, b: bankers })
+      : t('System {k}/{n}', { k: systemSize, n })
+  }
+  return t('{n}-fold Combi', { n: items.length })
 }
 
 /** Takes the raw status verbatim: it is pure formatting, so it has no fragment. */
@@ -238,6 +251,7 @@ export default function TicketCard(props: { ticket: TicketCard$key; action?: () 
       fragment TicketCard on Ticket {
         id
         betType
+        systemSize
         stake
         currency
         status
@@ -249,6 +263,7 @@ export default function TicketCard(props: { ticket: TicketCard$key; action?: () 
           id
           eventName
           outcomeName
+          banker
         }
         ...TicketCardDetails
         ...TicketReference
@@ -286,7 +301,11 @@ export default function TicketCard(props: { ticket: TicketCard$key; action?: () 
                 </span>
               )}
               <span className='text-secondary text-xs'>
-                {betTypeLabel(t, data.betType, data.items.length)}
+                {betTypeLabel(t, {
+                  betType: data.betType,
+                  systemSize: data.systemSize,
+                  items: data.items,
+                })}
               </span>
             </div>
             <p className='text-secondary mt-1 truncate text-xs'>
@@ -364,6 +383,7 @@ export function TicketCardDetails(props: {
           outcomeName
           priceAtAcceptance
           status
+          banker
           eventStartTime
           inPlay
           scoreAtBet {
@@ -430,8 +450,18 @@ export function TicketCardDetails(props: {
                   </span>
                 )}
                 <div className='min-w-0 space-y-0.5'>
-                  <p className='text-foreground/90 truncate text-sm font-medium'>
-                    {selectionLabel(item.outcomeName, item.eventName)}
+                  <p className='text-foreground/90 flex items-center gap-1.5 text-sm font-medium'>
+                    {item.banker && (
+                      <span
+                        title={t('Banker')}
+                        className='border-primary bg-primary text-primary-foreground flex size-4 shrink-0 items-center justify-center rounded-full border text-[0.6rem] leading-none font-bold'
+                      >
+                        B
+                      </span>
+                    )}
+                    <span className='truncate'>
+                      {selectionLabel(item.outcomeName, item.eventName)}
+                    </span>
                   </p>
                   <p className='text-secondary'>
                     {translateMarketName(t, item.marketName)} · {item.eventName}

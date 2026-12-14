@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<188827951b4b7b46e5b2fa0e5577bd55>>
+ * @generated SignedSource<<6e5ab8a6500fa0255815e8379e20ff95>>
  * @lightSyntaxTransform
  */
 
@@ -202,6 +202,13 @@ return {
                 "alias": null,
                 "args": null,
                 "kind": "ScalarField",
+                "name": "systemSize",
+                "storageKey": null
+              },
+              {
+                "alias": null,
+                "args": null,
+                "kind": "ScalarField",
                 "name": "stake",
                 "storageKey": null
               },
@@ -248,6 +255,13 @@ return {
                     "args": null,
                     "kind": "ScalarField",
                     "name": "outcomeName",
+                    "storageKey": null
+                  },
+                  {
+                    "alias": null,
+                    "args": null,
+                    "kind": "ScalarField",
+                    "name": "banker",
                     "storageKey": null
                   },
                   {
@@ -454,12 +468,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "5a0a3756beb144099169ceda50d6dccf",
+    "cacheID": "f28f4ac255333c3c8cf608b9c90182e9",
     "id": null,
     "metadata": {},
     "name": "TicketCardCashoutMutation",
     "operationKind": "mutation",
-    "text": "mutation TicketCardCashoutMutation(\n  $ticketId: ID!\n  $expectedAmount: Decimal\n) {\n  cashout(ticketId: $ticketId, expectedAmount: $expectedAmount) {\n    amount\n    rejectionCode\n    rejectionMessage\n    ticket {\n      id\n      status\n      ...TicketCard\n    }\n  }\n}\n\nfragment TicketCard on Ticket {\n  id\n  betType\n  stake\n  currency\n  status\n  createdAt\n  resettled\n  resettlementSeen\n  items {\n    id\n    eventName\n    outcomeName\n  }\n  ...TicketCardDetails\n  ...TicketReference\n}\n\nfragment TicketCardDetails on Ticket {\n  id\n  stake\n  effectiveOdds\n  potentialPayout\n  payout\n  currency\n  status\n  settledAt\n  payoutCapped\n  rejectReason\n  boost {\n    boostedOdds\n    normalOdds\n  }\n  resettled\n  corrections {\n    id\n    itemId\n    kind\n    amount\n    previousPrice\n    newPrice\n    previousStatus\n    newStatus\n    createdAt\n  }\n  items {\n    id\n    eventName\n    marketName\n    outcomeName\n    priceAtAcceptance\n    status\n    eventStartTime\n    inPlay\n    scoreAtBet {\n      home\n      away\n    }\n    result {\n      home\n      away\n      halfTime {\n        home\n        away\n      }\n    }\n  }\n}\n\nfragment TicketReference on Ticket {\n  reference\n}\n"
+    "text": "mutation TicketCardCashoutMutation(\n  $ticketId: ID!\n  $expectedAmount: Decimal\n) {\n  cashout(ticketId: $ticketId, expectedAmount: $expectedAmount) {\n    amount\n    rejectionCode\n    rejectionMessage\n    ticket {\n      id\n      status\n      ...TicketCard\n    }\n  }\n}\n\nfragment TicketCard on Ticket {\n  id\n  betType\n  systemSize\n  stake\n  currency\n  status\n  createdAt\n  resettled\n  resettlementSeen\n  items {\n    id\n    eventName\n    outcomeName\n    banker\n  }\n  ...TicketCardDetails\n  ...TicketReference\n}\n\nfragment TicketCardDetails on Ticket {\n  id\n  stake\n  effectiveOdds\n  potentialPayout\n  payout\n  currency\n  status\n  settledAt\n  payoutCapped\n  rejectReason\n  boost {\n    boostedOdds\n    normalOdds\n  }\n  resettled\n  corrections {\n    id\n    itemId\n    kind\n    amount\n    previousPrice\n    newPrice\n    previousStatus\n    newStatus\n    createdAt\n  }\n  items {\n    id\n    eventName\n    marketName\n    outcomeName\n    priceAtAcceptance\n    status\n    banker\n    eventStartTime\n    inPlay\n    scoreAtBet {\n      home\n      away\n    }\n    result {\n      home\n      away\n      halfTime {\n        home\n        away\n      }\n    }\n  }\n}\n\nfragment TicketReference on Ticket {\n  reference\n}\n"
   }
 };
 })();

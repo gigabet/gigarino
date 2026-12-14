@@ -27,6 +27,7 @@ export default function TicketRow(props: {
     graphql`
       fragment TicketRow on Ticket {
         betType
+        systemSize
         stake
         effectiveOdds
         potentialPayout
@@ -40,6 +41,8 @@ export default function TicketRow(props: {
           eventName
           marketName
           outcomeName
+          # eslint-disable-next-line relay/unused-fields -- read by betTypeLabel
+          banker
         }
       }
     `,
@@ -51,7 +54,11 @@ export default function TicketRow(props: {
   const first = data.items[0]
   const more = data.items.length - 1
   const isSingle = data.items.length === 1
-  const betLabel = betTypeLabel(t, data.betType, data.items.length)
+  const betLabel = betTypeLabel(t, {
+    betType: data.betType,
+    systemSize: data.systemSize,
+    items: data.items,
+  })
 
   // payout stays null while the ticket is open
   const returned = data.payout == null ? null : Number(data.payout)

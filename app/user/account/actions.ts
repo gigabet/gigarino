@@ -11,12 +11,13 @@ const MAX_DISPLAY_NAME_LENGTH = 64
 
 export type DetailsState = { success: boolean; error: string | null; displayName: string }
 export type PasswordState = { success: boolean; error: string | null }
+export type VerificationState = { message: string | null; error: string | null }
 
 /** Returns the error message to show, or null when the request succeeded. */
 async function send(
   method: 'PATCH' | 'POST',
   path: string,
-  body: UpdatePlayerProfileDto | PlayerChangePasswordDto,
+  body: UpdatePlayerProfileDto | PlayerChangePasswordDto | undefined,
   fallbackError: string
 ) {
   const t = await getT()
@@ -29,7 +30,7 @@ async function send(
         'Content-Type': 'application/json',
         Authorization: `Bearer ${await getToken()}`,
       },
-      body: JSON.stringify(body),
+      body: body && JSON.stringify(body),
     })
   } catch (error) {
     console.error('Account update error:', error)
@@ -84,4 +85,18 @@ export async function changePassword(_state: PasswordState, formData: FormData) 
     t('Could not change password.')
   )
   return error ? { success: false, error } : { success: true, error: null }
+}
+
+// The profile doesn't say whether the email is verified; the API answers "already verified" itself.
+export async function resendVerification(_state: VerificationState): Promise<VerificationState> {
+  const t = await getT()
+  const error = await send(
+    'POST',
+    'resend-verification',
+    undefined,
+    t('Could not send the verification email.')
+  )
+  return error
+    ? { message: null, error }
+    : { message: t('If your email is not verified yet, we sent you a new link.'), error: null }
 }

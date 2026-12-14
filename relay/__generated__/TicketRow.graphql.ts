@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<00587c004c8c3fda477488a900f1b8a8>>
+ * @generated SignedSource<<33cc91c5c55516869780cb805f14878a>>
  * @lightSyntaxTransform
  */
 
@@ -17,6 +17,7 @@ export type TicketRow$data = {
   readonly currency: string;
   readonly effectiveOdds: any;
   readonly items: ReadonlyArray<{
+    readonly banker: boolean;
     readonly eventName: string;
     readonly marketName: string;
     readonly outcomeName: string;
@@ -27,6 +28,7 @@ export type TicketRow$data = {
   readonly resettlementSeen: boolean;
   readonly stake: any;
   readonly status: TicketStatus;
+  readonly systemSize: number | null | undefined;
   readonly " $fragmentType": "TicketRow";
 };
 export type TicketRow$key = {
@@ -45,6 +47,13 @@ const node: ReaderFragment = {
       "args": null,
       "kind": "ScalarField",
       "name": "betType",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "systemSize",
       "storageKey": null
     },
     {
@@ -138,6 +147,13 @@ const node: ReaderFragment = {
           "kind": "ScalarField",
           "name": "outcomeName",
           "storageKey": null
+        },
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "banker",
+          "storageKey": null
         }
       ],
       "storageKey": null
@@ -147,6 +163,6 @@ const node: ReaderFragment = {
   "abstractKey": null
 };
 
-(node as any).hash = "fa8283800308eca0fb5b9401ea4145e5";
+(node as any).hash = "879f6fb828487b9405873d8e68cea84a";
 
 export default node;

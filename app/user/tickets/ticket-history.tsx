@@ -310,12 +310,14 @@ function TicketDetailsPanel(props: {
       fragment TicketHistoryDetails on Ticket {
         id
         betType
+        systemSize
         status
         createdAt
         resettled
         resettlementSeen
         items {
-          id
+          # eslint-disable-next-line relay/unused-fields -- read by betTypeLabel
+          banker
         }
         ...TicketCardDetails
         ...TicketReference
@@ -338,7 +340,11 @@ function TicketDetailsPanel(props: {
           <div className='flex items-center gap-2'>
             <TicketStatusPill status={data.status} />
             <span className='text-secondary text-xs'>
-              {betTypeLabel(t, data.betType, data.items.length)}
+              {betTypeLabel(t, {
+                betType: data.betType,
+                systemSize: data.systemSize,
+                items: data.items,
+              })}
             </span>
           </div>
           <p className='text-secondary text-[0.7rem]'>

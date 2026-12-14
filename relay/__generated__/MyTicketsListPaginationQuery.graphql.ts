@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<6b2acd47585599d5f88d55f3ada6d67b>>
+ * @generated SignedSource<<eecbe8ad68e99191bf64cf58b2a44923>>
  * @lightSyntaxTransform
  */
 
@@ -144,6 +144,13 @@ return {
                     "alias": null,
                     "args": null,
                     "kind": "ScalarField",
+                    "name": "systemSize",
+                    "storageKey": null
+                  },
+                  {
+                    "alias": null,
+                    "args": null,
+                    "kind": "ScalarField",
                     "name": "stake",
                     "storageKey": null
                   },
@@ -190,6 +197,13 @@ return {
                         "args": null,
                         "kind": "ScalarField",
                         "name": "outcomeName",
+                        "storageKey": null
+                      },
+                      {
+                        "alias": null,
+                        "args": null,
+                        "kind": "ScalarField",
+                        "name": "banker",
                         "storageKey": null
                       },
                       {
@@ -453,12 +467,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "496a154cddf47ab4748ebced3746a506",
+    "cacheID": "361f239ab621daf690105f77bcf881b9",
     "id": null,
     "metadata": {},
     "name": "MyTicketsListPaginationQuery",
     "operationKind": "query",
-    "text": "query MyTicketsListPaginationQuery(\n  $after: String\n  $first: Int = 10\n) {\n  ...MyTicketsList_2HEEH6\n}\n\nfragment MyTicketsList_2HEEH6 on Query {\n  myTickets(first: $first, after: $after) {\n    edges {\n      node {\n        id\n        status\n        ...TicketCard\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment TicketCard on Ticket {\n  id\n  betType\n  stake\n  currency\n  status\n  createdAt\n  resettled\n  resettlementSeen\n  items {\n    id\n    eventName\n    outcomeName\n  }\n  ...TicketCardDetails\n  ...TicketReference\n}\n\nfragment TicketCardDetails on Ticket {\n  id\n  stake\n  effectiveOdds\n  potentialPayout\n  payout\n  currency\n  status\n  settledAt\n  payoutCapped\n  rejectReason\n  boost {\n    boostedOdds\n    normalOdds\n  }\n  resettled\n  corrections {\n    id\n    itemId\n    kind\n    amount\n    previousPrice\n    newPrice\n    previousStatus\n    newStatus\n    createdAt\n  }\n  items {\n    id\n    eventName\n    marketName\n    outcomeName\n    priceAtAcceptance\n    status\n    eventStartTime\n    inPlay\n    scoreAtBet {\n      home\n      away\n    }\n    result {\n      home\n      away\n      halfTime {\n        home\n        away\n      }\n    }\n  }\n}\n\nfragment TicketReference on Ticket {\n  reference\n}\n"
+    "text": "query MyTicketsListPaginationQuery(\n  $after: String\n  $first: Int = 10\n) {\n  ...MyTicketsList_2HEEH6\n}\n\nfragment MyTicketsList_2HEEH6 on Query {\n  myTickets(first: $first, after: $after) {\n    edges {\n      node {\n        id\n        status\n        ...TicketCard\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment TicketCard on Ticket {\n  id\n  betType\n  systemSize\n  stake\n  currency\n  status\n  createdAt\n  resettled\n  resettlementSeen\n  items {\n    id\n    eventName\n    outcomeName\n    banker\n  }\n  ...TicketCardDetails\n  ...TicketReference\n}\n\nfragment TicketCardDetails on Ticket {\n  id\n  stake\n  effectiveOdds\n  potentialPayout\n  payout\n  currency\n  status\n  settledAt\n  payoutCapped\n  rejectReason\n  boost {\n    boostedOdds\n    normalOdds\n  }\n  resettled\n  corrections {\n    id\n    itemId\n    kind\n    amount\n    previousPrice\n    newPrice\n    previousStatus\n    newStatus\n    createdAt\n  }\n  items {\n    id\n    eventName\n    marketName\n    outcomeName\n    priceAtAcceptance\n    status\n    banker\n    eventStartTime\n    inPlay\n    scoreAtBet {\n      home\n      away\n    }\n    result {\n      home\n      away\n      halfTime {\n        home\n        away\n      }\n    }\n  }\n}\n\nfragment TicketReference on Ticket {\n  reference\n}\n"
   }
 };
 })();

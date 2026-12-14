@@ -5,6 +5,7 @@ import { transactionsQuery } from '@/app/user/context'
 import Header from '@/app/user/header'
 import BalanceCard from '@/app/user/wallet/balance-card'
 import DepositWithdrawal from '@/app/user/wallet/deposit-withdrawal'
+import PaymentHistory from '@/app/user/wallet/payment-history'
 import QuickStats from '@/app/user/wallet/quick-stats'
 import TransactionsPreview from '@/app/user/wallet/transactions-preview'
 import WalletError from '@/app/user/wallet-error'
@@ -43,6 +44,7 @@ export default async function Wallet() {
           <DepositWithdrawal balance={Number(wallet?.balance) || 0} />
         </div>
 
+        <PaymentHistory userId={user.id} />
         <TransactionsPreview id={user.id} />
       </main>
       <Activity mode={!wallet ? 'visible' : 'hidden'}>

@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react'
+import { type Environment, fetchQuery, graphql } from 'relay-runtime'
 import { tKeysObj } from '@/i18n/tKey'
+import type { HelpersServerTimeQuery } from '@/relay/__generated__/HelpersServerTimeQuery.graphql'
 import type { MatchPeriod } from '@/relay/__generated__/LiveTime.graphql'
 
 const listeners = new Set<() => void>()
@@ -24,8 +26,59 @@ function subscribe(cb: () => void) {
 }
 
 const noop = () => () => {}
+/** Server clock minus device clock in ms, so live clocks don't drift with a skewed device clock. */
+let clockOffset = 0
 // floored to the second so the snapshot is stable between ticks
-const snapshot = () => Math.floor(Date.now() / 1000) * 1000
+const snapshot = () => Math.floor((Date.now() + clockOffset) / 1000) * 1000
+
+const serverTimeQuery = graphql`
+  query HelpersServerTimeQuery {
+    serverTime
+  }
+`
+const CLOCK_SAMPLES = 3
+
+/**
+ * Measures the device clock against `serverTime`: the fastest of a few round trips gives
+ * offset = serverTime + roundTrip / 2 - now. Re-measures when the tab wakes up (sleep skews clocks).
+ * Returns the cleanup, for a useEffect.
+ */
+export function syncServerClock(env: Environment) {
+  let cancelled = false
+
+  async function sync() {
+    let best: { rtt: number; offset: number } | null = null
+    for (let i = 0; i < CLOCK_SAMPLES && !cancelled; i++) {
+      const sent = Date.now()
+      try {
+        const d = await fetchQuery<HelpersServerTimeQuery>(
+          env,
+          serverTimeQuery,
+          {},
+          { fetchPolicy: 'network-only' }
+        ).toPromise()
+        const received = Date.now()
+        const rtt = received - sent
+        if (d && (!best || rtt < best.rtt))
+          best = { rtt, offset: Date.parse(d.serverTime) + rtt / 2 - received }
+      } catch (e) {
+        console.error('[server-clock] sync failed', e)
+        return
+      }
+    }
+    if (best && !cancelled) clockOffset = best.offset
+  }
+
+  const onVisibility = () => {
+    if (document.visibilityState === 'visible') sync()
+  }
+  sync()
+  document.addEventListener('visibilitychange', onVisibility)
+  return () => {
+    cancelled = true
+    document.removeEventListener('visibilitychange', onVisibility)
+  }
+}
 
 /** Current time, re-rendering once a second while `active`. Remount-safe: always fresh. */
 export function useNow(active = true) {

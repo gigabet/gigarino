@@ -4,7 +4,7 @@ import { AlertCircleIcon, CheckCircle2Icon, Loader2Icon, MailIcon, UserIcon } fr
 import { motion } from 'motion/react'
 import Form from 'next/form'
 import { Activity, useActionState } from 'react'
-import { changeDetails } from '@/app/user/account/actions'
+import { changeDetails, resendVerification } from '@/app/user/account/actions'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useT } from '@/context/providers'
@@ -102,6 +102,7 @@ export default function DetailsForm(props: {
                 readOnly
               />
             </div>
+            <ResendVerification />
           </div>
 
           <button
@@ -121,5 +122,30 @@ export default function DetailsForm(props: {
         </Form>
       </div>
     </motion.div>
+  )
+}
+
+function ResendVerification() {
+  const t = useT()
+  const [state, action, isPending] = useActionState(resendVerification, {
+    message: null,
+    error: null,
+  })
+
+  return (
+    <p className='text-secondary text-xs'>
+      {state.message ?? state.error ?? t("Didn't get the verification email?")}{' '}
+      {!state.message && (
+        // formAction: this sits inside the details <form>, so it must not submit that one
+        <button
+          type='submit'
+          formAction={action}
+          disabled={isPending}
+          className='text-brand font-medium hover:underline disabled:opacity-50'
+        >
+          {isPending ? t('Sending...') : t('Resend link')}
+        </button>
+      )}
+    </p>
   )
 }

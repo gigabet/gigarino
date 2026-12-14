@@ -116,7 +116,11 @@ export default function GameSection({
   )
 }
 
-export function GameCard({ game }: { game: Game }) {
+export function GameCard({
+  game,
+}: {
+  game: Pick<Game, 'uuid' | 'name' | 'isNew' | 'providerName'> & { image: string | null }
+}) {
   const router = useRouter()
   const setLoading = useSetAtom(isLoadingOverlayState)
 

@@ -1,7 +1,16 @@
 import { isArray } from 'lodash'
-import { tKey } from '@/i18n/tKey'
+import { tKey, tKeysObj } from '@/i18n/tKey'
 import { getToken } from '@/lib/auth'
-import type { ApiResponse, ErrorResponse, GamesResponse, ProvidersResponse } from '@/types'
+import type {
+  ApiResponse,
+  ErrorResponse,
+  GameDetailDto,
+  GameSessionListDto,
+  GamesResponse,
+  GameTagDto,
+  GameTypeDto,
+  ProvidersResponse,
+} from '@/types'
 
 export const categories = {
   [tKey('Providers')]: { icon: 'StoreIcon', slug: 'providers', query: '' },
@@ -71,6 +80,73 @@ export const getGameQuery = (query: string) => {
     const { data } = (await res.json()) as ApiResponse<GamesResponse>
     return data
   }
+}
+
+/** Adds the list filters (`?type=`, `?tag=`) to a category's base query. */
+export function withFilters(query: string, filters: { type?: string | null; tag?: string | null }) {
+  const params = new URLSearchParams(query)
+  if (filters.type) params.set('type', filters.type)
+  if (filters.tag) params.set('tag', filters.tag)
+  const s = params.toString()
+  return s ? `?${s}` : ''
+}
+
+export const gameTypesQuery = async (): Promise<GameTypeDto[]> => {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/games/types`)
+  if (!res.ok) return []
+  const { data } = (await res.json()) as ApiResponse<GameTypeDto[]>
+  return data ?? []
+}
+
+export const gameTagsQuery = async (): Promise<GameTagDto[]> => {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/games/tags`)
+  if (!res.ok) return []
+  const { data } = (await res.json()) as ApiResponse<GameTagDto[]>
+  return data ?? []
+}
+
+/** Game types come from the provider catalog; the common ones are translated, others shown as-is. */
+export const GAME_TYPE_LABELS: Record<string, string> = tKeysObj({
+  slots: 'Slots',
+  roulette: 'Roulette',
+  blackjack: 'Blackjack',
+  baccarat: 'Baccarat',
+  poker: 'Poker',
+  'video poker': 'Video Poker',
+  'table games': 'Table Games',
+  'live casino': 'Live Casino',
+  'live dealer': 'Live Dealer',
+  crash: 'Crash',
+  lottery: 'Lottery',
+  bingo: 'Bingo',
+  keno: 'Keno',
+  scratch: 'Scratch Cards',
+  'scratch cards': 'Scratch Cards',
+  'virtual sports': 'Virtual Sports',
+})
+
+const RECENT_GAMES = 4
+
+/** The player's last few distinct games, newest first, from their game sessions. */
+export const recentGamesQuery = async (): Promise<GameDetailDto[]> => {
+  const token = await getToken()
+  if (!token) return []
+
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/game-sessions/sessions`, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  if (!res.ok) return []
+  const { data } = (await res.json()) as ApiResponse<GameSessionListDto[]>
+
+  const uuids = [...new Set((data ?? []).map(s => s.gameUuid))].slice(0, RECENT_GAMES)
+  const games = await Promise.all(
+    uuids.map(async uuid => {
+      const r = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/games/${uuid}`)
+      if (!r.ok) return null // a game can leave the catalog after it was played
+      return ((await r.json()) as ApiResponse<GameDetailDto>).data ?? null
+    })
+  )
+  return games.filter(g => g !== null)
 }
 
 export const providersQuery = async (): Promise<ProvidersResponse | []> => {
