@@ -24,6 +24,8 @@ const SPORT_NAME: Record<string, string> = {
   'table-tennis': tKey('Table Tennis'),
   basketball: tKey('Basketball'),
   'ice-hockey': tKey('Ice Hockey'),
+  volleyball: tKey('Volleyball'),
+  handball: tKey('Handball'),
   'american-football': tKey('American Football'),
   baseball: tKey('Baseball'),
 }

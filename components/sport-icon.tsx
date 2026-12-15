@@ -9,6 +9,7 @@ import {
   GiVolleyballBall,
 } from 'react-icons/gi'
 import type { IconBaseProps } from 'react-icons/lib'
+import { MdSportsHandball } from 'react-icons/md'
 import { getSportTheme } from '@/lib/sport-theme'
 import { cn } from '@/lib/utils'
 import type { Sport } from '@/types'
@@ -51,6 +52,8 @@ export function SportIcon({
       return <GiTennisBall {...finalProps} />
     case 'volleyball':
       return <GiVolleyballBall {...finalProps} />
+    case 'handball':
+      return <MdSportsHandball {...finalProps} />
     case 'table-tennis':
       return <GiPingPongBat {...finalProps} />
     case 'ice-hockey':

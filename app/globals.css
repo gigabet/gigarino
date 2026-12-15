@@ -195,6 +195,7 @@ layer(base);
     /* promo card motifs: softer on the solid light panels (ink on lime reads heavy) */
     --promo-motif-alpha: 20%;
     --sport-volleyball-fg: var(--color-yellow-950);
+    --sport-handball: #0d9488;
     --sport-table-tennis: #dc2626;
     --sport-esports: #9333ea;
 
@@ -291,6 +292,7 @@ layer(base);
     --sport-basketball: #fb923c;
     --sport-ice-hockey: #38bdf8;
     --sport-volleyball: #f5e050;
+    --sport-handball: #2dd4bf;
     --sport-table-tennis: #dc2626;
     --sport-esports: #c084fc;
   }

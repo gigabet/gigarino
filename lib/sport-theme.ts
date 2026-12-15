@@ -17,6 +17,7 @@ const cssVarFor: Record<string, string> = {
   basketball: 'basketball',
   'ice-hockey': 'ice-hockey',
   volleyball: 'volleyball',
+  handball: 'handball',
   'table-tennis': 'table-tennis',
   esoccer: 'esports',
   etennis: 'esports',

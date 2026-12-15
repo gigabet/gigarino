@@ -303,6 +303,10 @@
     "de": "Auswärtsteam Gesamt",
     "tr": "Deplasman Takımı Toplamı"
   },
+  "Baccarat": {
+    "de": "Baccarat",
+    "tr": "Bakara"
+  },
   "Back to Login": {
     "de": "Zurück zur Anmeldung",
     "tr": "Girişe Dön"
@@ -310,6 +314,14 @@
   "Balance": {
     "de": "Guthaben",
     "tr": "Bakiye"
+  },
+  "Bank": {
+    "de": "Bank",
+    "tr": "Banka"
+  },
+  "Bank code": {
+    "de": "Bankcode",
+    "tr": "Banka kodu"
   },
   "Banker": {
     "de": "Banker",
@@ -363,6 +375,18 @@
     "de": "Wetten eingeschränkt.",
     "tr": "Bahis kısıtlı."
   },
+  "Bingo": {
+    "de": "Bingo",
+    "tr": "Tombala"
+  },
+  "Blackjack": {
+    "de": "Blackjack",
+    "tr": "Blackjack"
+  },
+  "Bonus": {
+    "de": "Bonus",
+    "tr": "Bonus"
+  },
   "Bonus Balance": {
     "de": "Bonusguthaben",
     "tr": "Bonus Bakiyesi"
@@ -374,6 +398,10 @@
   "Bonus Details": {
     "de": "Bonusdetails",
     "tr": "Bonus Detayları"
+  },
+  "Bonus History": {
+    "de": "Bonusverlauf",
+    "tr": "Bonus Geçmişi"
   },
   "Bonus Multiplier:": {
     "de": "Bonus-Multiplikator:",
@@ -511,6 +539,14 @@
     "de": "Benutzernamen wählen",
     "tr": "Bir kullanıcı adı seçin"
   },
+  "Choose your bank": {
+    "de": "Bank auswählen",
+    "tr": "Bankanızı seçin"
+  },
+  "Choose your bank.": {
+    "de": "Bitte wähle deine Bank aus.",
+    "tr": "Lütfen bankanızı seçin."
+  },
   "Claim now": {
     "de": "Jetzt beanspruchen",
     "tr": "Şimdi talep et"
@@ -571,6 +607,10 @@
     "de": "Kombi der Woche",
     "tr": "Haftanın Kombinesi"
   },
+  "Completed": {
+    "de": "Abgeschlossen",
+    "tr": "Tamamlandı"
+  },
   "Confirm cash out": {
     "de": "Cashout bestätigen",
     "tr": "Nakit çekmeyi onayla"
@@ -583,9 +623,21 @@
     "de": "Passwort bestätigen",
     "tr": "Şifreyi Onayla"
   },
+  "Confirm with your password": {
+    "de": "Mit Passwort bestätigen",
+    "tr": "Şifrenizle onaylayın"
+  },
   "Confirm your password": {
     "de": "Passwort bestätigen",
     "tr": "Şifrenizi onaylayın"
+  },
+  "Confirmed": {
+    "de": "Bestätigt",
+    "tr": "Onaylandı"
+  },
+  "Continue to payment": {
+    "de": "Weiter zur Zahlung",
+    "tr": "Ödemeye devam et"
   },
   "Cookie Notice": {
     "de": "Cookie-Hinweis",
@@ -639,6 +691,10 @@
     "de": "Passwort konnte nicht geändert werden.",
     "tr": "Şifre değiştirilemedi."
   },
+  "Could not send the verification email.": {
+    "de": "Die Bestätigungs-E-Mail konnte nicht gesendet werden.",
+    "tr": "Doğrulama e-postası gönderilemedi."
+  },
   "Could not update favourites.": {
     "de": "Favoriten nicht aktualisiert.",
     "tr": "Favoriler güncellenemedi."
@@ -650,6 +706,10 @@
   "Country": {
     "de": "Land",
     "tr": "Ülke"
+  },
+  "Crash": {
+    "de": "Crash",
+    "tr": "Crash"
   },
   "Create a password": {
     "de": "Passwort erstellen",
@@ -711,6 +771,14 @@
     "de": "Einzahlung",
     "tr": "Para yatırma"
   },
+  "Deposit failed.": {
+    "de": "Einzahlung fehlgeschlagen.",
+    "tr": "Para yatırma başarısız oldu."
+  },
+  "Deposits & Withdrawals": {
+    "de": "Ein- & Auszahlungen",
+    "tr": "Para Yatırma ve Çekme"
+  },
   "Description": {
     "de": "Beschreibung",
     "tr": "Açıklama"
@@ -722,6 +790,10 @@
   "Details changed.": {
     "de": "Details geändert.",
     "tr": "Bilgiler değiştirildi."
+  },
+  "Didn't get the verification email?": {
+    "de": "Keine Bestätigungs-E-Mail erhalten?",
+    "tr": "Doğrulama e-postası gelmedi mi?"
   },
   "Display name": {
     "de": "Anzeigename",
@@ -775,6 +847,10 @@
     "de": "E-Mail oder Benutzername",
     "tr": "E-posta veya Kullanıcı Adı"
   },
+  "Email verified": {
+    "de": "E-Mail bestätigt",
+    "tr": "E-posta doğrulandı"
+  },
   "Ended": {
     "de": "Beendet",
     "tr": "Bitti"
@@ -786,6 +862,10 @@
   "Enter amount": {
     "de": "Betrag eingeben",
     "tr": "Tutar girin"
+  },
+  "Enter an amount.": {
+    "de": "Bitte gib einen Betrag ein.",
+    "tr": "Lütfen bir tutar girin."
   },
   "Enter your current password": {
     "de": "Geben Sie Ihr aktuelles Passwort ein",
@@ -799,6 +879,10 @@
     "de": "Geben Sie Ihre E-Mail-Adresse ein und wir senden Ihnen einen Link zum Zurücksetzen Ihres Passworts.",
     "tr": "E-posta adresinizi girin; şifrenizi sıfırlamanız için size bir bağlantı gönderelim."
   },
+  "Enter your IBAN.": {
+    "de": "Bitte gib deine IBAN ein.",
+    "tr": "Lütfen IBAN numaranızı girin."
+  },
   "Enter your new password.": {
     "de": "Geben Sie Ihr neues Passwort ein.",
     "tr": "Yeni şifrenizi girin."
@@ -806,6 +890,10 @@
   "Enter your password": {
     "de": "Passwort eingeben",
     "tr": "Şifrenizi girin"
+  },
+  "Enter your password.": {
+    "de": "Bitte gib dein Passwort ein.",
+    "tr": "Lütfen şifrenizi girin."
   },
   "Enter your username or email": {
     "de": "Benutzername oder E-Mail eingeben",
@@ -862,6 +950,10 @@
   "Extra Time": {
     "de": "Verlängerung",
     "tr": "Uzatma"
+  },
+  "Failed": {
+    "de": "Fehlgeschlagen",
+    "tr": "Başarısız"
   },
   "Failed to fetch games": {
     "de": "Spiele konnten nicht geladen werden",
@@ -963,6 +1055,10 @@
     "de": "Spiele von {name}",
     "tr": "{name} oyunları"
   },
+  "Go to account": {
+    "de": "Zum Konto",
+    "tr": "Hesaba git"
+  },
   "Goal": {
     "de": "Tor",
     "tr": "Gol"
@@ -998,6 +1094,10 @@
   "Halftime": {
     "de": "Halbzeit",
     "tr": "Devre"
+  },
+  "Handball": {
+    "de": "Handball",
+    "tr": "Hentbol"
   },
   "Handicap": {
     "de": "Handicap",
@@ -1047,6 +1147,10 @@
     "de": "Ich bestätige, dass ich mindestens 18 Jahre alt bin, und akzeptiere die Bedingungen für verantwortungsvolles Spielen.",
     "tr": "18 yaşından büyük olduğumu onaylıyor ve sorumlu oyun koşullarını kabul ediyorum"
   },
+  "IBAN": {
+    "de": "IBAN",
+    "tr": "IBAN"
+  },
   "Ice Hockey": {
     "de": "Eishockey",
     "tr": "Buz Hokeyi"
@@ -1059,6 +1163,10 @@
     "de": "Wenn das Problem weiterhin besteht, wenden Sie sich an den Support.",
     "tr": "Sorun devam ederse destek ekibiyle iletişime geçin."
   },
+  "If your email is not verified yet, we sent you a new link.": {
+    "de": "Falls deine E-Mail noch nicht bestätigt ist, haben wir dir einen neuen Link gesendet.",
+    "tr": "E-postanız henüz doğrulanmadıysa size yeni bir bağlantı gönderdik."
+  },
   "In Play": {
     "de": "Live",
     "tr": "Canlı"
@@ -1066,6 +1174,10 @@
   "in the next {window}": {
     "de": "in den nächsten {window}",
     "tr": "sonraki {window} içinde"
+  },
+  "Incorrect password.": {
+    "de": "Falsches Passwort.",
+    "tr": "Şifre yanlış."
   },
   "Insufficient funds.": {
     "de": "Guthaben unzureichend.",
@@ -1090,6 +1202,10 @@
   "Join now": {
     "de": "Jetzt beitreten",
     "tr": "Hemen katıl"
+  },
+  "Keno": {
+    "de": "Keno",
+    "tr": "Keno"
   },
   "Key passes": {
     "de": "Kernpässe",
@@ -1139,9 +1255,17 @@
     "de": "Live-Casino",
     "tr": "Canlı Casino"
   },
+  "Live Dealer": {
+    "de": "Live-Dealer",
+    "tr": "Canlı Krupiye"
+  },
   "Live prices unavailable": {
     "de": "Live-Quoten nicht verfügbar",
     "tr": "Canlı oranlar mevcut değil"
+  },
+  "Load more": {
+    "de": "Mehr laden",
+    "tr": "Daha fazla yükle"
   },
   "Log In": {
     "de": "Anmelden",
@@ -1166,6 +1290,10 @@
   "Lost": {
     "de": "Verloren",
     "tr": "Kaybetti"
+  },
+  "Lottery": {
+    "de": "Lotterie",
+    "tr": "Piyango"
   },
   "Main": {
     "de": "Haupt",
@@ -1563,6 +1691,10 @@
     "de": "Punkte",
     "tr": "Puanlar"
   },
+  "Poker": {
+    "de": "Poker",
+    "tr": "Poker"
+  },
   "Possession": {
     "de": "Ballbesitz",
     "tr": "Topla oynama"
@@ -1595,6 +1727,10 @@
     "de": "Datenschutzhinweis",
     "tr": "Gizlilik Bildirimi"
   },
+  "Processing": {
+    "de": "In Bearbeitung",
+    "tr": "İşleniyor"
+  },
   "Processing...": {
     "de": "Wird bearbeitet...",
     "tr": "İşleniyor..."
@@ -1626,6 +1762,10 @@
   "Recent Transactions": {
     "de": "Letzte Transaktionen",
     "tr": "Son İşlemler"
+  },
+  "Recently Played": {
+    "de": "Zuletzt gespielt",
+    "tr": "Son Oynananlar"
   },
   "Reclaim your losses": {
     "de": "Verluste zurückholen",
@@ -1699,6 +1839,10 @@
     "de": "Auszahlung beantragen",
     "tr": "Para Çekme Talebi"
   },
+  "Resend link": {
+    "de": "Link erneut senden",
+    "tr": "Bağlantıyı tekrar gönder"
+  },
   "Reset Password": {
     "de": "Passwort zurücksetzen",
     "tr": "Şifreyi Sıfırla"
@@ -1739,6 +1883,10 @@
     "de": "Auszahlung",
     "tr": "Getiri"
   },
+  "Roulette": {
+    "de": "Roulette",
+    "tr": "Rulet"
+  },
   "Round": {
     "de": "Runde",
     "tr": "Tur"
@@ -1754,6 +1902,10 @@
   "Saves": {
     "de": "Paraden",
     "tr": "Kurtarışlar"
+  },
+  "Scratch Cards": {
+    "de": "Rubbellose",
+    "tr": "Kazı Kazan"
   },
   "Scroll left": {
     "de": "Nach links scrollen",
@@ -1847,6 +1999,10 @@
     "de": "Link senden",
     "tr": "Bağlantı Gönder"
   },
+  "Sending...": {
+    "de": "Wird gesendet...",
+    "tr": "Gönderiliyor..."
+  },
   "Set Betting": {
     "de": "Satzwette",
     "tr": "Set Bahsi"
@@ -1931,6 +2087,10 @@
     "de": "Slots und Live-Casino",
     "tr": "Slot ve Canlı Casino"
   },
+  "Slots": {
+    "de": "Slots",
+    "tr": "Slotlar"
+  },
   "Something went wrong loading this section.": {
     "de": "Fehler beim Laden dieses Abschnitts.",
     "tr": "Bu bölüm yüklenirken bir hata oluştu."
@@ -1999,9 +2159,21 @@
     "de": "System",
     "tr": "Sistem"
   },
+  "System {k}/{n}": {
+    "de": "System {k}/{n}",
+    "tr": "Sistem {k}/{n}"
+  },
+  "System {k}/{n} + {b}B": {
+    "de": "System {k}/{n} + {b}B",
+    "tr": "Sistem {k}/{n} + {b}B"
+  },
   "System bet not supported.": {
     "de": "Systemwette nicht unterstützt.",
     "tr": "Sistem bahsi desteklenmiyor."
+  },
+  "Table Games": {
+    "de": "Tischspiele",
+    "tr": "Masa Oyunları"
   },
   "Table Tennis": {
     "de": "Tischtennis",
@@ -2043,6 +2215,14 @@
     "de": "AGB",
     "tr": "Şartlar ve Koşullar"
   },
+  "Thanks! Your email address is confirmed.": {
+    "de": "Danke! Deine E-Mail-Adresse ist bestätigt.",
+    "tr": "Teşekkürler! E-posta adresiniz onaylandı."
+  },
+  "The amount is reserved right away and refunded if the bank transfer fails.": {
+    "de": "Der Betrag wird sofort reserviert und erstattet, falls die Überweisung fehlschlägt.",
+    "tr": "Tutar hemen bloke edilir; banka transferi başarısız olursa iade edilir."
+  },
   "The bonus includes {quantity} freespins for the game {game}.": {
     "de": "Der Bonus enthält {quantity} Freispiele für das Spiel {game}.",
     "tr": "Bonus, {game} oyunu için {quantity} bedava dönüş içerir."
@@ -2070,6 +2250,14 @@
   "This event may have ended, been removed, or is temporarily unavailable.": {
     "de": "Event evtl. beendet, entfernt oder vorübergehend nicht verfügbar.",
     "tr": "Etkinlik bitmiş, kaldırılmış veya geçici olarak kullanılamıyor olabilir."
+  },
+  "This link has already been used.": {
+    "de": "Dieser Link wurde bereits verwendet.",
+    "tr": "Bu bağlantı zaten kullanılmış."
+  },
+  "This verification link is invalid or has expired.": {
+    "de": "Dieser Bestätigungslink ist ungültig oder abgelaufen.",
+    "tr": "Bu doğrulama bağlantısı geçersiz veya süresi dolmuş."
   },
   "Ticket details": {
     "de": "Ticketdetails",
@@ -2207,6 +2395,14 @@
     "de": "Nur gültig für {scope}.",
     "tr": "Yalnızca {scope} için geçerlidir."
   },
+  "Verification failed": {
+    "de": "Bestätigung fehlgeschlagen",
+    "tr": "Doğrulama başarısız"
+  },
+  "Video Poker": {
+    "de": "Video-Poker",
+    "tr": "Video Poker"
+  },
   "View all": {
     "de": "Alle anzeigen",
     "tr": "Tümünü gör"
@@ -2239,6 +2435,10 @@
     "de": "Ungültig",
     "tr": "Geçersiz"
   },
+  "Voided": {
+    "de": "Annulliert",
+    "tr": "İptal edildi"
+  },
   "vs": {
     "de": "vs.",
     "tr": "vs."
@@ -2246,6 +2446,10 @@
   "W": {
     "de": "S",
     "tr": "K"
+  },
+  "Wagered {progress} / {required}": {
+    "de": "Umgesetzt {progress} / {required}",
+    "tr": "Çevrilen {progress} / {required}"
   },
   "Wagering Progress": {
     "de": "Umsatzfortschritt",
@@ -2295,6 +2499,18 @@
     "de": "Guthaben auszahlen",
     "tr": "Para Çek"
   },
+  "Withdrawal": {
+    "de": "Auszahlung",
+    "tr": "Para Çekme"
+  },
+  "Withdrawal failed.": {
+    "de": "Auszahlung fehlgeschlagen.",
+    "tr": "Para çekme başarısız oldu."
+  },
+  "Withdrawal requested. You can follow it in your payment history.": {
+    "de": "Auszahlung beantragt. Den Status siehst du in deinem Zahlungsverlauf.",
+    "tr": "Para çekme talebi alındı. Durumunu ödeme geçmişinizden takip edebilirsiniz."
+  },
   "Won": {
     "de": "Gewonnen",
     "tr": "Kazandı"
@@ -2323,6 +2539,10 @@
     "de": "Gestern",
     "tr": "Dün"
   },
+  "You can request a new one from your account.": {
+    "de": "Du kannst in deinem Konto einen neuen anfordern.",
+    "tr": "Hesabınızdan yeni bir bağlantı isteyebilirsiniz."
+  },
   "You must be logged in": {
     "de": "Sie müssen angemeldet sein",
     "tr": "Giriş yapmanız gerekiyor"
@@ -2330,6 +2550,10 @@
   "You must bet a total of {amount} before you can withdraw your bonus winnings.": {
     "de": "Sie müssen insgesamt {amount} setzen, bevor Sie Ihre Bonusgewinne abheben können.",
     "tr": "Bonus kazancınızı çekebilmek için toplam {amount} bahis yapmalısınız."
+  },
+  "You will be redirected to our payment partner to complete the bank transfer.": {
+    "de": "Du wirst zu unserem Zahlungspartner weitergeleitet, um die Überweisung abzuschließen.",
+    "tr": "Banka transferini tamamlamak için ödeme ortağımıza yönlendirileceksiniz."
   },
   "You'll receive": {
     "de": "Sie erhalten",
@@ -2339,228 +2563,12 @@
     "de": "Ihr Wettschein ist leer",
     "tr": "Kuponunuz boş"
   },
-  "Baccarat": {
-    "de": "Baccarat",
-    "tr": "Bakara"
-  },
-  "Bank": {
-    "de": "Bank",
-    "tr": "Banka"
-  },
-  "Bank code": {
-    "de": "Bankcode",
-    "tr": "Banka kodu"
-  },
-  "Bingo": {
-    "de": "Bingo",
-    "tr": "Tombala"
-  },
-  "Blackjack": {
-    "de": "Blackjack",
-    "tr": "Blackjack"
-  },
-  "Bonus": {
-    "de": "Bonus",
-    "tr": "Bonus"
-  },
-  "Bonus History": {
-    "de": "Bonusverlauf",
-    "tr": "Bonus Geçmişi"
-  },
-  "Choose your bank": {
-    "de": "Bank auswählen",
-    "tr": "Bankanızı seçin"
-  },
-  "Choose your bank.": {
-    "de": "Bitte wähle deine Bank aus.",
-    "tr": "Lütfen bankanızı seçin."
-  },
-  "Completed": {
-    "de": "Abgeschlossen",
-    "tr": "Tamamlandı"
-  },
-  "Confirm with your password": {
-    "de": "Mit Passwort bestätigen",
-    "tr": "Şifrenizle onaylayın"
-  },
-  "Confirmed": {
-    "de": "Bestätigt",
-    "tr": "Onaylandı"
-  },
-  "Continue to payment": {
-    "de": "Weiter zur Zahlung",
-    "tr": "Ödemeye devam et"
-  },
-  "Could not send the verification email.": {
-    "de": "Die Bestätigungs-E-Mail konnte nicht gesendet werden.",
-    "tr": "Doğrulama e-postası gönderilemedi."
-  },
-  "Crash": {
-    "de": "Crash",
-    "tr": "Crash"
-  },
-  "Deposit failed.": {
-    "de": "Einzahlung fehlgeschlagen.",
-    "tr": "Para yatırma başarısız oldu."
-  },
-  "Deposits & Withdrawals": {
-    "de": "Ein- & Auszahlungen",
-    "tr": "Para Yatırma ve Çekme"
-  },
-  "Didn't get the verification email?": {
-    "de": "Keine Bestätigungs-E-Mail erhalten?",
-    "tr": "Doğrulama e-postası gelmedi mi?"
-  },
-  "Email verified": {
-    "de": "E-Mail bestätigt",
-    "tr": "E-posta doğrulandı"
-  },
-  "Enter an amount.": {
-    "de": "Bitte gib einen Betrag ein.",
-    "tr": "Lütfen bir tutar girin."
-  },
-  "Enter your IBAN.": {
-    "de": "Bitte gib deine IBAN ein.",
-    "tr": "Lütfen IBAN numaranızı girin."
-  },
-  "Enter your password.": {
-    "de": "Bitte gib dein Passwort ein.",
-    "tr": "Lütfen şifrenizi girin."
-  },
-  "Failed": {
-    "de": "Fehlgeschlagen",
-    "tr": "Başarısız"
-  },
-  "Go to account": {
-    "de": "Zum Konto",
-    "tr": "Hesaba git"
-  },
-  "IBAN": {
-    "de": "IBAN",
-    "tr": "IBAN"
-  },
-  "If your email is not verified yet, we sent you a new link.": {
-    "de": "Falls deine E-Mail noch nicht bestätigt ist, haben wir dir einen neuen Link gesendet.",
-    "tr": "E-postanız henüz doğrulanmadıysa size yeni bir bağlantı gönderdik."
-  },
-  "Incorrect password.": {
-    "de": "Falsches Passwort.",
-    "tr": "Şifre yanlış."
-  },
-  "Keno": {
-    "de": "Keno",
-    "tr": "Keno"
-  },
-  "Live Dealer": {
-    "de": "Live-Dealer",
-    "tr": "Canlı Krupiye"
-  },
-  "Load more": {
-    "de": "Mehr laden",
-    "tr": "Daha fazla yükle"
-  },
-  "Lottery": {
-    "de": "Lotterie",
-    "tr": "Piyango"
-  },
-  "Poker": {
-    "de": "Poker",
-    "tr": "Poker"
-  },
-  "Processing": {
-    "de": "In Bearbeitung",
-    "tr": "İşleniyor"
-  },
-  "Recently Played": {
-    "de": "Zuletzt gespielt",
-    "tr": "Son Oynananlar"
-  },
-  "Resend link": {
-    "de": "Link erneut senden",
-    "tr": "Bağlantıyı tekrar gönder"
-  },
-  "Roulette": {
-    "de": "Roulette",
-    "tr": "Rulet"
-  },
-  "Scratch Cards": {
-    "de": "Rubbellose",
-    "tr": "Kazı Kazan"
-  },
-  "Sending...": {
-    "de": "Wird gesendet...",
-    "tr": "Gönderiliyor..."
-  },
-  "Slots": {
-    "de": "Slots",
-    "tr": "Slotlar"
-  },
-  "System {k}/{n}": {
-    "de": "System {k}/{n}",
-    "tr": "Sistem {k}/{n}"
-  },
-  "System {k}/{n} + {b}B": {
-    "de": "System {k}/{n} + {b}B",
-    "tr": "Sistem {k}/{n} + {b}B"
-  },
-  "Table Games": {
-    "de": "Tischspiele",
-    "tr": "Masa Oyunları"
-  },
-  "Thanks! Your email address is confirmed.": {
-    "de": "Danke! Deine E-Mail-Adresse ist bestätigt.",
-    "tr": "Teşekkürler! E-posta adresiniz onaylandı."
-  },
-  "The amount is reserved right away and refunded if the bank transfer fails.": {
-    "de": "Der Betrag wird sofort reserviert und erstattet, falls die Überweisung fehlschlägt.",
-    "tr": "Tutar hemen bloke edilir; banka transferi başarısız olursa iade edilir."
-  },
-  "This link has already been used.": {
-    "de": "Dieser Link wurde bereits verwendet.",
-    "tr": "Bu bağlantı zaten kullanılmış."
-  },
-  "This verification link is invalid or has expired.": {
-    "de": "Dieser Bestätigungslink ist ungültig oder abgelaufen.",
-    "tr": "Bu doğrulama bağlantısı geçersiz veya süresi dolmuş."
-  },
-  "Verification failed": {
-    "de": "Bestätigung fehlgeschlagen",
-    "tr": "Doğrulama başarısız"
-  },
-  "Video Poker": {
-    "de": "Video-Poker",
-    "tr": "Video Poker"
-  },
-  "Voided": {
-    "de": "Annulliert",
-    "tr": "İptal edildi"
-  },
-  "Wagered {progress} / {required}": {
-    "de": "Umgesetzt {progress} / {required}",
-    "tr": "Çevrilen {progress} / {required}"
-  },
-  "Withdrawal": {
-    "de": "Auszahlung",
-    "tr": "Para Çekme"
-  },
-  "Withdrawal failed.": {
-    "de": "Auszahlung fehlgeschlagen.",
-    "tr": "Para çekme başarısız oldu."
-  },
-  "Withdrawal requested. You can follow it in your payment history.": {
-    "de": "Auszahlung beantragt. Den Status siehst du in deinem Zahlungsverlauf.",
-    "tr": "Para çekme talebi alındı. Durumunu ödeme geçmişinizden takip edebilirsiniz."
-  },
-  "You can request a new one from your account.": {
-    "de": "Du kannst in deinem Konto einen neuen anfordern.",
-    "tr": "Hesabınızdan yeni bir bağlantı isteyebilirsiniz."
-  },
-  "You will be redirected to our payment partner to complete the bank transfer.": {
-    "de": "Du wirst zu unserem Zahlungspartner weitergeleitet, um die Überweisung abzuschließen.",
-    "tr": "Banka transferini tamamlamak için ödeme ortağımıza yönlendirileceksiniz."
-  },
   "Your deposit is being processed. Your balance updates once it is confirmed.": {
     "de": "Deine Einzahlung wird bearbeitet. Dein Guthaben wird nach der Bestätigung aktualisiert.",
     "tr": "Para yatırma işleminiz işleniyor. Onaylandığında bakiyeniz güncellenecek."
+  },
+  "Volleyball": {
+    "de": "Volleyball",
+    "tr": "Voleybol"
   }
 }
