@@ -57,7 +57,7 @@ export default function LiveEventList(props: {
         first: { type: "Int", defaultValue: 20 }
         after: { type: "String" }
         orderBy: { type: "LiveEventOrder", defaultValue: TOURNAMENT }
-        sport: { type: "String" }
+        sport: { type: "SportKey" }
         search: { type: "String" }
         category: { type: "String" }
       ) {

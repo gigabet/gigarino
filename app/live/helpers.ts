@@ -159,12 +159,12 @@ const PERIODS_BY_SPORT: Record<string, MatchPeriod[]> = {
   esoccer: HALVES,
   basketball: QUARTERS,
   ebasketball: QUARTERS,
-  'ice-hockey': THIRDS,
-  'e-ice-hockey': THIRDS,
+  'ice_hockey': THIRDS,
+  'e_ice_hockey': THIRDS,
   tennis: SETS,
   etennis: SETS,
   volleyball: SETS,
-  'table-tennis': SETS,
+  'table_tennis': SETS,
 }
 
 /** Names the n-th (1-based) entry of `periodScores`; null when the sport or index is unmapped. */

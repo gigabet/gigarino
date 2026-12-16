@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<45a70dc9481a5f208054d820f97cbf70>>
+ * @generated SignedSource<<331b22cee245a08d877534983d2071f8>>
  * @lightSyntaxTransform
  */
 
@@ -10,11 +10,12 @@
 import { ReaderFragment } from 'relay-runtime';
 export type EventStatus = "ABANDONED" | "CANCELLED" | "ENDED" | "LIVE" | "POSTPONED" | "SCHEDULED" | "%future added value";
 export type Side = "AWAY" | "HOME" | "%future added value";
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type ServingIndicator$data = {
   readonly serving: Side | null | undefined;
   readonly sport: {
-    readonly key: string;
+    readonly key: SportKey;
   };
   readonly status: EventStatus;
   readonly " $fragmentType": "ServingIndicator";

@@ -15,14 +15,14 @@ const cssVarFor: Record<string, string> = {
   football: 'football',
   tennis: 'tennis',
   basketball: 'basketball',
-  'ice-hockey': 'ice-hockey',
+  ice_hockey: 'ice-hockey',
   volleyball: 'volleyball',
   handball: 'handball',
-  'table-tennis': 'table-tennis',
+  table_tennis: 'table-tennis',
   esoccer: 'esports',
   etennis: 'esports',
   ebasketball: 'esports',
-  'e-ice-hockey': 'esports',
+  e_ice_hockey: 'esports',
   esports: 'esports',
 }
 

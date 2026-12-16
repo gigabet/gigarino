@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<6966177e6c79a5e60e717788d13513c0>>
+ * @generated SignedSource<<12fa749b3b9b2bb6e6f29d93b749493c>>
  * @lightSyntaxTransform
  */
 
@@ -9,8 +9,9 @@
 
 import { ConcreteRequest } from 'relay-runtime';
 import { FragmentRefs } from "relay-runtime";
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 export type SidebarSportDetails$variables = {
-  key?: string | null | undefined;
+  key?: SportKey | null | undefined;
 };
 export type SidebarSportDetails$data = {
   readonly sport: {
@@ -132,16 +133,16 @@ return {
     ]
   },
   "params": {
-    "cacheID": "534d54082d8e87be982aa33148dc2c23",
+    "cacheID": "866ea95b37f8f2d962b8f06431034e30",
     "id": null,
     "metadata": {},
     "name": "SidebarSportDetails",
     "operationKind": "query",
-    "text": "query SidebarSportDetails(\n  $key: String\n) {\n  sport(key: $key) {\n    ...SidebarCountryList\n    id\n  }\n}\n\nfragment SidebarCountryItem on Category {\n  id\n  key\n  countryCode\n  name\n  ...SidebarTournaments\n}\n\nfragment SidebarCountryList on Sport {\n  categories {\n    key\n    eventCount\n    countryCode\n    ...SidebarCountryItem\n    id\n  }\n}\n\nfragment SidebarTournaments on Category {\n  id\n}\n"
+    "text": "query SidebarSportDetails(\n  $key: SportKey\n) {\n  sport(key: $key) {\n    ...SidebarCountryList\n    id\n  }\n}\n\nfragment SidebarCountryItem on Category {\n  id\n  key\n  countryCode\n  name\n  ...SidebarTournaments\n}\n\nfragment SidebarCountryList on Sport {\n  categories {\n    key\n    eventCount\n    countryCode\n    ...SidebarCountryItem\n    id\n  }\n}\n\nfragment SidebarTournaments on Category {\n  id\n}\n"
   }
 };
 })();
 
-(node as any).hash = "add7c7a3493fa297ee75253a41c3dafa";
+(node as any).hash = "f0d5a849627a40f4a73caa7e7bb1cc19";
 
 export default node;

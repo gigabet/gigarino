@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<a0c20d8e81ef95c7ba7e9dd5f957f0b6>>
+ * @generated SignedSource<<9001a843fb5f4c8f84c4adad833852b6>>
  * @lightSyntaxTransform
  */
 
@@ -11,6 +11,7 @@ import { ReaderFragment } from 'relay-runtime';
 export type MarketKind = "anytime_goalscorer" | "away_over_under" | "both_teams_to_score" | "cards_both_teams" | "cards_both_teams_red" | "cards_over_under" | "corners_3_way" | "corners_away_over_under" | "corners_bands" | "corners_home_over_under" | "corners_over_under" | "correct_score" | "correct_set_score" | "deciding_set" | "double_chance" | "double_chance_goals_range" | "draw_no_bet" | "first_goal" | "first_set_winner" | "game_winner" | "goals_range" | "handicap" | "highest_scoring_period" | "home_over_under" | "last_goal" | "match_winner" | "next_goal" | "over_under" | "rest_of_game" | "result_btts" | "result_goals_range" | "result_total_goals" | "set_correct_score" | "set_handicap" | "set_winner" | "team_goals_range" | "team_to_score" | "teams_to_score" | "three_way_handicap" | "tied_after_regulation" | "total_goals_btts" | "total_odd_even" | "winning_margin" | "%future added value";
 export type MarketPeriod = "FIFTH_SET" | "FIRST_HALF" | "FIRST_PERIOD" | "FIRST_SET" | "FOURTH_PERIOD" | "FOURTH_SET" | "FULL_TIME" | "INCLUDING_OVERTIME" | "SECOND_HALF" | "SECOND_PERIOD" | "SECOND_SET" | "SEVENTH_SET" | "SIXTH_SET" | "THIRD_PERIOD" | "THIRD_SET" | "%future added value";
 export type OutcomeStatus = "OPEN" | "REMOVED" | "SUSPENDED" | "%future added value";
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type ListViewMarkets$data = {
   readonly markets: ReadonlyArray<{
@@ -25,7 +26,7 @@ export type ListViewMarkets$data = {
     readonly " $fragmentSpreads": FragmentRefs<"ListViewMarket">;
   }>;
   readonly sport: {
-    readonly key: string;
+    readonly key: SportKey;
   };
   readonly " $fragmentType": "ListViewMarkets";
 };

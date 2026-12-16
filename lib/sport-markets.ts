@@ -127,11 +127,11 @@ const BY_SPORT: Record<string, ModeColumns> = {
   etennis: TENNIS,
   basketball: BASKETBALL,
   ebasketball: BASKETBALL,
-  'ice-hockey': ICE_HOCKEY,
-  'e-ice-hockey': ICE_HOCKEY,
+  'ice_hockey': ICE_HOCKEY,
+  'e_ice_hockey': ICE_HOCKEY,
   volleyball: VOLLEYBALL,
   handball: HANDBALL,
-  'table-tennis': TABLE_TENNIS,
+  'table_tennis': TABLE_TENNIS,
   esports: ESPORTS,
 }
 

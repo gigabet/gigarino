@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<07b8422fee7924b06c835c4fe7254d56>>
+ * @generated SignedSource<<397c346e566b72af81d57131d6fa8af9>>
  * @lightSyntaxTransform
  */
 
@@ -8,6 +8,7 @@
 // @ts-nocheck
 
 import { ReaderFragment } from 'relay-runtime';
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type LiveStripTournament$data = {
   readonly category: {
@@ -15,7 +16,7 @@ export type LiveStripTournament$data = {
   };
   readonly name: string;
   readonly sport: {
-    readonly key: string;
+    readonly key: SportKey;
   };
   readonly " $fragmentType": "LiveStripTournament";
 };

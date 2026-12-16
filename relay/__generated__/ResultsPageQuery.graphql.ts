@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<4ee766b34f5d0c18cfefc3cafd594c9b>>
+ * @generated SignedSource<<3ced298f242bca51644b5d3ce2052c9f>>
  * @lightSyntaxTransform
  */
 
@@ -9,10 +9,11 @@
 
 import { ConcreteRequest } from 'relay-runtime';
 import { FragmentRefs } from "relay-runtime";
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 export type ResultsPageQuery$variables = {
   from?: string | null | undefined;
   search?: string | null | undefined;
-  sport?: string | null | undefined;
+  sport?: SportKey | null | undefined;
   to?: string | null | undefined;
 };
 export type ResultsPageQuery$data = {
@@ -477,16 +478,16 @@ return {
     ]
   },
   "params": {
-    "cacheID": "492b01ab4966789b72a276a2e64fbbd9",
+    "cacheID": "66229fe2cdc73ce7a830bd2728007273",
     "id": null,
     "metadata": {},
     "name": "ResultsPageQuery",
     "operationKind": "query",
-    "text": "query ResultsPageQuery(\n  $sport: String\n  $from: DateTimeISO\n  $to: DateTimeISO\n  $search: String\n) {\n  ...ResultsSportFilter\n  ...ResultsList_ZiaPp\n}\n\nfragment ResultRow on Event {\n  sport {\n    key\n    id\n  }\n  startTime\n  homeCompetitor\n  homeImageUrl\n  homeCountryCode\n  awayCompetitor\n  awayImageUrl\n  awayCountryCode\n  result {\n    status\n    confirmed\n    homeScore\n    awayScore\n    scoreText\n    periodScores {\n      period\n      home\n      away\n    }\n    scorers {\n      name\n      side\n    }\n    corners {\n      home\n      away\n    }\n    yellowCards {\n      home\n      away\n    }\n    redCards {\n      home\n      away\n    }\n  }\n}\n\nfragment ResultsList_ZiaPp on Query {\n  results(first: 30, sport: $sport, from: $from, to: $to, search: $search) {\n    totalCount\n    edges {\n      node {\n        id\n        sport {\n          key\n          id\n        }\n        tournament {\n          id\n          name\n          category {\n            name\n            countryCode\n            id\n          }\n        }\n        ...ResultRow\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ResultsSportFilter on Query {\n  sports {\n    key\n    name\n    id\n  }\n}\n"
+    "text": "query ResultsPageQuery(\n  $sport: SportKey\n  $from: DateTimeISO\n  $to: DateTimeISO\n  $search: String\n) {\n  ...ResultsSportFilter\n  ...ResultsList_ZiaPp\n}\n\nfragment ResultRow on Event {\n  sport {\n    key\n    id\n  }\n  startTime\n  homeCompetitor\n  homeImageUrl\n  homeCountryCode\n  awayCompetitor\n  awayImageUrl\n  awayCountryCode\n  result {\n    status\n    confirmed\n    homeScore\n    awayScore\n    scoreText\n    periodScores {\n      period\n      home\n      away\n    }\n    scorers {\n      name\n      side\n    }\n    corners {\n      home\n      away\n    }\n    yellowCards {\n      home\n      away\n    }\n    redCards {\n      home\n      away\n    }\n  }\n}\n\nfragment ResultsList_ZiaPp on Query {\n  results(first: 30, sport: $sport, from: $from, to: $to, search: $search) {\n    totalCount\n    edges {\n      node {\n        id\n        sport {\n          key\n          id\n        }\n        tournament {\n          id\n          name\n          category {\n            name\n            countryCode\n            id\n          }\n        }\n        ...ResultRow\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ResultsSportFilter on Query {\n  sports {\n    key\n    name\n    id\n  }\n}\n"
   }
 };
 })();
 
-(node as any).hash = "0c89c2f1c130b8488a4a2e39fa7b4340";
+(node as any).hash = "3829ab18b8bf04933dd326c59d2abdd5";
 
 export default node;

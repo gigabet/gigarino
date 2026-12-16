@@ -40,10 +40,10 @@ export type Sport =
   | 'football'
   | 'basketball'
   | 'tennis'
-  | 'ice-hockey'
+  | 'ice_hockey'
   | 'volleyball'
   | 'handball'
-  | 'table-tennis'
+  | 'table_tennis'
 // | 'baseball' | 'american-football' | 'rugby-union' | 'rugby-league' | 'cricket' | 'darts' | 'snooker' | 'table-tennis' | 'mma' | 'boxing'
 
 export type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>

@@ -1,6 +1,8 @@
 import { type ClassValue, clsx } from 'clsx'
 import { type DateArg, format, isThisWeek, isToday, isTomorrow, isYesterday } from 'date-fns'
 import { extendTailwindMerge } from 'tailwind-merge'
+import type { SportKey } from '@/relay/__generated__/ResultsPageQuery.graphql'
+import type { KnownEnum } from '@/types'
 
 // our custom `text-glow-*` utilities (globals.css) are text-shadows, but tailwind-merge reads any
 // unknown `text-*` as a text colour and drops the real colour next to them (`text-brand
@@ -221,4 +223,24 @@ export function safeRelativePath(path: string | null | undefined, fallback = '/'
     return fallback
   }
   return path
+}
+
+// every SportKey enum value: a Record so a new value is a type error until it's listed here
+const SPORT_KEYS: Record<KnownEnum<SportKey>, true> = {
+  basketball: true,
+  e_ice_hockey: true,
+  ebasketball: true,
+  esoccer: true,
+  etennis: true,
+  football: true,
+  handball: true,
+  ice_hockey: true,
+  table_tennis: true,
+  tennis: true,
+  volleyball: true,
+}
+
+/** Narrows an untrusted string (e.g. a URL param) to a GraphQL `SportKey`. */
+export function isSportKey(value: string | null | undefined): value is SportKey {
+  return !!value && Object.hasOwn(SPORT_KEYS, value)
 }

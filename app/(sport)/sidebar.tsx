@@ -36,6 +36,7 @@ import type { SidebarCountryList$key } from '@/relay/__generated__/SidebarCountr
 import type { SidebarSport$key } from '@/relay/__generated__/SidebarSport.graphql'
 import SidebarSportDetailsNode, {
   type SidebarSportDetails,
+  type SportKey,
 } from '@/relay/__generated__/SidebarSportDetails.graphql'
 import type { SidebarTournaments$key } from '@/relay/__generated__/SidebarTournaments.graphql'
 import SidebarTournamentsLoadNode, {
@@ -243,7 +244,7 @@ export function SidebarSkeleton() {
 
 // popover housing the country/tournament picker for one sport
 function SportSubmenu(props: {
-  sportKey: string
+  sportKey: SportKey
   sportName: string
   side: 'right' | 'bottom'
   trigger: React.ReactNode
@@ -354,7 +355,7 @@ function Sport(props: { sport: SidebarSport$key }) {
   const t = useT()
 
   const [queryRef, loadQuery, disposeQuery] = useQueryLoader(graphql`
-    query SidebarSportDetails($key: String) {
+    query SidebarSportDetails($key: SportKey) {
       sport(key: $key) {
         ...SidebarCountryList
       }

@@ -8,13 +8,13 @@ import { useT } from '@/context/providers'
 import { translateSportName } from '@/lib/api-names'
 import { getSportTheme, type SportTheme } from '@/lib/sport-theme'
 import { cn } from '@/lib/utils'
-import type { LiveSportTabs$key } from '@/relay/__generated__/LiveSportTabs.graphql'
+import type { LiveSportTabs$key, SportKey } from '@/relay/__generated__/LiveSportTabs.graphql'
 import LiveSportTabsRefetchNode from '@/relay/__generated__/LiveSportTabsRefetch.graphql'
 
 export default function LiveSportTabs(props: {
   query: LiveSportTabs$key
-  active: string | null
-  onChangeAction: (sportKey: string | null) => void
+  active: SportKey | null
+  onChangeAction: (sportKey: SportKey | null) => void
 }) {
   const t = useT()
   const [data] = useRefetchableFragment(

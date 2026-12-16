@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<83005895e7cd8fd5a2eff55b560aa91c>>
+ * @generated SignedSource<<5f0ab0cbd7b2ebd943f2c1bc829f0712>>
  * @lightSyntaxTransform
  */
 
@@ -9,13 +9,14 @@
 
 import { ReaderFragment } from 'relay-runtime';
 export type EventStatus = "ABANDONED" | "CANCELLED" | "ENDED" | "LIVE" | "POSTPONED" | "SCHEDULED" | "%future added value";
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type PrematchSingleHeader$data = {
   readonly category: {
     readonly name: string;
   };
   readonly sport: {
-    readonly key: string;
+    readonly key: SportKey;
   };
   readonly status: EventStatus;
   readonly tournament: {

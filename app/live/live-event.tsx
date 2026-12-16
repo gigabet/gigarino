@@ -340,7 +340,7 @@ function Column(props: { home: React.ReactNode; away: React.ReactNode; className
 }
 
 // scored in sets: the period columns already show them, and the feed's total is unreliable
-export const SET_SPORTS = new Set(['tennis', 'etennis', 'volleyball', 'table-tennis'])
+export const SET_SPORTS = new Set(['tennis', 'etennis', 'volleyball', 'table_tennis'])
 /** `compact` (sidebar strip): the phone layout at every width, i.e. the running score only, plus
  * the set in play for set sports; no half/quarter columns. */
 export function LiveScore(props: { event: LiveScore$key; compact?: boolean }) {

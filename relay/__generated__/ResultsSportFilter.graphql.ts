@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<33d8fe974ef9cda5e2fd043349c3de89>>
+ * @generated SignedSource<<aca478b9785bab28ae0eb7b1252ea64b>>
  * @lightSyntaxTransform
  */
 
@@ -8,10 +8,11 @@
 // @ts-nocheck
 
 import { ReaderFragment } from 'relay-runtime';
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type ResultsSportFilter$data = {
   readonly sports: ReadonlyArray<{
-    readonly key: string;
+    readonly key: SportKey;
     readonly name: string;
   }>;
   readonly " $fragmentType": "ResultsSportFilter";

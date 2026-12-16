@@ -18,7 +18,7 @@ export default function LivePage() {
   const [queryRef, loadQuery, disposeQuery] = useQueryLoader<LiveEventsQuery>(graphql`
     query LiveEventsQuery(
       $orderBy: LiveEventOrder!
-      $sport: String
+      $sport: SportKey
       $search: String
       $category: String
     ) {

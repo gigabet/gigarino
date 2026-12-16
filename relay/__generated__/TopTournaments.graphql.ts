@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<e8fc35afb78194e59b78462491869a9d>>
+ * @generated SignedSource<<7d2070a4b14c7851f813f940fe41035c>>
  * @lightSyntaxTransform
  */
 
@@ -8,6 +8,7 @@
 // @ts-nocheck
 
 import { ReaderFragment } from 'relay-runtime';
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type TopTournaments$data = {
   readonly tt_topTournaments: ReadonlyArray<{
@@ -19,7 +20,7 @@ export type TopTournaments$data = {
     readonly key: string;
     readonly name: string;
     readonly sport: {
-      readonly key: string;
+      readonly key: SportKey;
     };
   } | null | undefined>;
   readonly " $fragmentType": "TopTournaments";

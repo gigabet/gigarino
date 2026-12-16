@@ -16,7 +16,7 @@ const t = (key: string) => `<${key}>`
 
 describe('translateSportName', () => {
   it('translates known sports by key', () => {
-    expect(translateSportName(t, 'ice-hockey', 'Ice Hockey')).toBe('<Ice Hockey>')
+    expect(translateSportName(t, 'ice_hockey', 'Ice Hockey')).toBe('<Ice Hockey>')
   })
 
   it('passes unknown sports through as sent', () => {

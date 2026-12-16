@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<642dcedfc7c4f0cfac56c19a0c893d30>>
+ * @generated SignedSource<<411a4441bdb88f9c757ec38de101f8d2>>
  * @lightSyntaxTransform
  */
 
@@ -8,10 +8,11 @@
 // @ts-nocheck
 
 import { ReaderFragment } from 'relay-runtime';
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type LiveCountryTabs$data = {
   readonly sports: ReadonlyArray<{
-    readonly key: string;
+    readonly key: SportKey;
     readonly liveCategories: ReadonlyArray<{
       readonly countryCode: string | null | undefined;
       readonly key: string;

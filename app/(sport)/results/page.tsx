@@ -24,7 +24,7 @@ import { useDebounce } from '@/context/hooks'
 import { useLocale, useT } from '@/context/providers'
 import { translateSportName } from '@/lib/api-names'
 import { getSportTheme } from '@/lib/sport-theme'
-import { cn, stripCategory } from '@/lib/utils'
+import { cn, isSportKey, stripCategory } from '@/lib/utils'
 import type { ResultsList$key } from '@/relay/__generated__/ResultsList.graphql'
 import type { ResultsPageQuery } from '@/relay/__generated__/ResultsPageQuery.graphql'
 import type { ResultsSportFilter$key } from '@/relay/__generated__/ResultsSportFilter.graphql'
@@ -34,7 +34,7 @@ const DAYS = 7
 const PAGE_SIZE = 30
 
 const resultsQuery = graphql`
-  query ResultsPageQuery($sport: String, $from: DateTimeISO, $to: DateTimeISO, $search: String) {
+  query ResultsPageQuery($sport: SportKey, $from: DateTimeISO, $to: DateTimeISO, $search: String) {
     ...ResultsSportFilter
     ...ResultsList @arguments(sport: $sport, from: $from, to: $to, search: $search)
   }
@@ -61,7 +61,8 @@ function Results() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
-  const sport = searchParams.get('sport')
+  const sportParam = searchParams.get('sport')
+  const sport = isSportKey(sportParam) ? sportParam : null
   const day = Math.min(Math.max(Number(searchParams.get('day')) || 0, 0), DAYS - 1)
   const [search, setSearch] = useState('')
   const debouncedSearch = useDebounce(search.trim(), 300)
@@ -225,7 +226,7 @@ function ResultsList(props: { queryRef: ResultsList$key; onShowYesterday?: () =>
       @argumentDefinitions(
         count: { type: "Int", defaultValue: 30 }
         cursor: { type: "String" }
-        sport: { type: "String" }
+        sport: { type: "SportKey" }
         from: { type: "DateTimeISO" }
         to: { type: "DateTimeISO" }
         search: { type: "String" }

@@ -40,7 +40,7 @@ export default function LiveEventSidebar(props: {
         first: { type: "Int", defaultValue: 50 }
         after: { type: "String" }
         orderBy: { type: "LiveEventOrder", defaultValue: TOURNAMENT }
-        sport: { type: "String" }
+        sport: { type: "SportKey" }
         search: { type: "String" }
         category: { type: "String" }
       ) {

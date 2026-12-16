@@ -43,7 +43,7 @@ export default function LiveLayout({ children }: React.PropsWithChildren) {
   const [queryRef, loadQuery, disposeQuery] = useQueryLoader<LiveLayoutQuery>(graphql`
     query LiveLayoutQuery(
       $orderBy: LiveEventOrder!
-      $sport: String
+      $sport: SportKey
       $search: String
       $category: String
       $hasUser: Boolean!

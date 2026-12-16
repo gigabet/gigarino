@@ -3,10 +3,10 @@ import { groupBy, sortBy } from 'lodash'
 import { useMemo } from 'react'
 import { graphql, useFragment } from 'react-relay'
 import type { LiveSort } from '@/app/live/live-toolbar'
-import type { LiveOrder$key } from '@/relay/__generated__/LiveOrder.graphql'
+import type { LiveOrder$key, SportKey } from '@/relay/__generated__/LiveOrder.graphql'
 
 export const liveSortState = atom<LiveSort>('tournament')
-export const liveSportFilterState = atom<string | null>(null)
+export const liveSportFilterState = atom<SportKey | null>(null)
 /** `key` of the selected country (category) tab; null means all countries. */
 export const liveCountryFilterState = atom<string | null>(null)
 /** Committed (debounced, trimmed) search term; '' means no search. */

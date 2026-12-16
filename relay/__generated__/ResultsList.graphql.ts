@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<ef9eb3c04257b62047d30cdee8f8e9d2>>
+ * @generated SignedSource<<e06a41b28550aada5d4f756c4486cb7e>>
  * @lightSyntaxTransform
  */
 
@@ -8,6 +8,7 @@
 // @ts-nocheck
 
 import { ReaderFragment } from 'relay-runtime';
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type ResultsList$data = {
   readonly results: {
@@ -15,7 +16,7 @@ export type ResultsList$data = {
       readonly node: {
         readonly id: string;
         readonly sport: {
-          readonly key: string;
+          readonly key: SportKey;
         };
         readonly tournament: {
           readonly category: {
@@ -277,6 +278,6 @@ return {
 };
 })();
 
-(node as any).hash = "d8add699ccddc8721fe95bca0d8dca92";
+(node as any).hash = "98d4f0b1c82ae05234632f861f829e0e";
 
 export default node;

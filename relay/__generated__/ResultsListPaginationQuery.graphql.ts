@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<3969e013a08bca04faf38c3f57523784>>
+ * @generated SignedSource<<a00ac7b0f2da5bc52297d739a97226c8>>
  * @lightSyntaxTransform
  */
 
@@ -9,12 +9,13 @@
 
 import { ConcreteRequest } from 'relay-runtime';
 import { FragmentRefs } from "relay-runtime";
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 export type ResultsListPaginationQuery$variables = {
   count?: number | null | undefined;
   cursor?: string | null | undefined;
   from?: string | null | undefined;
   search?: string | null | undefined;
-  sport?: string | null | undefined;
+  sport?: SportKey | null | undefined;
   to?: string | null | undefined;
 };
 export type ResultsListPaginationQuery$data = {
@@ -476,16 +477,16 @@ return {
     ]
   },
   "params": {
-    "cacheID": "263ae4ef0700694808bb33e54f633e2f",
+    "cacheID": "ef31510ede1c060aa9a42f471a7e82f1",
     "id": null,
     "metadata": {},
     "name": "ResultsListPaginationQuery",
     "operationKind": "query",
-    "text": "query ResultsListPaginationQuery(\n  $count: Int = 30\n  $cursor: String\n  $from: DateTimeISO\n  $search: String\n  $sport: String\n  $to: DateTimeISO\n) {\n  ...ResultsList_3LXGSB\n}\n\nfragment ResultRow on Event {\n  sport {\n    key\n    id\n  }\n  startTime\n  homeCompetitor\n  homeImageUrl\n  homeCountryCode\n  awayCompetitor\n  awayImageUrl\n  awayCountryCode\n  result {\n    status\n    confirmed\n    homeScore\n    awayScore\n    scoreText\n    periodScores {\n      period\n      home\n      away\n    }\n    scorers {\n      name\n      side\n    }\n    corners {\n      home\n      away\n    }\n    yellowCards {\n      home\n      away\n    }\n    redCards {\n      home\n      away\n    }\n  }\n}\n\nfragment ResultsList_3LXGSB on Query {\n  results(first: $count, after: $cursor, sport: $sport, from: $from, to: $to, search: $search) {\n    totalCount\n    edges {\n      node {\n        id\n        sport {\n          key\n          id\n        }\n        tournament {\n          id\n          name\n          category {\n            name\n            countryCode\n            id\n          }\n        }\n        ...ResultRow\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n"
+    "text": "query ResultsListPaginationQuery(\n  $count: Int = 30\n  $cursor: String\n  $from: DateTimeISO\n  $search: String\n  $sport: SportKey\n  $to: DateTimeISO\n) {\n  ...ResultsList_3LXGSB\n}\n\nfragment ResultRow on Event {\n  sport {\n    key\n    id\n  }\n  startTime\n  homeCompetitor\n  homeImageUrl\n  homeCountryCode\n  awayCompetitor\n  awayImageUrl\n  awayCountryCode\n  result {\n    status\n    confirmed\n    homeScore\n    awayScore\n    scoreText\n    periodScores {\n      period\n      home\n      away\n    }\n    scorers {\n      name\n      side\n    }\n    corners {\n      home\n      away\n    }\n    yellowCards {\n      home\n      away\n    }\n    redCards {\n      home\n      away\n    }\n  }\n}\n\nfragment ResultsList_3LXGSB on Query {\n  results(first: $count, after: $cursor, sport: $sport, from: $from, to: $to, search: $search) {\n    totalCount\n    edges {\n      node {\n        id\n        sport {\n          key\n          id\n        }\n        tournament {\n          id\n          name\n          category {\n            name\n            countryCode\n            id\n          }\n        }\n        ...ResultRow\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n"
   }
 };
 })();
 
-(node as any).hash = "d8add699ccddc8721fe95bca0d8dca92";
+(node as any).hash = "98d4f0b1c82ae05234632f861f829e0e";
 
 export default node;

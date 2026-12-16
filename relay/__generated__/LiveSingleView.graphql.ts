@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<5adcd7bf473649b1916a1b1f8bd34dde>>
+ * @generated SignedSource<<78f5346e91b4bb4bc6927f034c08bbbc>>
  * @lightSyntaxTransform
  */
 
@@ -8,6 +8,7 @@
 // @ts-nocheck
 
 import { ReaderFragment } from 'relay-runtime';
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type LiveSingleView$data = {
   readonly StatisticsWidget?: {
@@ -20,7 +21,7 @@ export type LiveSingleView$data = {
   readonly homeCountryCode: string | null | undefined;
   readonly homeImageUrl: string | null | undefined;
   readonly sport: {
-    readonly key: string;
+    readonly key: SportKey;
   };
   readonly startTime: string;
   readonly " $fragmentSpreads": FragmentRefs<"EventState" | "LiveScoreboard" | "LiveSingleHeader" | "MarketGroups" | "MatchTracker" | "ServingIndicator">;

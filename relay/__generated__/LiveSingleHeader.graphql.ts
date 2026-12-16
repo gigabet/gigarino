@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<13acb4a9f1531f52ba0aff05f68e1774>>
+ * @generated SignedSource<<794d3407f25d79097d456bb414fafde9>>
  * @lightSyntaxTransform
  */
 
@@ -10,6 +10,7 @@
 import { ReaderFragment } from 'relay-runtime';
 export type EventStatus = "ABANDONED" | "CANCELLED" | "ENDED" | "LIVE" | "POSTPONED" | "SCHEDULED" | "%future added value";
 export type MatchPeriod = "BREAK" | "EXTRA_TIME" | "FIFTH_SET" | "FIRST_HALF" | "FIRST_PERIOD" | "FIRST_SET" | "FOURTH_PERIOD" | "FOURTH_SET" | "HALF_TIME" | "OVERTIME" | "PENALTIES" | "SECOND_HALF" | "SECOND_PERIOD" | "SECOND_SET" | "SEVENTH_SET" | "SIXTH_SET" | "THIRD_PERIOD" | "THIRD_SET" | "%future added value";
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type LiveSingleHeader$data = {
   readonly category: {
@@ -17,7 +18,7 @@ export type LiveSingleHeader$data = {
   };
   readonly period: MatchPeriod | null | undefined;
   readonly sport: {
-    readonly key: string;
+    readonly key: SportKey;
   };
   readonly status: EventStatus;
   readonly tournament: {

@@ -54,14 +54,14 @@ export function SportIcon({
       return <GiVolleyballBall {...finalProps} />
     case 'handball':
       return <MdSportsHandball {...finalProps} />
-    case 'table-tennis':
+    case 'table_tennis':
       return <GiPingPongBat {...finalProps} />
-    case 'ice-hockey':
+    case 'ice_hockey':
       return <GiHockey {...finalProps} />
     case 'esoccer':
     case 'etennis':
     case 'ebasketball':
-    case 'e-ice-hockey':
+    case 'e_ice_hockey':
     case 'esports':
       return <GiConsoleController {...finalProps} />
     default:

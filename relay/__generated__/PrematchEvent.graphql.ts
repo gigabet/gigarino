@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<f3ec2e1a78e86bf5c456fc254d3a1596>>
+ * @generated SignedSource<<36afb7e9d3809c3f5f7478874cddf70e>>
  * @lightSyntaxTransform
  */
 
@@ -8,6 +8,7 @@
 // @ts-nocheck
 
 import { ReaderFragment } from 'relay-runtime';
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type PrematchEvent$data = {
   readonly awayCompetitor: string;
@@ -19,7 +20,7 @@ export type PrematchEvent$data = {
   readonly id: string;
   readonly oddCount: number;
   readonly sport: {
-    readonly key: string;
+    readonly key: SportKey;
   };
   readonly startTime: string;
   readonly " $fragmentSpreads": FragmentRefs<"FavouriteButton" | "ListViewMarkets" | "TrackerButton">;

@@ -14,10 +14,10 @@ const SPORTS = [
   'etennis',
   'basketball',
   'ebasketball',
-  'ice-hockey',
-  'e-ice-hockey',
+  'ice_hockey',
+  'e_ice_hockey',
   'volleyball',
-  'table-tennis',
+  'table_tennis',
   'esports',
   MIXED_SCOPE,
 ]
@@ -33,7 +33,7 @@ describe('getMarketColumns', () => {
   )
 
   it('only offers draw-based markets where a draw is possible', () => {
-    for (const sport of ['tennis', 'basketball', 'volleyball', 'table-tennis', 'esports']) {
+    for (const sport of ['tennis', 'basketball', 'volleyball', 'table_tennis', 'esports']) {
       for (const live of [false, true]) {
         const { available } = getMarketColumns(sport, live)
         expect(available).not.toContain('double_chance')
@@ -41,8 +41,8 @@ describe('getMarketColumns', () => {
         expect(available).not.toContain('both_teams_to_score')
       }
     }
-    expect(getMarketColumns('ice-hockey', false).available).toContain('double_chance')
-    expect(getMarketColumns('ice-hockey', false).available).not.toContain('both_teams_to_score')
+    expect(getMarketColumns('ice_hockey', false).available).toContain('double_chance')
+    expect(getMarketColumns('ice_hockey', false).available).not.toContain('both_teams_to_score')
   })
 
   it('offers rest of the game and next goal only live', () => {
@@ -62,15 +62,15 @@ describe('getMarketColumns', () => {
     expect(getMarketColumns('tennis', false).available).toContain('handicap')
     expect(getMarketColumns('tennis', true).available).not.toContain('set_handicap')
     expect(getMarketColumns('volleyball', true).available).toContain('set_handicap')
-    expect(getMarketColumns('table-tennis', false).available).toContain('set_handicap')
+    expect(getMarketColumns('table_tennis', false).available).toContain('set_handicap')
   })
 
   it('splits ice hockey 3-way and incl. overtime money line', () => {
-    expect(getMarketColumns('ice-hockey', false).defaults.slice(0, 2)).toEqual([
+    expect(getMarketColumns('ice_hockey', false).defaults.slice(0, 2)).toEqual([
       'match_winner',
       'money_line',
     ])
-    expect(getMarketColumns('ice-hockey', true).defaults).toEqual([
+    expect(getMarketColumns('ice_hockey', true).defaults).toEqual([
       'money_line',
       'handicap',
       'over_under',

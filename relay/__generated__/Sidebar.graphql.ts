@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<4ac961580299d642ab21b5a042aadb0f>>
+ * @generated SignedSource<<a1862fd92a8bfeeea1903b8d5ed312e5>>
  * @lightSyntaxTransform
  */
 
@@ -8,6 +8,7 @@
 // @ts-nocheck
 
 import { ReaderFragment } from 'relay-runtime';
+export type SportKey = "basketball" | "e_ice_hockey" | "ebasketball" | "esoccer" | "etennis" | "football" | "handball" | "ice_hockey" | "table_tennis" | "tennis" | "volleyball" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type Sidebar$data = {
   readonly sb_topTournaments: ReadonlyArray<{
@@ -15,7 +16,7 @@ export type Sidebar$data = {
   }>;
   readonly sports: ReadonlyArray<{
     readonly eventCount: number;
-    readonly key: string;
+    readonly key: SportKey;
     readonly name: string;
     readonly " $fragmentSpreads": FragmentRefs<"SidebarSport">;
   }>;

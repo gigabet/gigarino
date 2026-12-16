@@ -237,9 +237,9 @@ type Category implements Node {
     search: String
 
     """
-    Filter by sport `key` (e.g. `football`).
+    Filter by sport key (e.g. `football`).
     """
-    sport: String
+    sport: SportKey
 
     """
     Only events starting strictly after this instant.
@@ -1239,9 +1239,9 @@ type Query {
     search: String
 
     """
-    Filter by sport `key` (e.g. `football`).
+    Filter by sport key (e.g. `football`).
     """
-    sport: String
+    sport: SportKey
 
     """
     Only events starting strictly after this instant.
@@ -1291,7 +1291,7 @@ type Query {
     Free-text search over competitor and tournament names.
     """
     search: String
-    sport: String
+    sport: SportKey
   ): EventConnection!
 
   """
@@ -1331,9 +1331,9 @@ type Query {
     search: String
 
     """
-    Sport `key`, e.g. `football`.
+    Sport, e.g. `football`.
     """
-    sport: String
+    sport: SportKey
 
     """
     Matches that kicked off before this instant. Default: now. For one day in the player's time zone pass that day's local midnight to the next.
@@ -1354,7 +1354,7 @@ type Query {
   """
   Fetch one sport by stable `key` (`football`) or by global `id`. Provide one.
   """
-  sport(id: ID, key: String): Sport
+  sport(id: ID, key: SportKey): Sport
 
   """
   Every sport the current data provider covers, in display order (football first; see `Sport.displayOrder`).
@@ -1369,12 +1369,12 @@ type Query {
   """
   Top competitions. With `sport`: ranked by upcoming-event volume within that sport. Without: the cross-sport overview rail - editorially curated, falling back to interleaved per-sport rankings when nothing is curated. Cached ~5 minutes.
   """
-  topTournaments(first: Int, sport: String): [Tournament!]!
+  topTournaments(first: Int, sport: SportKey): [Tournament!]!
 
   """
-  The selected tournaments, each with its own paginated `events` connection - so a multi-tournament view renders one group per tournament instead of one flat, interleaved feed. Selection can span sports: `keys` accepts the self-describing compound form `sportKey:tournamentKey` (e.g. `["basketball:l1942","football:premier-league"]`), OR bare `keys` plus a single `sport` when they share one (`?sport=football&t=premier-league,la-liga`), OR opaque global `ids`. A tournament key is only unique within its sport, hence the sport prefix. Preserves input order; drops entries that no longer resolve.
+  The selected tournaments, each with its own paginated `events` connection - so a multi-tournament view renders one group per tournament instead of one flat, interleaved feed. Selection can span sports: `keys` accepts the self-describing compound form `sportKey:tournamentKey` (e.g. `["basketball:l1942","ice_hockey:l1926"]`), OR bare `keys` plus a single `sport` when they share one (`?sport=football&t=premier-league,la-liga`), OR opaque global `ids`. A tournament key is only unique within its sport, hence the sport prefix. Preserves input order; drops entries that no longer resolve.
   """
-  tournaments(ids: [ID!], keys: [String!], sport: String): [Tournament!]!
+  tournaments(ids: [ID!], keys: [String!], sport: SportKey): [Tournament!]!
 
   """
   How many of the caller's tickets were corrected since last acknowledged - the resettlement notification badge. Null with an UNAUTHENTICATED error when the session is missing or expired.
@@ -1430,9 +1430,9 @@ type Sport implements Node {
   id: ID!
 
   """
-  Stable slug: `football`, `tennis`, `basketball`, `ice-hockey`.
+  Stable key: `football`, `tennis`, `ice_hockey`.
   """
-  key: String!
+  key: SportKey!
 
   """
   Categories (countries) with matches in play now, most matches first. Each `liveEventCount` equals `liveEvents(sport:, category:).totalCount`. For live country filters without loading the list.
@@ -1444,6 +1444,23 @@ type Sport implements Node {
   """
   liveEventCount: Int!
   name: String!
+}
+
+"""
+A sport, e.g. `football`, `ice_hockey`.
+"""
+enum SportKey {
+  basketball
+  e_ice_hockey
+  ebasketball
+  esoccer
+  etennis
+  football
+  handball
+  ice_hockey
+  table_tennis
+  tennis
+  volleyball
 }
 
 """
@@ -1834,9 +1851,9 @@ type Tournament implements Node {
     search: String
 
     """
-    Filter by sport `key` (e.g. `football`).
+    Filter by sport key (e.g. `football`).
     """
-    sport: String
+    sport: SportKey
 
     """
     Only events starting strictly after this instant.
