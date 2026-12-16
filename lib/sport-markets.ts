@@ -104,6 +104,14 @@ const VOLLEYBALL: ModeColumns = {
   live: { defaults: ['match_winner', 'over_under'], menu: ['set_handicap'] },
 }
 
+const HANDBALL: ModeColumns = {
+  prematch: {
+    defaults: ['match_winner', 'over_under', 'handicap'],
+    menu: ['double_chance', 'draw_no_bet'],
+  },
+  live: { defaults: ['handicap', 'over_under', 'draw_no_bet'], menu: [] },
+}
+
 const TABLE_TENNIS = same({ defaults: ['match_winner', 'over_under'], menu: ['set_handicap'] })
 
 // Generic esports (CS, LoL, Dota...): winner, map handicap, total maps.
@@ -122,6 +130,7 @@ const BY_SPORT: Record<string, ModeColumns> = {
   'ice-hockey': ICE_HOCKEY,
   'e-ice-hockey': ICE_HOCKEY,
   volleyball: VOLLEYBALL,
+  handball: HANDBALL,
   'table-tennis': TABLE_TENNIS,
   esports: ESPORTS,
 }
