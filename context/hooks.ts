@@ -222,3 +222,65 @@ export function useScrollFade() {
 
   return { ref: setEl, style: { maskImage: mask, WebkitMaskImage: mask } }
 }
+
+/**
+ * Whether a picture is mostly light or mostly dark, i.e. whether dark or light text reads better on
+ * it. Samples the centre crop a box of `aspect` (width / height) would show with object-cover, or
+ * just its left `share` of that, where the text sits.
+ * null until the image is in, or when it can't be read (another origin without CORS).
+ */
+export function useImageTone(src: string | null | undefined, aspect = 1, share = 1) {
+  const [result, setResult] = useState<{ src: string; tone: 'light' | 'dark' } | null>(null)
+
+  useEffect(() => {
+    if (!src) return
+    let cancelled = false
+    const img = new window.Image()
+    img.crossOrigin = 'anonymous'
+    img.onload = () => {
+      if (cancelled) return
+      // the part object-cover keeps
+      const w = Math.min(img.naturalWidth, img.naturalHeight * aspect)
+      const h = w / aspect
+      const size = 24
+      const canvas = document.createElement('canvas')
+      canvas.width = canvas.height = size
+      const ctx = canvas.getContext('2d', { willReadFrequently: true })
+      if (!ctx) return
+      ctx.drawImage(
+        img,
+        (img.naturalWidth - w) / 2,
+        (img.naturalHeight - h) / 2,
+        w * share,
+        h,
+        0,
+        0,
+        size,
+        size
+      )
+      let data: Uint8ClampedArray
+      try {
+        data = ctx.getImageData(0, 0, size, size).data
+      } catch {
+        return // tainted canvas
+      }
+      // mean relative luminance (WCAG), then whichever of black / white text contrasts more
+      const lin = (c: number) => {
+        const v = c / 255
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+      }
+      let sum = 0
+      for (let i = 0; i < data.length; i += 4)
+        sum += 0.2126 * lin(data[i]) + 0.7152 * lin(data[i + 1]) + 0.0722 * lin(data[i + 2])
+      const luminance = sum / (data.length / 4)
+      // white wins when 1.05 / (L + .05) > (L + .05) / .05, i.e. below L ≈ 0.18
+      setResult({ src, tone: luminance > 0.18 ? 'light' : 'dark' })
+    }
+    img.src = src
+    return () => {
+      cancelled = true
+    }
+  }, [src, aspect, share])
+
+  return result && result.src === src ? result.tone : null
+}

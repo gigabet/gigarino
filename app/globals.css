@@ -4,8 +4,9 @@ layer(base);
 @import 'tailwindcss';
 @plugin 'tailwindcss-animate';
 
-/* next-themes puts `.dark` on <html>; light is the default (:root) */
-@custom-variant dark (&:is(.dark *));
+/* next-themes puts `.dark` on <html>; light is the default (:root). `.light` / `.dark` on an element
+   force that theme for its subtree (e.g. text over a picture); :where keeps the specificity as is */
+@custom-variant dark (&:is(.dark *):where(:not(.light *)));
 
 /* ------------------------------------------------------------------ */
 /* Semantic tokens                                                     */
@@ -58,7 +59,8 @@ layer(base);
 }
 
 @layer base {
-  :root {
+  :root,
+  .light {
     color-scheme: light;
 
     /* light mode = the dark theme's palette on paper: electric lime + deep ink (+ violet as the
@@ -299,7 +301,8 @@ layer(base);
 
   /* fine pointers get the quieter control fills */
   @media (hover: hover) and (pointer: fine) {
-    :root {
+    :root,
+    .light {
       --control: --alpha(var(--color-black) / 3.5%);
     }
     .dark {

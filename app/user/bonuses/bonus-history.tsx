@@ -75,10 +75,12 @@ export default function BonusHistory(props: { userId: string }) {
                 {end && ` – ${format(end, 'dd MMM y')}`}
               </span>
               <span className='text-secondary text-right font-mono text-xs'>
-                {t('Wagered {progress} / {required}', {
-                  progress: formatBalance(Number(claim.wageringProgress), claim.currency),
-                  required: formatBalance(Number(claim.wageringRequired), claim.currency),
-                })}
+                {Number(claim.wageringRequired) > 0
+                  ? t('Wagered {progress} / {required}', {
+                      progress: formatBalance(Number(claim.wageringProgress), claim.currency),
+                      required: formatBalance(Number(claim.wageringRequired), claim.currency),
+                    })
+                  : t('No wagering')}
               </span>
             </li>
           )

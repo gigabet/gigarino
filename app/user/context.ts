@@ -1,16 +1,15 @@
 import { isArray } from 'lodash'
+import { MOCK_FEED } from '@/app/user/bonuses/mock-feed' // TEMPORARY: bonus page preview
 import { getToken } from '@/lib/auth'
 import type {
   ApiResponse,
-  DepositMatchPromotion,
   ErrorResponse,
-  FreespinGrantPromotion,
-  LossCashbackPromotion,
   PaymentListDto,
+  PlayerClaim,
   PlayerClaimListDto,
   PlayerClaimResponseDto,
+  Promotion,
   PromotionFeedListDto,
-  ReplaceKey,
   Transaction,
 } from '@/types'
 
@@ -68,15 +67,13 @@ export const feedQuery = async () => {
 
   const { data } = (await res.json()) as ApiResponse<PromotionFeedListDto>
 
-  return (data?.data ?? []) as {
-    promotion: DepositMatchPromotion | FreespinGrantPromotion | LossCashbackPromotion
-    claim: ReplaceKey<
-      PlayerClaimResponseDto,
-      'promotion',
-      DepositMatchPromotion | FreespinGrantPromotion | LossCashbackPromotion
-    > | null
-  }[]
+  const feed = (data?.data ?? []) as FeedItem[]
+  // TEMPORARY: bonus page preview, remove with app/user/bonuses/mock-feed.ts
+  return process.env.NODE_ENV === 'development' ? [...feed, ...MOCK_FEED] : feed
 }
+
+/** One feed entry: an offer, plus the player's open (pending or active) claim on it, if any */
+export type FeedItem = { promotion: Promotion; claim: PlayerClaim | null }
 
 export const claimsQuery = async ({ pageParam }: { pageParam: string | null }) => {
   const url = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/promotions/my-claims`)
@@ -102,7 +99,7 @@ export const claimsQuery = async ({ pageParam }: { pageParam: string | null }) =
   }
 
   const { data } = (await res.json()) as ApiResponse<PlayerClaimListDto>
-  return { data: data?.data ?? [], nextCursor: data?.nextCursor ?? null }
+  return { data: (data?.data ?? []) as PlayerClaim[], nextCursor: data?.nextCursor ?? null }
 }
 
 export const paymentsQuery = async ({ pageParam }: { pageParam: string | null }) => {

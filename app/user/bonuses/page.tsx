@@ -22,7 +22,10 @@ export default async function Bonuses() {
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       <main className='grow'>
-        <Header title={t('Bonuses')} subtitle={t('View your claimed and available bonuses')} />
+        <Header
+          title={t('Bonuses')}
+          subtitle={t('Extra cash, cashback and gifts: claim your offers and track them here.')}
+        />
         <BonusList user={user} />
         <BonusHistory userId={user.id} />
       </main>

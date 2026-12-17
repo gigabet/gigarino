@@ -229,11 +229,11 @@ export type SlotegratorCallbackDto = {
   /**
    * Slotegrator game UUID
    */
-  game_uuid: string
+  game_uuid?: string
   /**
-   * Game session ID
+   * Game session ID (if option enabled)
    */
-  session_id: string
+  session_id?: string
   /**
    * Slotegrator transaction ID (unique per action)
    */
@@ -288,9 +288,9 @@ export type SlotegratorCallbackDto = {
 
 export type CallbackResponseDto = {
   /**
-   * Player balance after action
+   * Player balance after action (omitted on errors)
    */
-  balance: string
+  balance?: string
   /**
    * Our transaction ID (required for bet/win/refund/rollback)
    */
@@ -474,6 +474,10 @@ export type WageringRequirementDto = {
    * Maximum win amount derived from the bonus (cap on bonus-funded winnings), as an absolute decimal string. Takes precedence over `maxWinMultiplier` when both are set.
    */
   maxWinFromBonus?: string
+  /**
+   * Maximum stake per casino bet while the bonus is being wagered, in claim currency (decimal string). A bet that would draw on this bonus and is larger is refused. Freespin bets are exempt. Unset = no cap.
+   */
+  maxBetWhileWagering?: string
   /**
    * Cap on bonus-funded winnings expressed as a multiple of the principal — the deposit that triggered the claim. Resolved to an absolute cap at claim time (multiplier × deposit). Applies to DEPOSIT_MATCH promotions; ignored where there is no deposit principal. Prefer `maxWinFromBonus` for a fixed absolute cap.
    */
@@ -901,6 +905,23 @@ export type BranchPromotionEnrollmentListDto = {
   data: Array<BranchPromotionEnrollmentResponseDto>
 }
 
+export type PromotionPreviewDto = {
+  /**
+   * Concrete bonus the player would receive right now, as a decimal string in the claim currency. Null when there's no data to compute against (e.g. DEPOSIT_MATCH with no recent confirmed deposit).
+   */
+  bonusAmount: string | null
+  /**
+   * Currency of `bonusAmount` (ISO 4217).
+   */
+  currency: string
+  /**
+   * Type-specific explanation of how `bonusAmount` was computed. Shape depends on the promotion type — narrow on `basis.type`.
+   */
+  basis: {
+    [key: string]: unknown
+  }
+}
+
 export type AvailablePromotionDto = {
   id: string
   name: string
@@ -924,6 +945,10 @@ export type AvailablePromotionDto = {
    * Public URL path of the promotion image, or null when not set. Prefix with the API host on the client.
    */
   imageUrl: string | null
+  /**
+   * Live "what would I get right now?" preview for DEPOSIT_MATCH and LOSS_CASHBACK promotions. Null for promotion types where a right-now bonus has no meaning (FREESPIN_GRANT, WITHDRAWAL_GIFT, TIME_BASED), or when the calling context didn't compute one.
+   */
+  preview: PromotionPreviewDto | null
 }
 
 export type AvailablePromotionListDto = {
@@ -1152,6 +1177,72 @@ export type VerifyEmailDto = {
   token: string
 }
 
+export type SelfExclusionResultDto = {
+  success: boolean
+  message: string
+  /**
+   * null = indefinite
+   */
+  endsAt: string | null
+}
+
+export type CreateSelfExclusionDto = {
+  /**
+   * Duration of the self-exclusion. Use "indefinite" for permanent exclusion.
+   */
+  period: '24h' | '7d' | '30d' | '6m' | 'indefinite'
+}
+
+export type LimitResultDto = {
+  success: boolean
+  id: string
+  type: string
+  period: string
+  limitValue: string | null
+  windowStartedAt: string | null
+  endsAt: string | null
+}
+
+export type CreateLimitDto = {
+  /**
+   * Type of responsible gaming limit
+   */
+  type: 'DEPOSIT_LIMIT' | 'LOSS_LIMIT' | 'WAGER_LIMIT' | 'SESSION_TIME_LIMIT' | 'COOLING_OFF'
+  /**
+   * Period for the limit window
+   */
+  period: 'DAILY' | 'WEEKLY' | 'MONTHLY'
+  /**
+   * Limit value. For DEPOSIT_LIMIT/LOSS_LIMIT/WAGER_LIMIT: currency amount. For SESSION_TIME_LIMIT: minutes. Not used for COOLING_OFF.
+   */
+  amount?: string
+  /**
+   * For COOLING_OFF only: number of days for the break.
+   */
+  durationDays?: number
+}
+
+export type RestrictionDto = {
+  id: string
+  type: string
+  period: string
+  limitValue: string | null
+  limitUsed: string
+  windowStartedAt: string | null
+  startsAt: string
+  endsAt: string | null
+  reason: string | null
+  /**
+   * A requested increase or removal (null limitValue) not yet in force. Confirmable from startsAt via POST restrictions/:id/confirm.
+   */
+  pendingConfirmation: boolean
+}
+
+export type CancelRestrictionResultDto = {
+  success: boolean
+  message: string
+}
+
 export type WalletBalanceDto = {
   id: string
   currency: string
@@ -1169,7 +1260,45 @@ export type WalletTransactionDto = {
   amount: string
   balanceBefore: string
   balanceAfter: string
-  description?: string | null
+  /**
+   * Plain English line for the player, e.g. "Bet on Sweet Bonanza", "Sports bet won #37D5EF2B", "Deposit (Bank transfer)". Never internal ids or admin notes
+   */
+  description: string
+  /**
+   * What the line is, for a translated label or an icon
+   */
+  category:
+    | 'CASINO_BET'
+    | 'CASINO_WIN'
+    | 'CASINO_REFUND'
+    | 'CASINO_ROLLBACK'
+    | 'SPORTS_STAKE'
+    | 'SPORTS_PAYOUT'
+    | 'SPORTS_REFUND'
+    | 'SPORTS_CASHOUT'
+    | 'SPORTS_ADJUSTMENT'
+    | 'DEPOSIT'
+    | 'WITHDRAWAL'
+    | 'WITHDRAWAL_REFUND'
+    | 'BONUS'
+    | 'ADJUSTMENT'
+    | 'OTHER'
+  /**
+   * Casino game, for casino lines
+   */
+  gameName?: string | null
+  /**
+   * Sports ticket id behind the line, for a link to the ticket
+   */
+  ticketId?: string | null
+  /**
+   * Short ticket reference shown to players, e.g. "#37D5EF2B"
+   */
+  ticketRef?: string | null
+  /**
+   * Payment reference for deposits and withdrawals, for a link to the payment
+   */
+  paymentReference?: string | null
   createdAt: string
 }
 
@@ -1250,6 +1379,10 @@ export type AdminDepositDto = {
    * Receipt number or admin notes
    */
   reference?: string
+  /**
+   * One per submission (e.g. a UUID made when the form opens); resending it returns the first result instead of moving money twice
+   */
+  idempotencyKey: string
 }
 
 export type AdminWithdrawDto = {
@@ -1269,11 +1402,36 @@ export type AdminWithdrawDto = {
    * Receipt number or admin notes
    */
   reference?: string
+  /**
+   * One per submission (e.g. a UUID made when the form opens); resending it returns the first result instead of moving money twice
+   */
+  idempotencyKey: string
+}
+
+export type CurrencyWalletStatsDto = {
+  /**
+   * ISO 4217 currency code
+   */
+  currency: string
+  /**
+   * Sum of CREDIT transactions in this currency
+   */
+  totalDeposits: string
+  /**
+   * Sum of DEBIT transactions in this currency
+   */
+  totalWithdrawals: string
+  transactionCount: number
 }
 
 export type WalletStatsDto = {
-  totalDeposits: string
-  totalWithdrawals: string
+  /**
+   * Per-currency stats; never summed across currencies.
+   */
+  byCurrency: Array<CurrencyWalletStatsDto>
+  /**
+   * Total transaction count across all currencies (count is currency-agnostic).
+   */
   transactionCount: number
   pending: number
 }
@@ -1322,6 +1480,10 @@ export type PurchaseCreditDto = {
    * Receipt number, bank reference, or admin notes
    */
   reference?: string
+  /**
+   * One per submission (e.g. a UUID made when the form opens); resending it returns the first result instead of moving credit twice
+   */
+  idempotencyKey: string
 }
 
 export type BranchCreditAdjustmentResultDto = {
@@ -1343,6 +1505,10 @@ export type AdjustCreditDto = {
    * Reason for the manual adjustment (required for audit trail)
    */
   reference: string
+  /**
+   * One per submission (e.g. a UUID made when the form opens); resending it returns the first result instead of moving credit twice
+   */
+  idempotencyKey: string
 }
 
 export type BranchCreditTxDto = {
@@ -1399,6 +1565,10 @@ export type InitGameDto = {
    * Player email - optional but helpful for some providers
    */
   email?: string
+  /**
+   * Target device (defaults to desktop)
+   */
+  device?: 'desktop' | 'mobile'
 }
 
 export type GameSessionListDto = {
@@ -1429,68 +1599,6 @@ export type SlotegratorPublicDemoDto = {
    * The target device type
    */
   device?: 'desktop' | 'mobile'
-}
-
-export type SelfExclusionResultDto = {
-  success: boolean
-  message: string
-  /**
-   * null = indefinite
-   */
-  endsAt: string | null
-}
-
-export type CreateSelfExclusionDto = {
-  /**
-   * Duration of the self-exclusion. Use "indefinite" for permanent exclusion.
-   */
-  period: '24h' | '7d' | '30d' | '6m' | 'indefinite'
-}
-
-export type LimitResultDto = {
-  success: boolean
-  id: string
-  type: string
-  period: string
-  limitValue: string | null
-  windowStartedAt: string | null
-  endsAt: string | null
-}
-
-export type CreateLimitDto = {
-  /**
-   * Type of responsible gaming limit
-   */
-  type: 'DEPOSIT_LIMIT' | 'LOSS_LIMIT' | 'WAGER_LIMIT' | 'SESSION_TIME_LIMIT' | 'COOLING_OFF'
-  /**
-   * Period for the limit window
-   */
-  period: 'DAILY' | 'WEEKLY' | 'MONTHLY'
-  /**
-   * Limit value. For DEPOSIT_LIMIT/LOSS_LIMIT/WAGER_LIMIT: currency amount. For SESSION_TIME_LIMIT: minutes. Not used for COOLING_OFF.
-   */
-  amount?: string
-  /**
-   * For COOLING_OFF only: number of days for the break.
-   */
-  durationDays?: number
-}
-
-export type RestrictionDto = {
-  id: string
-  type: string
-  period: string
-  limitValue: string | null
-  limitUsed: string
-  windowStartedAt: string | null
-  startsAt: string
-  endsAt: string | null
-  reason: string | null
-}
-
-export type CancelRestrictionResultDto = {
-  success: boolean
-  message: string
 }
 
 export type FreespinResponseDto = {
@@ -1767,7 +1875,7 @@ export type DashboardPlayersDto = {
   active: number
   registered: number
   /**
-   * Currently logged-in player count (placeholder)
+   * Players online now: an open session active in the last 30 minutes
    */
   loggedIn: number
 }
@@ -2044,6 +2152,10 @@ export type UpdateSupervisorDto = {
    * When true, BRANCH_MANAGER admins under this supervisor may author branch-scoped promotions of their own. The supervisor retains the ability to pause or archive those promotions.
    */
   allowBranchAuthoredPromotions?: boolean
+  /**
+   * When true, BRANCH_MANAGER admins under this supervisor may create and run Bet Boosts for their own branch. The supervisor can still pause them.
+   */
+  allowBranchAuthoredBoosts?: boolean
 }
 
 export type SuspendDto = {
@@ -2345,6 +2457,10 @@ export type ManualCreditDto = {
    * Reason for manual credit — required for compliance audit trail
    */
   reason: string
+  /**
+   * One per submission (e.g. a UUID made when the form opens); resending it returns the first result instead of moving money again
+   */
+  idempotencyKey: string
 }
 
 export type ReportPeriodDto = {
@@ -2538,7 +2654,7 @@ export type PublicBranchDto = {
 export type PaymentSummaryDto = {
   id: string
   reference: string
-  provider: 'ALENSOFT'
+  provider: 'ALENSOFT' | 'SIMULATOR'
   direction: 'DEPOSIT' | 'WITHDRAWAL'
   status: 'PENDING' | 'PROCESSING' | 'CONFIRMED' | 'REJECTED' | 'FAILED' | 'CANCELLED'
   purpose: 'PLAYER_WALLET' | 'BRANCH_CREDIT'
@@ -2557,9 +2673,13 @@ export type PaymentSummaryDto = {
 
 export type CreateDepositDto = {
   /**
+   * Optional, one per submission: resending it returns the payment already created instead of opening a second one. A FAILED payment releases its key.
+   */
+  idempotencyKey?: string
+  /**
    * Provider to route this deposit through. Defaults to PAYMENT_DEFAULT_PROVIDER.
    */
-  provider?: 'ALENSOFT'
+  provider?: 'ALENSOFT' | 'SIMULATOR'
   /**
    * Amount to deposit as decimal string
    */
@@ -2576,9 +2696,13 @@ export type CreateDepositDto = {
 
 export type CreateWithdrawalDto = {
   /**
+   * Optional, one per submission: resending it returns the payment already created instead of opening a second one. A FAILED payment releases its key.
+   */
+  idempotencyKey?: string
+  /**
    * Provider to route this withdrawal through. Defaults to PAYMENT_DEFAULT_PROVIDER.
    */
-  provider?: 'ALENSOFT'
+  provider?: 'ALENSOFT' | 'SIMULATOR'
   /**
    * Amount to withdraw as decimal string
    */
@@ -2587,6 +2711,10 @@ export type CreateWithdrawalDto = {
    * ISO 4217 currency code
    */
   currency: string
+  /**
+   * The player's account password, re-entered for every withdrawal. Wrong: 403; 5 wrong in 15 min ends the session (401).
+   */
+  password: string
   /**
    * Receiver IBAN — must pass MOD97 (provider-specific)
    */
@@ -2607,10 +2735,14 @@ export type PaymentListDto = {
 
 export type AdminCreatePlayerDepositDto = {
   /**
+   * One per submission (e.g. a UUID made when the form opens); resending it returns the payment already created instead of opening a second one. A FAILED payment releases its key.
+   */
+  idempotencyKey: string
+  /**
    * Target player id
    */
   playerId: string
-  provider?: 'ALENSOFT'
+  provider?: 'ALENSOFT' | 'SIMULATOR'
   /**
    * Amount as decimal string
    */
@@ -2627,10 +2759,14 @@ export type AdminCreatePlayerDepositDto = {
 
 export type AdminCreatePlayerWithdrawalDto = {
   /**
+   * One per submission (e.g. a UUID made when the form opens); resending it returns the payment already created instead of opening a second one. A FAILED payment releases its key.
+   */
+  idempotencyKey: string
+  /**
    * Target player id
    */
   playerId: string
-  provider?: 'ALENSOFT'
+  provider?: 'ALENSOFT' | 'SIMULATOR'
   /**
    * Amount as decimal string
    */
@@ -2651,10 +2787,14 @@ export type AdminCreatePlayerWithdrawalDto = {
 
 export type AdminPurchaseBranchCreditDto = {
   /**
+   * One per submission (e.g. a UUID made when the form opens); resending it returns the payment already created instead of opening a second one. A FAILED payment releases its key.
+   */
+  idempotencyKey: string
+  /**
    * Target branch id
    */
   branchId: string
-  provider?: 'ALENSOFT'
+  provider?: 'ALENSOFT' | 'SIMULATOR'
   /**
    * Cash amount the buyer is paying (TL for AlenSoft). The branch credit settled will be `amount / commissionPct` per branch wallet.
    */
@@ -2667,6 +2807,287 @@ export type AdminPurchaseBranchCreditDto = {
    * URL the provider redirects the buyer back to after the hosted checkout
    */
   returnUrl: string
+}
+
+export type AdminPaymentDetailDto = {
+  id: string
+  reference: string
+  provider: 'ALENSOFT' | 'SIMULATOR'
+  direction: 'DEPOSIT' | 'WITHDRAWAL'
+  status: 'PENDING' | 'PROCESSING' | 'CONFIRMED' | 'REJECTED' | 'FAILED' | 'CANCELLED'
+  purpose: 'PLAYER_WALLET' | 'BRANCH_CREDIT'
+  initiator: 'PLAYER' | 'ADMIN'
+  playerId?: string
+  supervisorId: string
+  branchId: string
+  initiatedBy?: string
+  amount: string
+  currency: string
+  redirectUrl?: string
+  failureReason?: string
+  createdAt: string
+  settledAt?: string
+  playerUsername?: string
+  branchName?: string
+  supervisorName?: string
+  /**
+   * Admin who started it, first and last name
+   */
+  initiatedByName?: string
+}
+
+export type BoostLimitDto = {
+  /**
+   * ISO 4217 currency
+   */
+  currency: string
+  /**
+   * Most one bet may stake at the boosted price
+   */
+  maxStake: string
+  /**
+   * Most the book may owe on this boost in this currency (open payouts). Omit for no budget.
+   */
+  maxLiability?: string | null
+}
+
+export type SportBoostDto = {
+  id: string
+  status: 'PENDING' | 'LIVE' | 'PULLED' | 'EXPIRED'
+  title: string
+  subtitle?: string | null
+  outcomeIds: Array<string>
+  boostedPrice: string
+  supervisorId?: string | null
+  branchId?: string | null
+  maxBetsPerPlayer: number
+  validFrom?: string | null
+  validTo?: string | null
+  priority: number
+  autoGenerated: boolean
+  createdBy?: string | null
+  approvedBy?: string | null
+  approvedAt?: string | null
+  pulledAt?: string | null
+  /**
+   * PAUSED (by an operator) or MARKET_PASSED_BOOST (the normal price caught up)
+   */
+  pullReason?: string | null
+  limits: Array<BoostLimitDto>
+  createdAt: string
+}
+
+export type CreateSportBoostDto = {
+  title: string
+  subtitle?: string
+  /**
+   * Outcome ids (from the sports API): one for a single boost, several (on different events) for an accumulator boost.
+   */
+  outcomeIds: Array<string>
+  /**
+   * The boosted price; must beat the normal price
+   */
+  boostedPrice: string
+  /**
+   * Platform admins only: the site. Others are fixed to their own.
+   */
+  supervisorId?: string | null
+  /**
+   * Limit the boost to one branch of the site. Branch admins are fixed to their own.
+   */
+  branchId?: string | null
+  /**
+   * Boosted bets one player may place
+   */
+  maxBetsPerPlayer?: number
+  validFrom?: string | null
+  validTo?: string | null
+  /**
+   * Lower shows first
+   */
+  priority?: number
+  /**
+   * Limits per currency; a currency without one is not offered the boost
+   */
+  limits: Array<BoostLimitDto>
+}
+
+export type UpdateSportBoostDto = {
+  title?: string
+  subtitle?: string
+  /**
+   * Only while the boost is not live
+   */
+  outcomeIds?: Array<string>
+  /**
+   * Only while the boost is not live
+   */
+  boostedPrice?: string
+  maxBetsPerPlayer?: number
+  validFrom?: string | null
+  validTo?: string | null
+  priority?: number
+  /**
+   * Replaces every currency limit
+   */
+  limits?: Array<BoostLimitDto>
+}
+
+export type SportPalpableErrorDto = {
+  /**
+   * Client-chosen key for this correction batch (8-60 url-safe chars); repeating it is a no-op
+   */
+  batchKey: string
+  /**
+   * Why (kept in the audit trail and shown to support)
+   */
+  reason: string
+  /**
+   * Bets accepted at this price are corrected
+   */
+  atPrice: string
+  /**
+   * Reprice those bets to this (fair) price; omit with void=true
+   */
+  newPrice?: string
+  /**
+   * Void those bets instead of repricing
+   */
+  void?: boolean
+}
+
+export type SportOutcomeResultDto = {
+  outcomeId: string
+  status: 'WON' | 'LOST' | 'VOID' | 'PUSH' | 'HALF_WON' | 'HALF_LOST'
+}
+
+export type SportResettleMarketDto = {
+  /**
+   * Client-chosen key for this correction batch (8-60 url-safe chars); repeating it is a no-op
+   */
+  batchKey: string
+  /**
+   * Why (kept in the audit trail and shown to support)
+   */
+  reason: string
+  /**
+   * The correct result of every outcome
+   */
+  results: Array<SportOutcomeResultDto>
+}
+
+export type SportSettlementHoldDto = {
+  /**
+   * Why the event must not settle (disputed result, integrity alert, ...)
+   */
+  reason: string
+}
+
+export type SetSportPlayerStakeFactorDto = {
+  /**
+   * Multiplies the max stake that applies to this player (0-1): 0.25 = a quarter, 0 = no sports bets, 1 = normal
+   */
+  factor: string
+  reason?: string
+}
+
+export type SetSportRiskLimitDto = {
+  /**
+   * Site; omit for the platform-wide row
+   */
+  supervisorId?: string
+  /**
+   * Branch of that site
+   */
+  branchId?: string
+  currency: string
+  minStake: string
+  maxStake: string
+  /**
+   * Highest combined odds
+   */
+  maxOdds: string
+  /**
+   * Highest payout per ticket; at least maxStake
+   */
+  maxPayout: string
+  /**
+   * Bets refused this many seconds before kick-off
+   */
+  betCutoffSeconds: number
+  /**
+   * Highest potential payout across all open tickets in this scope; null for none
+   */
+  maxOpenLiability?: string | null
+  /**
+   * Highest total a single player can win on one event across all their open tickets; null = maxPayout. Omit to keep the current value
+   */
+  maxPlayerEventPayout?: string | null
+  /**
+   * Max stake x this (0-1) when the ticket has an in-play selection. 1 = same as prematch. Omit to keep the current value
+   */
+  liveStakeFactor?: string
+  /**
+   * Max stake x this (0-1) when a selection is esports (esoccer, ebasketball, ...). 0 = no esports bets. Omit to keep the current value
+   */
+  esportsStakeFactor?: string
+  /**
+   * Max stake x this (0-1) when a selection is in a league outside the weighted top-league list. Omit to keep the current value
+   */
+  minorLeagueStakeFactor?: string
+  /**
+   * Max stake x this (0-1) when a selection is priced by us (derived from or modelled on bet365 prices) rather than by bet365 itself. Default 0.25. Omit to keep the current value
+   */
+  ownPriceStakeFactor?: string
+  /**
+   * The row updatedAt from your read; required when editing an existing row
+   */
+  expectedUpdatedAt?: string
+}
+
+export type InPlaySettlementSettingsDto = {
+  /**
+   * Settle legs the score has already decided while the match is still running
+   */
+  enabled: boolean
+  /**
+   * How long the markets must stay open at the current score (after bet365 reopens them following a goal) before its decided legs settle (at least 150 s: a goal taken back after 114 s was seen in real data)
+   */
+  delaySeconds: number
+}
+
+export type SportOfferedDto = {
+  /**
+   * Offer this sport to players. false: no new bets, hidden everywhere, not synced or priced; open bets still settle and cash out
+   */
+  offered: boolean
+}
+
+export type LiveMarketSettingsDto = {
+  /**
+   * Goal-model markets: other total lines, team goals, odd/even, 3-way handicap and the like
+   */
+  modelGoalMarkets?: boolean
+  /**
+   * Goal-model correct score (top leagues only)
+   */
+  modelCorrectScore?: boolean
+  /**
+   * Goal-model 1st-half result while the first half is played
+   */
+  modelFirstHalfResult?: boolean
+  /**
+   * Double chance and draw no bet worked out from bet365's 1X2
+   */
+  derivedMarkets?: boolean
+  /**
+   * Tennis set and games markets from BetsAPI's copy of bet365
+   */
+  tennisBook?: boolean
+  /**
+   * Football corners and Asian lines from BetsAPI's copy of bet365 (top leagues)
+   */
+  footballBook?: boolean
 }
 
 export type FreespinGrantRulesDtoWritable = {
@@ -2995,6 +3416,7 @@ export type GamesTriggerSyncResponses = {
   200: ApiResponseDto & {
     data?: FullSyncResultDto
   }
+  201: unknown
 }
 
 export type GamesTriggerSyncResponse = GamesTriggerSyncResponses[keyof GamesTriggerSyncResponses]
@@ -3013,6 +3435,7 @@ export type GamesTriggerImageSyncResponses = {
   200: ApiResponseDto & {
     data?: ImageSyncTriggerResultDto
   }
+  201: unknown
 }
 
 export type GamesTriggerImageSyncResponse =
@@ -3034,6 +3457,7 @@ export type GamesImportNewGamesCsvResponses = {
   200: ApiResponseDto & {
     data?: CsvImportResultDto
   }
+  201: unknown
 }
 
 export type GamesImportNewGamesCsvResponse =
@@ -3330,6 +3754,7 @@ export type PromotionsCreateDepositMatchResponses = {
   200: ApiResponseDto & {
     data?: PromotionResponseDto
   }
+  201: PromotionResponseDto
 }
 
 export type PromotionsCreateDepositMatchResponse =
@@ -3349,6 +3774,7 @@ export type PromotionsCreateLossCashbackResponses = {
   200: ApiResponseDto & {
     data?: PromotionResponseDto
   }
+  201: PromotionResponseDto
 }
 
 export type PromotionsCreateLossCashbackResponse =
@@ -3368,6 +3794,7 @@ export type PromotionsCreateFreespinGrantResponses = {
   200: ApiResponseDto & {
     data?: PromotionResponseDto
   }
+  201: PromotionResponseDto
 }
 
 export type PromotionsCreateFreespinGrantResponse =
@@ -3387,6 +3814,7 @@ export type PromotionsCreateWithdrawalGiftResponses = {
   200: ApiResponseDto & {
     data?: PromotionResponseDto
   }
+  201: PromotionResponseDto
 }
 
 export type PromotionsCreateWithdrawalGiftResponse =
@@ -3406,6 +3834,7 @@ export type PromotionsCreateTimeBasedResponses = {
   200: ApiResponseDto & {
     data?: PromotionResponseDto
   }
+  201: PromotionResponseDto
 }
 
 export type PromotionsCreateTimeBasedResponse =
@@ -3794,6 +4223,7 @@ export type PlayerPromotionsClaimManualResponses = {
   200: ApiResponseDto & {
     data?: PlayerClaimResponseDto
   }
+  201: PlayerClaimResponseDto
 }
 
 export type PlayerPromotionsClaimManualResponse =
@@ -3813,6 +4243,7 @@ export type PlayerAuthRegisterResponses = {
   200: ApiResponseDto & {
     data?: AuthResponseDto
   }
+  201: unknown
 }
 
 export type PlayerAuthRegisterResponse =
@@ -3986,6 +4417,147 @@ export type PlayerAuthResendVerificationResponses = {
 export type PlayerAuthResendVerificationResponse =
   PlayerAuthResendVerificationResponses[keyof PlayerAuthResendVerificationResponses]
 
+export type ResponsibleGamingSetSelfExclusionData = {
+  body: CreateSelfExclusionDto
+  path?: never
+  query?: never
+  url: '/api/v1/players/me/responsible-gaming/self-exclusion'
+}
+
+export type ResponsibleGamingSetSelfExclusionErrors = {
+  /**
+   * Active self-exclusion already exists
+   */
+  400: unknown
+}
+
+export type ResponsibleGamingSetSelfExclusionResponses = {
+  /**
+   * Success
+   */
+  200: ApiResponseDto & {
+    data?: SelfExclusionResultDto
+  }
+}
+
+export type ResponsibleGamingSetSelfExclusionResponse =
+  ResponsibleGamingSetSelfExclusionResponses[keyof ResponsibleGamingSetSelfExclusionResponses]
+
+export type ResponsibleGamingSetLimitData = {
+  body: CreateLimitDto
+  path?: never
+  query?: never
+  url: '/api/v1/players/me/responsible-gaming/limits'
+}
+
+export type ResponsibleGamingSetLimitErrors = {
+  /**
+   * Validation error (missing amount, invalid duration)
+   */
+  400: unknown
+}
+
+export type ResponsibleGamingSetLimitResponses = {
+  /**
+   * Success
+   */
+  200: ApiResponseDto & {
+    data?: LimitResultDto
+  }
+}
+
+export type ResponsibleGamingSetLimitResponse =
+  ResponsibleGamingSetLimitResponses[keyof ResponsibleGamingSetLimitResponses]
+
+export type ResponsibleGamingGetActiveRestrictionsData = {
+  body?: never
+  path?: never
+  query?: never
+  url: '/api/v1/players/me/responsible-gaming/restrictions'
+}
+
+export type ResponsibleGamingGetActiveRestrictionsResponses = {
+  /**
+   * Array of active restrictions
+   */
+  200: ApiResponseDto & {
+    data?: Array<RestrictionDto>
+  }
+}
+
+export type ResponsibleGamingGetActiveRestrictionsResponse =
+  ResponsibleGamingGetActiveRestrictionsResponses[keyof ResponsibleGamingGetActiveRestrictionsResponses]
+
+export type ResponsibleGamingCancelRestrictionData = {
+  body?: never
+  path: {
+    /**
+     * Restriction UUID
+     */
+    id: string
+  }
+  query?: never
+  url: '/api/v1/players/me/responsible-gaming/restrictions/{id}'
+}
+
+export type ResponsibleGamingCancelRestrictionErrors = {
+  /**
+   * Self-exclusion cannot be cancelled by player
+   */
+  403: unknown
+  /**
+   * Restriction not found
+   */
+  404: unknown
+}
+
+export type ResponsibleGamingCancelRestrictionResponses = {
+  /**
+   * Success
+   */
+  200: ApiResponseDto & {
+    data?: CancelRestrictionResultDto
+  }
+}
+
+export type ResponsibleGamingCancelRestrictionResponse =
+  ResponsibleGamingCancelRestrictionResponses[keyof ResponsibleGamingCancelRestrictionResponses]
+
+export type ResponsibleGamingConfirmPendingChangeData = {
+  body?: never
+  path: {
+    /**
+     * Pending restriction UUID
+     */
+    id: string
+  }
+  query?: never
+  url: '/api/v1/players/me/responsible-gaming/restrictions/{id}/confirm'
+}
+
+export type ResponsibleGamingConfirmPendingChangeErrors = {
+  /**
+   * Cooling-off period not yet over
+   */
+  400: unknown
+  /**
+   * No pending change
+   */
+  404: unknown
+}
+
+export type ResponsibleGamingConfirmPendingChangeResponses = {
+  /**
+   * Success
+   */
+  200: ApiResponseDto & {
+    data?: CancelRestrictionResultDto
+  }
+}
+
+export type ResponsibleGamingConfirmPendingChangeResponse =
+  ResponsibleGamingConfirmPendingChangeResponses[keyof ResponsibleGamingConfirmPendingChangeResponses]
+
 export type WalletListWalletsData = {
   body?: never
   path?: never
@@ -4125,6 +4697,7 @@ export type WalletSeedBalanceResponses = {
   200: ApiResponseDto & {
     data?: WalletBalanceDto
   }
+  201: unknown
 }
 
 export type WalletSeedBalanceResponse = WalletSeedBalanceResponses[keyof WalletSeedBalanceResponses]
@@ -4265,6 +4838,7 @@ export type BranchCreditCreateWalletResponses = {
   200: ApiResponseDto & {
     data?: BranchWalletDto
   }
+  201: unknown
 }
 
 export type BranchCreditCreateWalletResponse =
@@ -4400,6 +4974,7 @@ export type GameSessionsInitGameResponses = {
   200: ApiResponseDto & {
     data?: GameSessionResponseDto
   }
+  201: unknown
 }
 
 export type GameSessionsInitGameResponse =
@@ -4443,116 +5018,11 @@ export type PublicGameSessionsInitDemoGameResponses = {
   200: ApiResponseDto & {
     data?: GameSessionResponseDto
   }
+  201: unknown
 }
 
 export type PublicGameSessionsInitDemoGameResponse =
   PublicGameSessionsInitDemoGameResponses[keyof PublicGameSessionsInitDemoGameResponses]
-
-export type ResponsibleGamingSetSelfExclusionData = {
-  body: CreateSelfExclusionDto
-  path?: never
-  query?: never
-  url: '/api/v1/players/me/responsible-gaming/self-exclusion'
-}
-
-export type ResponsibleGamingSetSelfExclusionErrors = {
-  /**
-   * Active self-exclusion already exists
-   */
-  400: unknown
-}
-
-export type ResponsibleGamingSetSelfExclusionResponses = {
-  /**
-   * Success
-   */
-  200: ApiResponseDto & {
-    data?: SelfExclusionResultDto
-  }
-}
-
-export type ResponsibleGamingSetSelfExclusionResponse =
-  ResponsibleGamingSetSelfExclusionResponses[keyof ResponsibleGamingSetSelfExclusionResponses]
-
-export type ResponsibleGamingSetLimitData = {
-  body: CreateLimitDto
-  path?: never
-  query?: never
-  url: '/api/v1/players/me/responsible-gaming/limits'
-}
-
-export type ResponsibleGamingSetLimitErrors = {
-  /**
-   * Validation error (missing amount, invalid duration)
-   */
-  400: unknown
-}
-
-export type ResponsibleGamingSetLimitResponses = {
-  /**
-   * Success
-   */
-  200: ApiResponseDto & {
-    data?: LimitResultDto
-  }
-}
-
-export type ResponsibleGamingSetLimitResponse =
-  ResponsibleGamingSetLimitResponses[keyof ResponsibleGamingSetLimitResponses]
-
-export type ResponsibleGamingGetActiveRestrictionsData = {
-  body?: never
-  path?: never
-  query?: never
-  url: '/api/v1/players/me/responsible-gaming/restrictions'
-}
-
-export type ResponsibleGamingGetActiveRestrictionsResponses = {
-  /**
-   * Array of active restrictions
-   */
-  200: ApiResponseDto & {
-    data?: Array<RestrictionDto>
-  }
-}
-
-export type ResponsibleGamingGetActiveRestrictionsResponse =
-  ResponsibleGamingGetActiveRestrictionsResponses[keyof ResponsibleGamingGetActiveRestrictionsResponses]
-
-export type ResponsibleGamingCancelRestrictionData = {
-  body?: never
-  path: {
-    /**
-     * Restriction UUID
-     */
-    id: string
-  }
-  query?: never
-  url: '/api/v1/players/me/responsible-gaming/restrictions/{id}'
-}
-
-export type ResponsibleGamingCancelRestrictionErrors = {
-  /**
-   * Self-exclusion cannot be cancelled by player
-   */
-  403: unknown
-  /**
-   * Restriction not found
-   */
-  404: unknown
-}
-
-export type ResponsibleGamingCancelRestrictionResponses = {
-  /**
-   * Success
-   */
-  200: ApiResponseDto & {
-    data?: CancelRestrictionResultDto
-  }
-}
-
-export type ResponsibleGamingCancelRestrictionResponse =
-  ResponsibleGamingCancelRestrictionResponses[keyof ResponsibleGamingCancelRestrictionResponses]
 
 export type FreespinsListFreespinsData = {
   body?: never
@@ -4968,6 +5438,9 @@ export type SupervisorsCreateSupervisorResponses = {
   200: ApiResponseDto & {
     data?: CreateSupervisorResultDto
   }
+  201: {
+    [key: string]: unknown
+  }
 }
 
 export type SupervisorsCreateSupervisorResponse =
@@ -5083,6 +5556,7 @@ export type PartnersCreatePartnerResponses = {
   200: ApiResponseDto & {
     data?: PartnerDto
   }
+  201: unknown
 }
 
 export type PartnersCreatePartnerResponse =
@@ -5207,6 +5681,7 @@ export type BranchesCreateBranchResponses = {
   200: ApiResponseDto & {
     data?: BranchDto
   }
+  201: unknown
 }
 
 export type BranchesCreateBranchResponse =
@@ -5607,6 +6082,7 @@ export type AdminUsersCreateAdminUserResponses = {
   200: ApiResponseDto & {
     data?: AdminUserCreatedDto
   }
+  201: unknown
 }
 
 export type AdminUsersCreateAdminUserResponse =
@@ -5751,22 +6227,6 @@ export type PublicBranchesGetPublicBranchResponses = {
 export type PublicBranchesGetPublicBranchResponse =
   PublicBranchesGetPublicBranchResponses[keyof PublicBranchesGetPublicBranchResponses]
 
-export type BalanceEventsBalanceStreamData = {
-  body?: never
-  path?: never
-  query?: never
-  url: '/api/v1/players/balance-stream'
-}
-
-export type BalanceEventsBalanceStreamResponses = {
-  200: {
-    [key: string]: unknown
-  }
-}
-
-export type BalanceEventsBalanceStreamResponse =
-  BalanceEventsBalanceStreamResponses[keyof BalanceEventsBalanceStreamResponses]
-
 export type PaymentsDepositData = {
   body: CreateDepositDto
   path?: never
@@ -5836,7 +6296,7 @@ export type PaymentsBanksData = {
   body?: never
   path?: never
   query?: {
-    provider?: 'ALENSOFT'
+    provider?: 'ALENSOFT' | 'SIMULATOR'
   }
   url: '/api/v1/payments/banks'
 }
@@ -5930,7 +6390,7 @@ export type AdminPaymentsBanksData = {
   body?: never
   path?: never
   query?: {
-    provider?: 'ALENSOFT'
+    provider?: 'ALENSOFT' | 'SIMULATOR'
   }
   url: '/api/v1/admin/payments/banks'
 }
@@ -6001,7 +6461,7 @@ export type AdminPaymentsGetOneResponses = {
    * Success
    */
   200: ApiResponseDto & {
-    data?: PaymentSummaryDto
+    data?: AdminPaymentDetailDto
   }
 }
 
@@ -6041,3 +6501,621 @@ export type PaymentsWebhooksHandleData = {
 export type PaymentsWebhooksHandleResponses = {
   200: unknown
 }
+
+export type BalanceEventsBalanceStreamData = {
+  body?: never
+  path?: never
+  query?: never
+  url: '/api/v1/players/balance-stream'
+}
+
+export type BalanceEventsBalanceStreamResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type BalanceEventsBalanceStreamResponse =
+  BalanceEventsBalanceStreamResponses[keyof BalanceEventsBalanceStreamResponses]
+
+export type SportBoostsListData = {
+  body?: never
+  path?: never
+  query?: {
+    status?: 'PENDING' | 'LIVE' | 'PULLED' | 'EXPIRED' | 'ALL'
+  }
+  url: '/api/v1/admin/sports/boosts'
+}
+
+export type SportBoostsListResponses = {
+  /**
+   * Success
+   */
+  200: ApiResponseDto & {
+    data?: Array<SportBoostDto>
+  }
+}
+
+export type SportBoostsListResponse = SportBoostsListResponses[keyof SportBoostsListResponses]
+
+export type SportBoostsCreateData = {
+  body: CreateSportBoostDto
+  path?: never
+  query?: never
+  url: '/api/v1/admin/sports/boosts'
+}
+
+export type SportBoostsCreateResponses = {
+  /**
+   * Success
+   */
+  200: ApiResponseDto & {
+    data?: SportBoostDto
+  }
+  201: {
+    [key: string]: unknown
+  }
+}
+
+export type SportBoostsCreateResponse = SportBoostsCreateResponses[keyof SportBoostsCreateResponses]
+
+export type SportBoostsGetData = {
+  body?: never
+  path: {
+    id: string
+  }
+  query?: never
+  url: '/api/v1/admin/sports/boosts/{id}'
+}
+
+export type SportBoostsGetResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportBoostsGetResponse = SportBoostsGetResponses[keyof SportBoostsGetResponses]
+
+export type SportBoostsUpdateData = {
+  body: UpdateSportBoostDto
+  path: {
+    id: string
+  }
+  query?: never
+  url: '/api/v1/admin/sports/boosts/{id}'
+}
+
+export type SportBoostsUpdateResponses = {
+  /**
+   * Success
+   */
+  200: ApiResponseDto & {
+    data?: SportBoostDto
+  }
+}
+
+export type SportBoostsUpdateResponse = SportBoostsUpdateResponses[keyof SportBoostsUpdateResponses]
+
+export type SportBoostsApproveData = {
+  body?: never
+  path: {
+    id: string
+  }
+  query?: never
+  url: '/api/v1/admin/sports/boosts/{id}/approve'
+}
+
+export type SportBoostsApproveResponses = {
+  /**
+   * Success
+   */
+  200: ApiResponseDto & {
+    data?: SportBoostDto
+  }
+}
+
+export type SportBoostsApproveResponse =
+  SportBoostsApproveResponses[keyof SportBoostsApproveResponses]
+
+export type SportBoostsPauseData = {
+  body?: never
+  path: {
+    id: string
+  }
+  query?: never
+  url: '/api/v1/admin/sports/boosts/{id}/pause'
+}
+
+export type SportBoostsPauseResponses = {
+  /**
+   * Success
+   */
+  200: ApiResponseDto & {
+    data?: SportBoostDto
+  }
+}
+
+export type SportBoostsPauseResponse = SportBoostsPauseResponses[keyof SportBoostsPauseResponses]
+
+export type SportBoostsResumeData = {
+  body?: never
+  path: {
+    id: string
+  }
+  query?: never
+  url: '/api/v1/admin/sports/boosts/{id}/resume'
+}
+
+export type SportBoostsResumeResponses = {
+  /**
+   * Success
+   */
+  200: ApiResponseDto & {
+    data?: SportBoostDto
+  }
+}
+
+export type SportBoostsResumeResponse = SportBoostsResumeResponses[keyof SportBoostsResumeResponses]
+
+export type SportCorrectionsPalpableErrorData = {
+  body: SportPalpableErrorDto
+  path: {
+    outcomeId: string
+  }
+  query?: never
+  url: '/api/v1/admin/sports/corrections/outcomes/{outcomeId}/palpable-error'
+}
+
+export type SportCorrectionsPalpableErrorResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportCorrectionsPalpableErrorResponse =
+  SportCorrectionsPalpableErrorResponses[keyof SportCorrectionsPalpableErrorResponses]
+
+export type SportCorrectionsResettleData = {
+  body: SportResettleMarketDto
+  path: {
+    marketId: string
+  }
+  query?: never
+  url: '/api/v1/admin/sports/corrections/markets/{marketId}/resettlement'
+}
+
+export type SportCorrectionsResettleResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportCorrectionsResettleResponse =
+  SportCorrectionsResettleResponses[keyof SportCorrectionsResettleResponses]
+
+export type SportCorrectionsListBatchData = {
+  body?: never
+  path?: never
+  query: {
+    batchKey: string
+  }
+  url: '/api/v1/admin/sports/corrections'
+}
+
+export type SportCorrectionsListBatchResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportCorrectionsListBatchResponse =
+  SportCorrectionsListBatchResponses[keyof SportCorrectionsListBatchResponses]
+
+export type SportCorrectionsTicketData = {
+  body?: never
+  path: {
+    ticketId: string
+  }
+  query?: never
+  url: '/api/v1/admin/sports/corrections/tickets/{ticketId}'
+}
+
+export type SportCorrectionsTicketResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportCorrectionsTicketResponse =
+  SportCorrectionsTicketResponses[keyof SportCorrectionsTicketResponses]
+
+export type SportCorrectionsResultChangesData = {
+  body?: never
+  path?: never
+  query?: {
+    /**
+     * false = include reviewed ones
+     */
+    open?: string
+  }
+  url: '/api/v1/admin/sports/corrections/result-changes'
+}
+
+export type SportCorrectionsResultChangesResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportCorrectionsResultChangesResponse =
+  SportCorrectionsResultChangesResponses[keyof SportCorrectionsResultChangesResponses]
+
+export type SportCorrectionsOverdueLegsData = {
+  body?: never
+  path?: never
+  query?: never
+  url: '/api/v1/admin/sports/corrections/overdue-legs'
+}
+
+export type SportCorrectionsOverdueLegsResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportCorrectionsOverdueLegsResponse =
+  SportCorrectionsOverdueLegsResponses[keyof SportCorrectionsOverdueLegsResponses]
+
+export type SportCorrectionsSettlementHoldsData = {
+  body?: never
+  path?: never
+  query?: never
+  url: '/api/v1/admin/sports/corrections/settlement-holds'
+}
+
+export type SportCorrectionsSettlementHoldsResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportCorrectionsSettlementHoldsResponse =
+  SportCorrectionsSettlementHoldsResponses[keyof SportCorrectionsSettlementHoldsResponses]
+
+export type SportCorrectionsHoldSettlementData = {
+  body: SportSettlementHoldDto
+  path: {
+    eventId: string
+  }
+  query?: never
+  url: '/api/v1/admin/sports/corrections/events/{eventId}/settlement-hold'
+}
+
+export type SportCorrectionsHoldSettlementResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportCorrectionsHoldSettlementResponse =
+  SportCorrectionsHoldSettlementResponses[keyof SportCorrectionsHoldSettlementResponses]
+
+export type SportCorrectionsReleaseSettlementData = {
+  body?: never
+  path: {
+    eventId: string
+  }
+  query?: never
+  url: '/api/v1/admin/sports/corrections/events/{eventId}/settlement-release'
+}
+
+export type SportCorrectionsReleaseSettlementResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportCorrectionsReleaseSettlementResponse =
+  SportCorrectionsReleaseSettlementResponses[keyof SportCorrectionsReleaseSettlementResponses]
+
+export type SportCorrectionsReviewResultChangeData = {
+  body?: never
+  path: {
+    id: string
+  }
+  query?: never
+  url: '/api/v1/admin/sports/corrections/result-changes/{id}/review'
+}
+
+export type SportCorrectionsReviewResultChangeResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportCorrectionsReviewResultChangeResponse =
+  SportCorrectionsReviewResultChangeResponses[keyof SportCorrectionsReviewResultChangeResponses]
+
+export type SportRiskLimitsRemoveData = {
+  body?: never
+  path?: never
+  query: {
+    /**
+     * Site; omit for the platform-wide row
+     */
+    supervisorId?: string
+    /**
+     * Branch of that site
+     */
+    branchId?: string
+    currency: string
+    /**
+     * The row updatedAt from your read
+     */
+    expectedUpdatedAt: string
+  }
+  url: '/api/v1/admin/sports/risk-limits'
+}
+
+export type SportRiskLimitsRemoveResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportRiskLimitsRemoveResponse =
+  SportRiskLimitsRemoveResponses[keyof SportRiskLimitsRemoveResponses]
+
+export type SportRiskLimitsListData = {
+  body?: never
+  path?: never
+  query?: {
+    currency?: string
+  }
+  url: '/api/v1/admin/sports/risk-limits'
+}
+
+export type SportRiskLimitsListResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportRiskLimitsListResponse =
+  SportRiskLimitsListResponses[keyof SportRiskLimitsListResponses]
+
+export type SportRiskLimitsSetData = {
+  body: SetSportRiskLimitDto
+  path?: never
+  query?: never
+  url: '/api/v1/admin/sports/risk-limits'
+}
+
+export type SportRiskLimitsSetResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportRiskLimitsSetResponse =
+  SportRiskLimitsSetResponses[keyof SportRiskLimitsSetResponses]
+
+export type SportRiskLimitsListPlayersData = {
+  body?: never
+  path?: never
+  query?: {
+    /**
+     * One player; omit for every player with a factor in your scope
+     */
+    playerId?: string
+  }
+  url: '/api/v1/admin/sports/risk-limits/players'
+}
+
+export type SportRiskLimitsListPlayersResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportRiskLimitsListPlayersResponse =
+  SportRiskLimitsListPlayersResponses[keyof SportRiskLimitsListPlayersResponses]
+
+export type SportRiskLimitsPlayerHistoryData = {
+  body?: never
+  path?: never
+  query?: {
+    /**
+     * One player; omit for every player with a factor in your scope
+     */
+    playerId?: string
+  }
+  url: '/api/v1/admin/sports/risk-limits/players/history'
+}
+
+export type SportRiskLimitsPlayerHistoryResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportRiskLimitsPlayerHistoryResponse =
+  SportRiskLimitsPlayerHistoryResponses[keyof SportRiskLimitsPlayerHistoryResponses]
+
+export type SportRiskLimitsRemovePlayerData = {
+  body?: never
+  path: {
+    playerId: string
+  }
+  query?: never
+  url: '/api/v1/admin/sports/risk-limits/players/{playerId}'
+}
+
+export type SportRiskLimitsRemovePlayerResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportRiskLimitsRemovePlayerResponse =
+  SportRiskLimitsRemovePlayerResponses[keyof SportRiskLimitsRemovePlayerResponses]
+
+export type SportRiskLimitsSetPlayerData = {
+  body: SetSportPlayerStakeFactorDto
+  path: {
+    playerId: string
+  }
+  query?: never
+  url: '/api/v1/admin/sports/risk-limits/players/{playerId}'
+}
+
+export type SportRiskLimitsSetPlayerResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportRiskLimitsSetPlayerResponse =
+  SportRiskLimitsSetPlayerResponses[keyof SportRiskLimitsSetPlayerResponses]
+
+export type SportRiskLimitsEffectiveData = {
+  body?: never
+  path?: never
+  query: {
+    /**
+     * Site; omit for the platform-wide row
+     */
+    supervisorId?: string
+    /**
+     * Branch of that site
+     */
+    branchId?: string
+    currency: string
+  }
+  url: '/api/v1/admin/sports/risk-limits/effective'
+}
+
+export type SportRiskLimitsEffectiveResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportRiskLimitsEffectiveResponse =
+  SportRiskLimitsEffectiveResponses[keyof SportRiskLimitsEffectiveResponses]
+
+export type SportRiskLimitsHistoryData = {
+  body?: never
+  path?: never
+  query?: {
+    currency?: string
+  }
+  url: '/api/v1/admin/sports/risk-limits/history'
+}
+
+export type SportRiskLimitsHistoryResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportRiskLimitsHistoryResponse =
+  SportRiskLimitsHistoryResponses[keyof SportRiskLimitsHistoryResponses]
+
+export type SportSettingsInPlaySettlementData = {
+  body?: never
+  path?: never
+  query?: never
+  url: '/api/v1/admin/sports/settings/in-play-settlement'
+}
+
+export type SportSettingsInPlaySettlementResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportSettingsInPlaySettlementResponse =
+  SportSettingsInPlaySettlementResponses[keyof SportSettingsInPlaySettlementResponses]
+
+export type SportSettingsSetInPlaySettlementData = {
+  body: InPlaySettlementSettingsDto
+  path?: never
+  query?: never
+  url: '/api/v1/admin/sports/settings/in-play-settlement'
+}
+
+export type SportSettingsSetInPlaySettlementResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportSettingsSetInPlaySettlementResponse =
+  SportSettingsSetInPlaySettlementResponses[keyof SportSettingsSetInPlaySettlementResponses]
+
+export type SportSettingsListSportsData = {
+  body?: never
+  path?: never
+  query?: never
+  url: '/api/v1/admin/sports/settings/sports'
+}
+
+export type SportSettingsListSportsResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportSettingsListSportsResponse =
+  SportSettingsListSportsResponses[keyof SportSettingsListSportsResponses]
+
+export type SportSettingsSetSportData = {
+  body: SportOfferedDto
+  path: {
+    key: string
+  }
+  query?: never
+  url: '/api/v1/admin/sports/settings/sports/{key}'
+}
+
+export type SportSettingsSetSportResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportSettingsSetSportResponse =
+  SportSettingsSetSportResponses[keyof SportSettingsSetSportResponses]
+
+export type SportSettingsLiveMarketsData = {
+  body?: never
+  path?: never
+  query?: never
+  url: '/api/v1/admin/sports/settings/live-markets'
+}
+
+export type SportSettingsLiveMarketsResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportSettingsLiveMarketsResponse =
+  SportSettingsLiveMarketsResponses[keyof SportSettingsLiveMarketsResponses]
+
+export type SportSettingsSetLiveMarketsData = {
+  body: LiveMarketSettingsDto
+  path?: never
+  query?: never
+  url: '/api/v1/admin/sports/settings/live-markets'
+}
+
+export type SportSettingsSetLiveMarketsResponses = {
+  200: {
+    [key: string]: unknown
+  }
+}
+
+export type SportSettingsSetLiveMarketsResponse =
+  SportSettingsSetLiveMarketsResponses[keyof SportSettingsSetLiveMarketsResponses]

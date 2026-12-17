@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { type PreloadedQuery, usePreloadedQuery, useQueryLoader } from 'react-relay'
 import { graphql } from 'relay-runtime'
+import BonusCarousel from '@/app/(sport)/bonus-carousel'
 import Carousel from '@/app/(sport)/carousel'
 import FavouriteEvents from '@/app/(sport)/favourite-events'
 import SportPageSkeleton from '@/app/(sport)/loading'
@@ -34,6 +35,7 @@ export default function SportPage() {
   return (
     <main className='flex min-w-0 flex-col gap-4'>
       <Carousel queryRef={queryRef} />
+      <BonusCarousel />
       {/* xl+ shows them in the sidebar instead */}
       <div className='xl:hidden'>
         <MobileTopTournaments queryRef={queryRef} />
