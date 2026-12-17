@@ -465,7 +465,7 @@
   },
   "Enter your email address and we'll send you a link to reset your password.": {
     "de": "Geben Sie Ihre E-Mail-Adresse ein und wir senden Ihnen einen Link zum Zurücksetzen Ihres Passworts.",
-    "tr": "E-posta adresinizi girin; şifrenizi sıfırlamanız için size bir bağlantı gönderelim."
+    "tr": "E-posta adresinizi girin; şifrenizi sıfırlamanız için size bir Link gönderelim."
   },
   "Enter your password": {
     "de": "Passwort eingeben",
