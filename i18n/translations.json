@@ -93,7 +93,7 @@
   },
   "1. Half": {
     "de": "1. Halbzeit",
-    "tr": "1.Yarı"
+    "tr": "1. Yarı"
   },
   "1. Period": {
     "de": "1. Periode",
@@ -101,7 +101,7 @@
   },
   "1. Set": {
     "de": "1. Satz",
-    "tr": "1.Set"
+    "tr": "1. Set"
   },
   "½L": {
     "de": "½N",
@@ -1109,7 +1109,7 @@
   },
   "Enter your email address and we'll send you a link to reset your password.": {
     "de": "Geben Sie Ihre E-Mail-Adresse ein und wir senden Ihnen einen Link zum Zurücksetzen Ihres Passworts.",
-    "tr": "E-posta adresinizi girin; şifrenizi sıfırlamanız için size bir bağlantı gönderelim."
+    "tr": "E-posta adresinizi girin; şifrenizi sıfırlamanız için size bir Link gönderelim."
   },
   "Enter your IBAN.": {
     "de": "Bitte gib deine IBAN ein.",
@@ -1293,7 +1293,7 @@
   },
   "Fulltime Result": {
     "de": "Endergebnis",
-    "tr": "Maç sonucu"
+    "tr": "Maç Sonucu"
   },
   "Gambling can be addictive. Play responsibly. This platform only accepts customers over 18 years of age.": {
     "de": "Glücksspiel kann süchtig machen. Spielen Sie verantwortungsvoll. Diese Plattform ist nur für Kunden ab 18 Jahren.",
@@ -1357,7 +1357,7 @@
   },
   "Goal attempts": {
     "de": "Torschüsse",
-    "tr": "Şut denemesi"
+    "tr": "Kaleye şutlar"
   },
   "Goal scorer": {
     "de": "Torschütze",
